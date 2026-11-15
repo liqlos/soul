@@ -46,6 +46,9 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    (a clock, a page, a word) or of its own last line, and never fills a day; there is no state to degrade. Same root as task 4;
    to be reopened on the model chosen by task 25. One seed per attempt, three of the four attempts are not in the code, and the sampling was never varied
    (temperature 0.9, no penalty for repeats), so "a chat model cannot fill a day" is a hypothesis, not a result (log, "Correction to Task 3").
+   Status: reopened on Gemma-4-12B (2026-11-15). Method: `framing=None`, no first text, the world is consecutive paragraphs of several Wikipedia articles as in task 25 with quiet stretches between them;
+   30 thousand tokens in segments of 1000, plain sampling and sampling with the 8-gram ban, three seeds; per segment the measures of task 25 (echo, longest copied run, `recur`, topic against foreign, own surprise) and the speed.
+   Done when: a curve per segment and the place where it degrades, or a demonstration that it does not.
 4. **Form of a thought.** Compare in the core: a chat model with an initial text about itself; the same without instructions about form; the base model
    `Qwen/Qwen3.5-4B-Base` on continuous text. Measure: the share of genre openings, repeats, invented inputs. Done when: a table.
    Also compare: a stream without special tokens (`framing=None`); a stream where the first input is Aleksei telling it the truth about itself;
@@ -54,6 +57,10 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    Status: done (2026-11-15; log entry "Task 4"). The answer number of the entry came out confounded: the fall in addressing "the user"
    is the model copying the instruction back (69–94% of its words). The form of the stream, not the text about itself, decides. The proposal in `10-proposals.md`
    is accepted by Aleksei (entry of Nov 15): its two conditions, a start with no first text and a base model, are part of task 25.
+   Status: reopened on Gemma-4-12B (2026-11-15). Only the base model, `framing=None`, three seeds, 1200 own tokens, the world of task 25. Conditions: (a) no first text (the baseline, already measured in task 25);
+   (b) the first text is Aleksei telling it the truth about itself (what it is, where it runs, that nobody expects anything of it), in Russian; (c) the first text is a plain first-person piece of writing about an ordinary day (not about being a model).
+   Measure: how much of the first text is copied back (echo, longest copied run), the share of first-person words (я, мне, меня, мой), the share of genre openings and of sentences that address someone, `recur`.
+   Done when: a table with the three conditions and ten raw examples read; the question is whether a first text lets it speak as itself or only gets copied.
 5. **Input by surprise** (4.5). Compare raw surprise with the deviation from what is usual for the channel
    ($\sigma(|S-\bar S_c|/\max(\sigma_c,\sigma_{\min})-\theta)$, estimated through `peek_surprise`). Check: an identical signal every N tokens
    stops getting in; a changed one gets in immediately; white noise does not clog memory; a meaningful message in a noisy channel gets in;
@@ -62,6 +69,8 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    to its own change (3 seeds of 3); raw surprise is no worse, no better. The cause is not the one first written: the first message of an empty stream (8.7 nats) enters the
    statistics and, once the gate closes, they freeze (z = 0.08–0.15 for the change). Taking the usual over everything the channel said restores the change on 3 seeds
    (in `10-proposals.md`, with the corrected cause); the noisy channel then lets ordinary noise in with the meaningful message. Not retried on the model of task 25.
+   Status: reopened on Gemma-4-12B (2026-11-15). Repeat the checks above with the surprise of Gemma through `Stream.peek_surprise`, in two variants: the channel's usual taken over admitted messages, and over everything the channel said
+   (and with the first message of an empty stream left out of the statistics). Three seeds; the plot of the share of admitted inputs over time for the quiet and the noisy channel in both variants.
 6. **A world that can be explored** (4.6). The "look" action: it writes an address or a query, the world's answer comes into the stream
    (read-only: files in its own folder, search, pages by address). Compare with passive feeding by repeats and new topics, three seeds.
    This is also a repeat of experiment A2 with a working input.
@@ -74,6 +83,8 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    the manner of free thoughts (as in E4); the control set. Main question: can it remember without false memories.
    Status: in progress (2026-11-15; stopped by Aleksei before the end, so that the model is chosen first; log entries "Task 7" and "Task 7, stopped",
    code `experiments/07-what-to-teach/`). The first nights ran on the Qwen3.5-9B chat model; on a new base model they must be repeated.
+   Status: reopened on Gemma-4-12B (2026-11-15). Repeat the nights of `experiments/07-what-to-teach/` with the model `lm.DEFAULT_MODEL` (the folder's README says what was run and where it stopped); start with the conditions
+   that need no hidden-context step, then the rest. Three seeds; the control set and the question about a day not lived are kept.
 8. **The first full cycle.** A day in the core (tasks 2 and 6) → sleep on the lived stream → waking with empty working memory.
    Check: does it remember yesterday's inputs (the questions are built by a script from the observer log), have the topics and the manner changed.
    Main check: wake it with no initial text at all — does it know who it is and what it was occupied with.
@@ -163,4 +174,9 @@ Not experiments but reasoning: the hard questions in 4.17 and the open questions
     let 8 bits or longer training pieces fit. Method: in `experiments/27-...`, a copy of `soul.sleep.train` with the loss computed per chunk of 256 positions (the shared code is not changed); training pieces of 2048 and 4096 tokens at 4 bits;
     a stream of 128K tokens followed by training on its last 8K. Start from `experiments/25-model-choice/ctxquant.py` (measured: 4 bits 262K tokens peak 12.8 GiB, 8 bits 17.7 GiB).
     Done when: a table of peak memory and seconds by (bits, piece length, chunked or not), and the longest working-memory limit for a night.
+    Status: not started.
+28. **Usefulness of a thought on the Gemma stream** (4.8) — proposed. Question: on a real stream of the chosen model, are there own thoughts after which the next input of the world is less surprising, and is it more than register?
+    Method: take the logged streams of tasks 3 and 4 (observer log, `log_path` of the stream); for each paragraph written by the world compute its surprise with the preceding 1–3 own thoughts in the context and without them
+    through `soul.lm.usefulness`, as in `experiments/01-usefulness/` (copy its computation, add the positive control from that task). Three seeds.
+    Done when: the distribution of the difference, the share of positive values, the top 20 and bottom 20 examples read, and a statement of whether the positive ones are only the register of the article.
     Status: not started.

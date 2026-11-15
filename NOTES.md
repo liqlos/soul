@@ -34,4 +34,4 @@ The foundation (01, 02, 03, 09) is changed only by Aleksei; for everyone else, t
   the new items (correcting the input for channel noisiness, a per-segment adapter for a day, the spring $\Omega$, a step back toward the original model during sleep) are variants in the plan.
 - Done: tasks 1 and 4 (usefulness on the tapes is register; the first turn of a chat stream is a document), 3 and 5 failed, 7 stopped half way.
 - The Qwen3.5-9B chat model is the wrong base for the stream (tasks 3, 4). Task 25 compared Qwen3.8-27B, Qwen3.5-9B-Base and Gemma-4-12B: only Gemma-4-12B neither copies nor loops;
-  the default model is now Gemma-4-12B base in 4 bits (Aleksei's decision, Nov 15). The MoE bases do not load in 4 bits by the stock path. Next: tasks 26 and 27, then tasks 3 and 4 again on Gemma. Tasks 22–24, 26 and 27 are proposed.
+  the default model is now Gemma-4-12B base in 4 bits (Aleksei's decision, Nov 15). The MoE bases do not load in 4 bits by the stock path. Next: tasks 26 and 27, then tasks 3 and 4 again on Gemma. Tasks 22–24 and 26–28 are proposed; tasks 3, 4, 5 and 7 are reopened on Gemma.

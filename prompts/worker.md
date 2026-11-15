@@ -17,8 +17,7 @@ At the start of every session run `bin/check.sh` and read, in order: `NOTES.md`,
 and in `docs/10-proposals.md`. Before your first idea of your own, also read `docs/02-forks.md` and `docs/09-history.md`:
 they record what has already been tried and why it was dropped.
 
-**What to do.** Take from `docs/05-plan.md` the first task that is not done and can be started (the order and dependencies
-are given at the start of the plan). Every task goes through the same cycle:
+**What to do.** Take tasks from `docs/05-plan.md` in the order given under "Which task next" below. Every task goes through the same cycle:
 
 1. Append to the end of `docs/06-experiments.md` a new entry: the question, the method, which number will be the answer, what you expect.
    Mark the task in the plan as "in progress".
@@ -37,14 +36,15 @@ If an experiment does not work out, simplify it. After three different attempts,
 Mark this in the plan and move on to the next task. A failure is also a result; do not hide it and do not get stuck on it.
 
 **The model.** The model of the project is Gemma-4-12B base (`google/gemma-4-12B`), loaded in 4 bits by `soul.lm.load` (it is `lm.DEFAULT_MODEL`; an experiment folder made by `bin/new-experiment.sh` already uses it).
-Aleksei decided this after task 25; do not switch to another model, other bits or a chat model, and do not try the MoE models (they do not load in 4 bits), the 31B or the 8-bit variant (they do not fit training).
+Aleksei decided this after task 25 (the details are in the plan, task 25); do not switch to another model, other bits or a chat model, and do not try the MoE models (they do not load in 4 bits), the 31B or the 8-bit variant (they do not fit training).
 Facts to rely on: the weights take 7.2 GiB; a stream of 262K tokens peaks at 12.8 GiB; training 12 pieces of 300 tokens (batch 2) peaks at 9.9 GiB and one piece of 2048 tokens at 14.2 GiB; it writes about 12 tokens per second.
 It is a base model: it copies the form of what it reads and has no assistant voice, so a stream with no first text of its own is the normal start, and nothing in the measured runs speaks in the first person yet.
 The measures of task 25 (echo, longest copied run, `recur`, topic against foreign article, own surprise) are in `experiments/25-model-choice/run.py`; copy them into your own folder, do not import from it.
 The earlier chat-model results (tasks 3, 4, 5, 7 on Qwen3.5-9B) are about another model; redo what the plan says on Gemma and write the new entry as a new entry.
 
-**Where to start.** Run `bin/check.sh`, read the files listed above, then take the first task in `docs/05-plan.md` that is not done in this order: 26, 27, then tasks 3 and 4 again on Gemma-4-12B,
-then 1 on the Gemma stream, 5, 7, 6. Tasks marked "proposed" are yours to run; if a task needs something the plan does not say (a new ability, another model, a change of the shared code), stop and write it in `docs/10-proposals.md`.
+**Which task next.** Take the first of these that is not done: 26, 27, 3, 4, 28, 5, 7, 6; after them the lowest-numbered task of the plan that is not done and whose dependencies are met (written at the start of the plan).
+Tasks 3, 4, 5 and 7 are marked "failed", "done" or "in progress" for the old chat model: they carry a second line "Status: reopened on Gemma-4-12B" with the method to follow. The last Status line of a task is the one that counts, so a task whose last line is "reopened" is not done. Do not delete or edit the old status lines; when you finish, add a new line under it
+(`Status: done (date; log entry ...)` or `failed`). Tasks marked "proposed" are yours to run too. If a task needs something the plan does not say (a new ability, another model, a change of the shared code), stop and write it in `docs/10-proposals.md`.
 A run on the GPU of more than a few minutes goes in tmux (`tmux new-session -d -s soul-NN './run.sh'`); read `out/run.log` afterwards and do not poll in a loop.
 
 **What you must not change.** The foundation of the project was derived through long reasoning with Aleksei, and an edit "by feel" quietly brings back
