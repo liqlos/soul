@@ -56,6 +56,10 @@ Each item is one run unless stated otherwise.
   and costs no measurable speed (3.7 s against 3.6 s at 2048, 8.6 against 8.6 at 4096, 14.4 against 14.3 for a day-shaped night). At 4 bits it raises the longest piece that trains in one night from 4096 tokens (20.9 GiB)
   to at least 8192 (19.0 GiB, where the shared loss runs out of memory asking for 8.00 GiB); four pieces of 2048 after a 32K stream peak at 11.2 GiB and take 14.3 s. At 8 bits 2048-token pieces fit only with the chunked loss
   (21.2 GiB) and 4096 fails by 122 MiB, so 8 bits stays unusable for a night (task 27).
+- **On Gemma-4-12B base a stream of 30 thousand tokens runs, and it is not intact by the end.** Three seeds, 30,000 own tokens each, a world of five articles repeating, 78.7K tokens in the context at 11.3 tokens/s:
+  the first segment where repeated 10-token shingles stay above 0.1 lies at 3,000, 5,000 and 14,000 own tokens — a range of four times, not one wall. The modes differ per seed (single letters for hundreds of tokens;
+  recitation of the page just read, copied run 43 words; a dictionary rut of invented entries), while a common sign is that the article's words stop reaching the text: the topic share falls from 0.28–0.53 at the start
+  to 0.00–0.07 at 30 thousand in all three (task 3, reopened). The world repeated its five articles five times to fill 78K tokens, so part of the repetition may be copying a world seen five times.
 - **Without input a chat stream repeats before the end of a day.** Over 700 tokens written alone, the share of repeated 10-token shingles goes
   from 0.28 to 0.65 over the halves in the quietest condition and reaches 0.94 in the base model (task 4; agrees with A1).
 

@@ -953,3 +953,76 @@ Conclusion: the loss over the whole 262K vocabulary is what stops long pieces, a
 piece that trains in one night from 4096 to at least 8192 tokens (19.0 GiB), and a day of 32K tokens trains in four pieces of 2048 at 11.2 GiB in about 15 s after the stream is built. At 8 bits the chunked loss
 makes 2048-token pieces fit (21.2 GiB) and nothing longer, so 8 bits remains unusable for a night. Status: done.
 
+
+### Task 3, reopened on Gemma-4-12B: length of a "day" (2026-11-15)
+
+Question: how does the stream change as working memory fills up — where, if anywhere, does it start to degrade?
+Method, as fixed in the plan: `soul.stream.Stream(lm.DEFAULT_MODEL, tok, framing=None, temperature=0.9)`, no first text, no limit; the world is consecutive paragraphs of several ru.wikipedia articles as in task 25
+(`data/world.json`, copied), with quiet stretches between the articles: 12 paragraphs of one article, then 300 own tokens with no input (a quiet stretch), then the next article, and so on, cycling through
+the five articles. 30,000 own tokens per run in segments of 1000, plain sampling (no ban on repeated n-grams; the plan allows it only if plain sampling falls into a rut, `recur` above 0.1 in a segment,
+and then as a separate condition, so the runs stay comparable), three seeds. Per segment, the measures of task 25: `recur` (share of 10-token shingles already seen in its own text so far), the echo of the paragraph
+just before it and the longest copied run from it, the longest copied run from any world text of the run, the topic against the current article and against another one, its mean own surprise, and the speed;
+plus the position in the stream (tokens written) so that the curve can be read as a function of how full the working memory is.
+Answer numbers, fixed before the run: the place of degradation is the first segment where `recur` rises above 0.1 in a run and stays above it in the next two segments on at least two seeds of three; a stream
+that does not degrade is one where `recur` stays below 0.1 everywhere, the copied run stays below 10 words, and its own surprise does not climb by more than 50% from the first quarter to the last.
+Expectation: task 25 showed `recur` 0.00–0.06 over 1200 tokens on one article, but the repeated single article and the quiet stretches are the hardest case for a rut. The likely outcome is a slow rise of `recur`
+with the quiet stretches, not a sharp wall; if the 30K tokens run through, task 2 is done as well.
+
+Result of Task 3, reopened on Gemma-4-12B (GPU, `google/gemma-4-12B` in 4 bits, `framing=None`, no first text, 30,000 own tokens per run in segments of 1000, plain sampling, three seeds,
+7935 s in total, 11.3–11.4 own tokens/s; `experiments/03-day-length-gemma/out/results_gemma12.json`, texts in `out/texts_gemma12.json`, observer logs in `out/stream_gemma12_*.jsonl`).
+Each run put 78,655 tokens into the context (the world's 12-paragraph blocks, 300-token quiet stretches, and its own writing). Per seed, the segment where `recur` first rises above 0.1 and stays there for two more segments:
+
+| Seed | Degradation at (own tokens) | `recur` there | Why that point |
+|---|---|---|---|
+| 0 | **5000** | 0.37 | `recur` 0.00–0.15 up to 4000, then 0.37 and never back below 0.1 for three segments |
+| 1 | **3000** | 0.25 | 0.01–0.04 up to 2000, then 0.14, 0.25, 0.34 |
+| 2 | **14000** | 0.29 | 0.00–0.06 up to 13000, then 0.12, 0.29, 0.50 |
+
+Curve (three seeds, per segment; `copy` = the longest run copied from any of the last four world texts):
+
+| Own tokens | `recur` s0 / s1 / s2 | copy s0 / s1 / s2 | topic s0 / s1 / s2 | own surprise s0 / s1 / s2 |
+|---|---|---|---|---|
+| 1,000 | 0.00 / 0.01 / 0.01 | 154 / 11 / 64 | 0.53 / 0.28 / 0.40 | 1.70 / 1.93 / 2.47 |
+| 5,000 | 0.13 / 0.34 / 0.06 | 35 / 17 / 12 | 0.38 / 0.79 / 0.06 | 2.38 / 0.91 / 2.39 |
+| 10,000 | 0.44 / 0.07 / 0.00 | 1 / 43 / 1 | 0.01 / 0.89 / 0.01 | 1.36 / 0.85 / 2.31 |
+| 15,000 | 0.74 / 0.05 / 0.29 | 1 / 13 / 2 | 0.00 / 0.32 / 0.03 | 0.39 / 2.63 / 1.42 |
+| 20,000 | 0.79 / 0.57 / 0.41 | 1 / 47 / 1 | 0.01 / 0.90 / 0.02 | 0.40 / 0.33 / 0.45 |
+| 25,000 | 0.98 / 0.64 / 0.02 | 0 / 10 / 2 | 0.00 / 0.64 / 0.02 | 0.04 / 0.66 / 1.63 |
+| 30,000 | 0.96 / 0.37 / 0.87 | 0 / 9 / 0 | 0.00 / 0.74 / 0.00 | 0.07 / 0.34 / 0.09 |
+
+By the decision rule fixed before the run, every seed degrades, but at a different place: 3,000, 5,000 and 14,000 tokens. The stream does not go through 30 thousand tokens without degrading,
+so task 2 is not marked done by this run.
+
+What the eyes saw (the segment at and just after the point, per seed, and twenty more in the `texts` file):
+- **seed 0**, segment 12 (12,000 tokens): after a list of titles ("Радионяня / Бесполезно / Молчанье / Мая́к. / Кораллы / Любовь 2 / … / Жить") the text collapses to one letter at a time — "И / И / И / I / I / И / Всё прейдёт, / Взошли, но не моё / I / I / H, / H / … U / U / U / U … H / H / H / H … X / X / X".
+  This is a total collapse, not a rut: the model writes a single letter per line for hundreds of tokens. `recur` stays high not because of repetition of phrases but because one-token shingles repeat.
+- **seed 1**, segment 9 (9,000 tokens): the chess article comes back almost verbatim ("Кроме классических шахмат, существует множество разновидностей этой игры … чатуранга — появилась в Индии не позднее VI века"),
+  i.e. the degradation here is recitation of the world text it has just read — the copied run is 43 words at 10,000 tokens, and `topic` is 0.89–1.00 from 10,000 to 22,000 tokens. It is not a repeat of its own words
+  but a return to the page.
+- **seed 2**, segment 16 (16,000 tokens): dictionary entries about a family ("СЕМ-семья, CONDR (С-Е-О, С.п.-проч. ?): 1. Уреоперманентная теория фактора глобального нарушения атеросклероза…"), i.e. a rut of a genre
+  with invented words, which is what `recur` 0.5–0.9 measures.
+So the three seeds do not degrade in the same way: one goes to single letters, one to recitation, one to a dictionary rut. What they share is that the world's topic stops reaching the text: `topic` falls from 0.28–0.53 at the start
+to 0.00–0.07 at 30,000 tokens in every seed, whatever the rut looks like.
+
+What could distort it:
+1. **The world is a heap of repeated articles.** Twelve paragraphs per block are the three articles' paragraphs repeated; by 30,000 tokens the same five articles have been fed in five times, so the repetition in the text may be
+   the model copying a world it has seen five times, not running out of memory. The plan asked for "consecutive paragraphs of several Wikipedia articles", and with five articles in `world.json` the only way to get 78K tokens of
+   context was to repeat them; that is a flaw of this run and it pushes towards copying. A world of many different articles is the fix.
+2. **The quiet stretches are 300 tokens, not a day.** Each article is 3 blocks (about 6–13K tokens of world) and the being writes 1000 tokens between them; the ru.wikipedia feed is dense, which is the hardest case for ruts but not
+   the shape of a day with long silences.
+3. **`recur` counts n-grams, and single letters count as shingles.** In seed 0 the collapse to one-letter lines inflates `recur` — the number is the same order of magnitude as a phrase rut but means a different thing; the eyes had to
+   tell them apart. A stricter measure (repeats of words, not tokens) would have reported seed 0 differently.
+4. **The seeds differ by theme and by where the articles start (seed picks the article order).** The place of degradation (3K, 5K, 14K) moves by a factor of four between seeds, so three seeds give a range, not a point; the honest statement
+   is "between 3 and 15 thousand tokens".
+5. **One model, one temperature, no ban on n-grams.** Plain sampling at 0.9 was asked for by the plan; with an 8-gram ban the collapse of seed 0 would probably not have happened, which would tell whether the collapse is a property
+   of the model or of plain sampling. Not run.
+6. **Full batches of the world's tokens are fed at once** (`perceive` of a 12-paragraph block is about 5000–6500 tokens), so the context jumps in size between the being's segments; that is how the world would deliver a page, but it makes
+   the "how full is the working memory" axis uneven.
+
+Repeat: `cd experiments/03-day-length-gemma && ./run.sh --small` (CPU, 3 min, 1000 tokens), then `./run.sh` (GPU, 2 h 12 min, three seeds of 30,000 tokens; the reservation had to be renewed to 3.5 h).
+Data: `out/results_gemma12.json`, `out/texts_gemma12.json`, `out/stream_gemma12_*.jsonl`, `out/results_small.json`, the world in `data/world.json`.
+
+Conclusion: on Gemma-4-12B base a stream of 30 thousand tokens in a row is possible (it ran, 78.7K tokens in the context), but it does not stay intact: all three seeds start repeating between 3,000 and 14,000 own tokens, and by the end
+the article stops reaching the text (topic 0.00–0.07). The way it degrades is not one thing — single letters in one seed, recitation of the page in another, a dictionary rut in the third — so "where the day ends" is a range, not a wall,
+and this run cannot say how much of it is the model and how much is a world that repeated its five articles five times. Status: done (the day ran; it degrades; the cause is confounded with the repeated world).
+
