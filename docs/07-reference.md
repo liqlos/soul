@@ -109,3 +109,26 @@ It is not proof, but a way not to miss something important.
   - Friston et al. 2017. Active inference and epistemic value. https://pmc.ncbi.nlm.nih.gov/articles/PMC5637258/
   - Barandiaran, Di Paolo, Rohde 2009. Defining agency. https://xabier.barandiaran.net/wp-content/uploads/2022/12/barandiaran_dipaolo_rohde_-_2009_-_defining_agency_-_adbeh_pub.pdf
   - Jonas 1966. The phenomenon of life.
+
+## Models checked on Nov 15, 2026 (for task 25)
+
+Facts taken from the Hugging Face API and the model cards that day; `transformers` in `.venv` is 5.23.0. Dates and claims that came only from a web search summary are marked "unverified".
+
+| Model | Repository | Parameters | Licence tag | What the card says | Supported by the installed `transformers` |
+|---|---|---|---|---|---|
+| Qwen3.8-27B (chat and reasoning, no base release) | `Qwen/Qwen3.8-27B`; 4 bits: `greghavens/Qwen3.8-27B-bnb-4bit` | 27 | | 64 layers, 16 of them full attention, `Qwen3_5ForConditionalGeneration` | yes |
+| Qwen3.5-9B-Base | `Qwen/Qwen3.5-9B-Base` | 9.7 | apache-2.0 | "Pre-training & Post-training"; chat control tokens were trained "for LoRA-style PEFT"; 201 languages | yes |
+| Gemma-4-12B (base, no `-pt` suffix) | `google/gemma-4-12B` | 12.0 | apache-2.0 | pre-trained on 140+ languages, context 256K, `Gemma4UnifiedForConditionalGeneration` | yes |
+| OLMo-3 7B | `allenai/Olmo-3-1025-7B` | 7.3 | apache-2.0 | open data; branches `stage1-step*` (pre-training only), `stage2-*` (mid-training), `stage3-*` (long context); English | yes |
+| Nemotron-3.5 Lightning 30B-A3B Base | `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16` | 31.6 | other | Mamba-2 and attention, MoE; Russian in the training data; created 2026-08-05 (a search summary said 2026-11-13: unverified) | yes |
+| LFM2.5-24B-A2B-Base | `LiquidAI/LFM2.5-24B-A2B-Base` | 24 | other | short convolutions and attention, MoE | yes |
+| RWKV-7 G1l 7.2B and 13.3B | `RWKV/RWKV7-G1l-*-20261031` | 7.2, 13.3 | apache-2.0 | "base", but its pre-training data includes instruction and chat data | no (`Rwkv7ForCausalLM` is missing) |
+| YandexGPT-5-Lite-8B-pretrain | `yandex/YandexGPT-5-Lite-8B-pretrain` | 8.0 | other | Russian and English; the second stage has synthetic data; rejected by Aleksei | yes |
+| GigaChat3-10B-A1.8B-base | `ai-sage/GigaChat3-10B-A1.8B-base` | 11.5 | mit | MoE; rejected by Aleksei | yes |
+
+"Base" does not mean "without chat data": Qwen3.5-9B-Base and RWKV say so on their cards; the only checkpoints known to us before mid-training are the OLMo-3 `stage1` ones.
+
+Weights that write into themselves while reading (found by a web search; the repository names are from the search, the sizes and the 24 GB claims are unverified, none was run here):
+TTT-Linear and TTT-MLP (`test-time-training/ttt-lm-pytorch`, checkpoints up to 1.3B), Titans (`lucidrains/titans-pytorch`, community code), LaCT (`a1600012888/LaCT`, 760M),
+end-to-end TTT (`test-time-training/e2e`, 125M to 3B), In-Place TTT (`ByteDance-Seed/In-Place-TTT`), PERK (`eric11eca/perk`), Google Sleep (paper 2606.03979 and the community port `everrete/llm-sleep`).
+Samplers against repeats: Holtzman et al. 2019 (nucleus sampling, arXiv 1904.09751), Welleck et al. 2019 (unlikelihood, arXiv 1908.04319); DRY, min-p and XTC are in llama.cpp, not checked in `transformers`.

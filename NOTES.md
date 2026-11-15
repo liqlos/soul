@@ -9,7 +9,7 @@ There are no final decisions here: what was weighed and what was rejected is rec
 | [docs/01-concept-principles.md](docs/01-concept-principles.md) | 1–2 | the concept and the 15 principles against which any decision is checked |
 | [docs/03-architecture.md](docs/03-architecture.md) | 4 | the current architecture: one consistent version, without earlier variants |
 | [docs/04-established.md](docs/04-established.md) | 5–6 | what has been measured; what remains a hypothesis |
-| [docs/05-plan.md](docs/05-plan.md) | 7 | 24 tasks by stage for continuing the work |
+| [docs/05-plan.md](docs/05-plan.md) | 7 | 25 tasks by stage for continuing the work |
 | [docs/06-experiments.md](docs/06-experiments.md) | 8 | the experiment log: entries are appended, earlier ones are not rewritten |
 | [docs/02-forks.md](docs/02-forks.md) | 3 | forks where the habitual decision leads astray, and a table of what was rejected, with reasons |
 | [docs/09-history.md](docs/09-history.md) | — | how we got here: a chronology of turns |
@@ -32,4 +32,6 @@ The foundation (01, 02, 03, 09) is changed only by Aleksei; for everyone else, t
 - Shared code fixed (`ac877dc`): symmetric chatml framing, peek_surprise, sleep weights, Qwen3.5 kernels.
 - The revision of the foundation was checked against sources and brought into agreement (09, item 17). The architecture has two memories and open sleep forks;
   the new items (correcting the input for channel noisiness, a per-segment adapter for a day, the spring $\Omega$, a step back toward the original model during sleep) are variants in the plan.
-- Next step: tasks 1 and 4 of the plan; tasks 22–24 are proposed.
+- Done: tasks 1 and 4 (usefulness on the tapes is register; the first turn of a chat stream is a document), 3 and 5 failed, 7 stopped half way.
+- The Qwen3.5-9B chat model is the wrong base for the stream (tasks 3, 4). Next step: task 25, the choice of the model among Qwen3.8-27B, Qwen3.5-9B-Base and Gemma-4-12B;
+  then tasks 3 and 4 again on the winner. Tasks 22–24 are proposed.

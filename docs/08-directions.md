@@ -58,3 +58,11 @@ into "Architecture" (`03-architecture.md`) or into the experiment log (`06-exper
 3. Does the state act, or is it only reported? (principle 12)
 4. Is this copied from the human in form, or is a principle taken? (principle 8)
 5. What should come out by itself if the idea is right, and how to measure that in minutes?
+
+## Added on Nov 15 after tasks 3–5
+- **The sampler as a variable.** Everything measured so far in the core used temperature 0.9 and no penalty for repeats. Whether the rut belongs to the model or to the sampler is not known
+  (task 25 starts with a ban on repeated 8-grams; DRY and min-p are the next things to try).
+- **Models that change their weights while reading** (TTT, Titans, LaCT, end-to-end TTT, Google Sleep): the idea is close to ours (memory in weights, a slow and a fast part),
+  but the open checkpoints are 1.3B or smaller. Watch them; do not build on them before a larger one appears.
+- **A base model with no mid-training:** the OLMo-3 `stage1` checkpoints show whether the assistant form comes from mid-training or from post-training. English only; a far drawer.
+- **Who wrote this token without chat tokens:** if the stream goes to a base model, the mark of the writer has to be given another way (4.17); not decided.

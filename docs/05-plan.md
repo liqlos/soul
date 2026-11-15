@@ -6,7 +6,7 @@ Part of the soul project log. Table of contents: [NOTES.md](../NOTES.md). Sectio
 
 Version 2026-11-15. Written so that simpler models can continue it. Tasks are numbered consecutively; stages are headings.
 
-General rules: one task, one question answered by a number; first on Qwen3.5-9B through transformers
+General rules: one task, one question answered by a number; first on the model chosen by task 25 (until it is done, Qwen3.5-9B) through transformers
 (`.venv`, `export HF_HOME=$PWD/.hf`; before working on the GPU run `bin/gpu.sh take`, afterwards `bin/gpu.sh give`); three seeds if the conclusion matters;
 the result and its flaws go to `06-experiments.md`; newly established facts go to `04-established.md`.
 Before adding something of your own, see the five questions at the end of `08-directions.md`. Do not add bodies, goals or rules about thoughts.
@@ -15,9 +15,9 @@ The state of a task is marked by a line directly under it:
 `Status: not started` | `in progress (date; where it stopped)` | `done (date; log entry)` | `failed (date; log entry)`.
 A task without such a line is not started.
 
-The order is by number, with exceptions. Do task 4 right after task 2 and before task 3: the first run of the core showed
-that a chat model in the stream behaves like an assistant (experiment log, entry of Nov 15), and everything else depends on the form of the stream. Tasks 1, 7, 12 and 19, and the confidence calculation from task 13, can be done at any time:
-they do not need the core. Task 8 needs tasks 2, 6 and 7. Task 11 needs task 1. Task 21 needs a decision from Aleksei. Task 22 needs the observer log of a day (task 2); task 23 needs the outcome of task 14; task 24 needs tasks 5 and 6.
+The order is by number, with exceptions. Do task 25 first, then redo tasks 3 and 4 on its winner: the first run of the core and tasks 3 and 4 showed that the Qwen3.5-9B chat model in a stream
+behaves like an assistant and copies the form of its last input (experiment log), and everything else depends on the model and the form of the stream. Tasks 1, 7, 12 and 19, and the confidence calculation from task 13, can be done at any time:
+they do not need the core. Task 8 needs tasks 2, 6 and 7. Task 11 needs task 1. Task 21 needs a decision from Aleksei. Task 25 includes the fit check of task 19. Task 22 needs the observer log of a day (task 2); task 23 needs the outcome of task 14; task 24 needs tasks 5 and 6.
 The code of each task lives in `experiments/NN-name/` (create it with `bin/new-experiment.sh NN name`) and relies on the shared library `soul/`. Add your own tasks at the end of the file marked "proposed".
 
 ### Stage 1. Calculation on existing data
@@ -44,22 +44,24 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    surprise, speed. Done when: a curve and the place where the stream starts to degrade, or a demonstration that it does not degrade.
    Status: failed (2026-11-15; log entry "Task 3"). Four attempts: a chat model writing alone continues the form of the last input
    (a clock, a page, a word) or of its own last line, and never fills a day; there is no state to degrade. Same root as task 4;
-   to be reopened after the proposal in `10-proposals.md` is decided.
+   to be reopened on the model chosen by task 25. One seed per attempt, three of the four attempts are not in the code, and the sampling was never varied
+   (temperature 0.9, no penalty for repeats), so "a chat model cannot fill a day" is a hypothesis, not a result (log, "Correction to Task 3").
 4. **Form of a thought.** Compare in the core: a chat model with an initial text about itself; the same without instructions about form; the base model
    `Qwen/Qwen3.5-4B-Base` on continuous text. Measure: the share of genre openings, repeats, invented inputs. Done when: a table.
    Also compare: a stream without special tokens (`framing=None`); a stream where the first input is Aleksei telling it the truth about itself;
    a stream inside the model's native reasoning mode (it starts it itself with `<think>`). Look first of all at whether it stops
    answering "the user".
    Status: done (2026-11-15; log entry "Task 4"). The answer number of the entry came out confounded: the fall in addressing "the user"
-   is the model copying the instruction back (69–94% of its words). The form of the stream, not the text about itself, decides; a proposal
-   is in `10-proposals.md` with two conditions that would settle it (`chat_bare_start`, `base_bare_start`), awaiting a decision.
+   is the model copying the instruction back (69–94% of its words). The form of the stream, not the text about itself, decides. The proposal in `10-proposals.md`
+   is accepted by Aleksei (entry of Nov 15): its two conditions, a start with no first text and a base model, are part of task 25.
 5. **Input by surprise** (4.5). Compare raw surprise with the deviation from what is usual for the channel
    ($\sigma(|S-\bar S_c|/\max(\sigma_c,\sigma_{\min})-\theta)$, estimated through `peek_surprise`). Check: an identical signal every N tokens
    stops getting in; a changed one gets in immediately; white noise does not clog memory; a meaningful message in a noisy channel gets in;
    a channel that always reports something new does not go deaf. Done when: a plot of the share of admitted inputs over time for a quiet and a noisy channel.
-   Status: failed (2026-11-15; log entry "Task 5"). With the channel's usual taken over admitted messages, the quiet channel goes deaf to its own change
-   (3 seeds of 3); raw surprise is no worse, no better. Taking it over everything the channel said restores the change on 3 seeds and is in `10-proposals.md`,
-   awaiting a decision; the noisy channel then lets ordinary noise in with the meaningful message.
+   Status: failed (2026-11-15; log entries "Task 5" and "Correction to Task 5"). With the channel's usual taken over admitted messages, the quiet channel goes deaf
+   to its own change (3 seeds of 3); raw surprise is no worse, no better. The cause is not the one first written: the first message of an empty stream (8.7 nats) enters the
+   statistics and, once the gate closes, they freeze (z = 0.08–0.15 for the change). Taking the usual over everything the channel said restores the change on 3 seeds
+   (in `10-proposals.md`, with the corrected cause); the noisy channel then lets ordinary noise in with the meaningful message. Not retried on the model of task 25.
 6. **A world that can be explored** (4.6). The "look" action: it writes an address or a query, the world's answer comes into the stream
    (read-only: files in its own folder, search, pages by address). Compare with passive feeding by repeats and new topics, three seeds.
    This is also a repeat of experiment A2 with a working input.
@@ -70,6 +72,8 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    retellings; the stream with part of the context hidden (4.7).
    Measure: recall by question and by continuation; answers about a day not lived (whether "I don't know" survived);
    the manner of free thoughts (as in E4); the control set. Main question: can it remember without false memories.
+   Status: in progress (2026-11-15; stopped by Aleksei before the end, so that the model is chosen first; log entries "Task 7" and "Task 7, stopped",
+   code `experiments/07-what-to-teach/`). The first nights ran on the Qwen3.5-9B chat model; on a new base model they must be repeated.
 8. **The first full cycle.** A day in the core (tasks 2 and 6) → sleep on the lived stream → waking with empty working memory.
    Check: does it remember yesterday's inputs (the questions are built by a script from the observer log), have the topics and the manner changed.
    Main check: wake it with no initial text at all — does it know who it is and what it was occupied with.
@@ -104,6 +108,7 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
 
 19. **The large model** (4.14). What to use to run and train the 27B at the same time. Start by checking whether the training fits
     (`sketches/sleep/e5_27b.py`, weights `greghavens/Qwen3.8-27B-bnb-4bit`).
+    Status: in progress (2026-11-15; the check is part of task 25: one training step of the adapter per candidate model with the peak memory).
 20. **A window in live mode.** Currently `sketches/window` plays back a recording; it needs to read a growing log.
 21. **Organs on request** (4.11). How it asks Aleksei for a new tool and how he connects it.
 
@@ -129,3 +134,11 @@ Not experiments but reasoning: the hard questions in 4.17 and the open questions
 24. **Voluntary sleep and the input threshold** (4.13). Question: does it use sleep and the input threshold by itself, without rules about content?
     Method: two days with different density of noisy and meaningful input; the actions "fall asleep" and "wider/narrower eyes".
     Done when: a curve of repeats and own surprise; when it decided to sleep; recall after sleep.
+25. **Which model carries the stream** (Aleksei's instruction, 2026-11-15). Question: which of Qwen3.8-27B (4 bits), Qwen3.5-9B-Base and Gemma-4-12B (base)
+    holds a stream that does not turn into an assistant, does not copy the last input and does not fall into a rut, and does a night of training fit
+    beside it on the 24 GB card. Method: the same world for every model (consecutive paragraphs of one article, no first text about itself), the same measures,
+    bare text against chatml for the 27B, plain sampling against a ban on repeated 8-grams, three seeds; then one training step of the adapter per model with the peak memory.
+    Not tested: the Qwen3.5-9B chat model (tasks 3 and 4 show what it does), YandexGPT-5-Lite and GigaChat3 (Aleksei's decision). Set aside for later: the OLMo-3 7B
+    `stage1` checkpoints (the only base model with no mid-training data; English only), Nemotron-3.5 30B-A3B and LFM2.5 24B-A2B (MoE; adapter training on experts unchecked).
+    Done when: a table by model and condition, ten raw examples per model read with the eyes, a choice with the numbers.
+    Status: in progress (2026-11-15; log entry "Task 25", code `experiments/25-model-choice/`).

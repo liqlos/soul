@@ -80,3 +80,18 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
   with the meaningful message (25–27% → 27–37%), and a channel that always reports something new gets in at 12–27% rather than staying under the 10% I promised.
   So the definition helps the quiet channel, which was the point, and does not make the gate selective in a channel that has no habit to break.
 - **Aleksei's decision:**
+
+### 2026-11-15. Decision on "The first turn as a document" (Aleksei, in conversation)
+- Accepted in the direction of the proposal: first settle the model and the opening of the stream by measurement. The chat model Qwen3.5-9B is not kept as a control (tasks 3 and 4 already show what it does).
+  Candidates: Qwen3.8-27B (4 bits, already the best model that runs on this card), Qwen3.5-9B-Base and Gemma-4-12B base. YandexGPT-5-Lite and GigaChat3 are rejected;
+  the OLMo-3 7B `stage1` checkpoints are set aside for later. The stream starts with no first text about itself. Done as plan task 25.
+- Left open until task 25 is read: how to give "who wrote this token" without chat tokens (4.3, 4.17), if the winner is a base model.
+
+### 2026-11-15. Correction of the cause in "The channel's usual must not be computed from what the gate let in"
+- **Who:** the assistant of Aleksei, after rereading `experiments/05-input-by-surprise/results.json` (see "Correction to Task 5" in the log).
+- The remedy of that entry, the statistics over everything the channel said, stands: it was checked by the gate `habit_all`. The cause written there does not: the mean of the quiet channel
+  at the switch was 1.1–1.2 nats and its spread 2.8–3.0 nats, not 0.07 and 0.1, because the first message of an empty stream (8.7 nats) enters the statistics; the changed message then had z = 0.08–0.15
+  against a threshold of 1, and the statistics froze because the gate admitted nothing afterwards. "The sigmoid saturates the wrong way" is wrong: it is monotonic in |z|.
+- What it affects: 4.5 should also say how the statistics start: the first messages of an empty context do not set the channel's scale (skip the first message, or start from a prior spread).
+  To be settled in a later run of task 5 on the model of task 25; not before.
+- **Aleksei's decision:**

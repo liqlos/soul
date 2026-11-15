@@ -51,7 +51,9 @@ There is no goal among these things, and this is deliberate (4.9).
 - Qwen3.5 has a hybrid cache: 24 `linear_attention` layers compress the past with loss, only 8 have full attention.
   The nominal context is 262,144 tokens: there may be no "natural" limit for a day, and the working limit is set by the service layer.
 - Measured on sketches with a window, not with a stream: without input the tape of 300 thoughts falls into a rut (A1);
-  Qwen3.8-27B on a 3090 gives about 83 tokens per second.
+  Qwen3.8-27B on a 3090 gives about 83 tokens per second (through the served model, not through transformers).
+- Measured in the core on the Qwen3.5-9B chat model (tasks 3 and 4): the stream takes its first text and every later input as a document to continue,
+  copying up to 94% of its words, and falls into a rut; a base model has no assistant form but the same rut. The model and the framing are being chosen (task 25).
 
 ### 4.4. Perception and trust
 
@@ -273,7 +275,7 @@ influenced by thought, some cannot. Here it is the same.
   A snapshot after every night; thin out the old ones.
 - One 3090 for now; a second would make it possible to learn and think at the same time, to grow several variants of the night, to keep a twin.
 - The engine must be able to do in one place: scores for every token, intervention in token choice, saving the cache, adapters and training.
-  The served model cannot do this; through transformers everything is there, but slower (plan, task 19).
+  The served model cannot do this; through transformers everything is there, but slower (plan, tasks 19 and 25).
 
 ### 4.15. Simulation check
 

@@ -64,7 +64,7 @@ The `soul/` library (in an experiment folder it connects itself, through `PYTHON
   `peek_surprise(text, channel)` — the surprise of a candidate input without recording it in the stream (section 4.5);
   `think(n)` — it writes n tokens itself; `mean_surprise(writer, last)`; `save` and `restore`; the `limit` parameter and the `ContextFull` exception —
   the limit of working memory; `log_path` — the observer log, one line per token. It cannot write special tokens itself.
-  `framing="chatml"` wraps the turns of both writers in special tokens (`writer="frame"`), `framing=None` feeds bare text; which framing is right is a question for task 4.
+  `framing="chatml"` wraps the turns of both writers in special tokens (`writer="frame"`), `framing=None` feeds bare text; task 4 showed that chat framing does not stop the assistant form, so the model and the framing are decided by task 25.
 - `soul.sleep` — the adapter: `add_adapter`, `item` and `windows` (text and a long stream into examples with a weight on each token),
   `train`, `get_state` and `set_state` (a snapshot), `scale_adapter` (weaken everything learned), `save_adapter`, `load_adapter`.
 

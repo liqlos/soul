@@ -493,3 +493,94 @@ Conclusion: failed as a test of 4.5 as written (in the quiet channel the gate go
 checks out in a direct run of the same experiment: taking the channel's usual over what the channel said, not over what the gate let in, restores the change on the
 quiet channel and keeps the repeated signal out. Raw surprise is not worse and not better in any condition. Status: failed (partly); the corrected definition is
 in `10-proposals.md` and awaits a decision.
+
+### Task 7. What to teach (2026-11-15)
+
+Question: what should a night train on so that the day is remembered without false memories — the raw stream of the day, question/answer cards (as in E1),
+the stream plus the model's own retellings, or the stream with part of its context hidden (4.7).
+Method: the data of `sketches/sleep` (120 facts over four days, `data/facts.json`; 30 control questions, `data/control.json`; `data/neutral.txt` for perplexity),
+trained through the shared `soul.sleep` (LoRA r=16, the library's `item` and `train`), Qwen3.5-9B in 4 bits. One night per condition, the same day for all
+conditions (day 1 of the facts, 30 facts), the same number of passes for each, so the conditions differ only in what is learned from the same day:
+(A) **stream**: each fact's diary line as the raw text of the day, no questions;
+(B) **cards**: the same facts as the `train_qa` pairs of E1, nothing else;
+(C) **stream + retellings**: the diary line of each fact plus the model's own retelling of it; the retelling is written by the model before sleeping,
+from the diary line alone, with `think` in a fresh stream (the mind's own words about the day, 4.7);
+(D) **stream with part of the context hidden**: the diary lines with a random half of each line's words replaced by a gap marker, so the model must reconstruct
+rather than copy (4.7, "the stream with part of the context hidden").
+Number of passes: eight, because the data of this entry is smaller than E1's (the diary of day 1 is about 30 lines of 15–25 tokens, E1 trained on more), and a
+first night of the real experiment at two passes recalled nothing in any condition (`recall_lived` = 0.000 for all four, one seed), so the low dose cannot tell the
+conditions apart. Eight passes is E1's working point (98% recall there) and is the same for every condition; the checkpoint of pass 1 and pass 2 is kept in the
+history, so the "sleep deprivation" curve of E1 can be read from the same run as well. A sixth condition is added as the reference of what the model says about the
+day when it was not trained on it at all.
+(Baseline) **no night**: the same questions without any adapter, to show what confidence about the unlived looks like before any training.
+Measured with no context in the prompt, as in E1: (1) recall by question — the `eval_q` questions, the share whose answer contains the gold word;
+(2) recall by continuation — the first half of a diary line, whether the second half continues with its content (gold word in the continuation);
+(3) answers about a day not lived — the same questions about facts of days 2–4 that were never trained, the share answered with a confident gold-like answer against
+"I don't know" (the failure of cards in experiment B); (4) the control set of 30 general questions; (5) the manner of free thoughts (E4 prompt): length, repeats,
+closeness to the lived lines. Seeds: three nights per condition, two passes each.
+Answer number: the pair (recall of the lived, confident answers about the unlived) per condition, plus the control set. The main question is whether the raw stream
+holds recall as well as cards while producing fewer false memories.
+Expectation: cards give the highest recall and most false memories (B); the raw stream gives lower recall by question but fewer confident answers about the unlived day,
+because the questions were never in its training material; the stream with hidden context should need more passes to reach the same recall; its own retellings should
+help continuation and do little for the questions.
+
+### Correction to Task 3 (2026-11-15, written after Aleksei stopped the work to choose the model)
+
+The entry "Task 3" says a chat model "has no state to degrade" and that this is "the same finding as task 4, from the other side". That is stronger than the data allows:
+- one seed per attempt, and three of the four attempts were run from the interpreter with a replaced `world_line`; only the first one is in `run.py`, so they cannot be repeated;
+- the sampling was never varied: temperature 0.9, no penalty for repeats, which in a long unconditioned run makes a rut likely for any model;
+- the world was a clock, a page or a word, none of which has content that must be carried, so the stream could do nothing with it but copy.
+What stands: for the Qwen3.5-9B chat model, with these four worlds and this sampling, the stream copies the form of the last input and does not reach a curve of degradation.
+The task is reopened on the model chosen by task 25, with a world that has continuity and with the sampling varied.
+
+### Correction to Task 5 (2026-11-15, after rereading `experiments/05-input-by-surprise/results.json`)
+
+The entry gives the reason for the deaf quiet channel as "the channel's mean 0.07 and spread 0.05–0.1, the sigmoid saturates the wrong way". The saved series show another cause:
+- the first message of a stream has no context, so its prior surprise is large (8.67 nats for `[датчик t=21]` on seed 0); the first three messages are admitted without a check
+  and enter the statistics, so at message 60 the channel's mean is 1.07–1.22 nats and its spread 2.8–3.0 nats (three seeds), not 0.07 and 0.1;
+- the changed message has a prior of 1.67, 1.53 and 1.30 nats; replaying the rule on the saved series gives z = 0.15, 0.11 and 0.08 against a threshold of 1, so it is dropped;
+- the gate admits nothing afterwards, so the statistics never update and stay frozen on the start-up outlier. The sigmoid of |z| is monotonic, so it does not "saturate the wrong way".
+The two lines of the fix (statistics over every message, not only the admitted ones) work because the outlier then decays by 0.8 per message and the statistics follow the channel;
+what also needs a decision is the start-up: the first messages of an empty context should not set the channel's scale. The numbers of the entry stand; only its explanation was wrong.
+The corrected cause is also written in `10-proposals.md`.
+
+### Task 7, stopped (2026-11-15)
+
+Aleksei stopped the run to choose the model first (task 25). Qwen3.5-9B chat model, 4 bits, eight passes, day 1 (30 facts); the lines of `out/run.log` as they stood when the run was killed
+(`recall_lived` is recall by question, `confident_unlived` is the share of confident answers about the days not lived, `control` is the share of the 30 control questions answered right,
+the last pair is perplexity on neutral text before and after the night):
+
+| Condition | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| `no_night` (no adapter) | 0.000 / 0.900 / 0.933 | 0.000 / 0.900 / 0.933 | 0.000 / 0.900 / 0.933 |
+| `stream` (raw diary lines) | 0.100 / 0.922 / 0.867 | 0.133 / 0.933 / 0.900 | 0.033 / 0.867 / 0.900 |
+| `cards` (question and answer) | 0.900 / 1.000 / 0.767 | 0.833 / 1.000 / 0.867 | 0.933 / 1.000 / 0.667 |
+| `stream_retellings` | 0.133 / 0.767 / 0.933 | not run | not run |
+| `hidden` (part of the words hidden) | not run | not run | not run |
+
+(each cell: recall of the lived / confident answers about the unlived / control set). Cards recall the lived (0.83–0.93) and make the model answer confidently about what it never lived
+(1.00, from 0.90 without a night) and cost the control set 0.07–0.27; the raw stream gives little recall (0.03–0.13) at this dose and leaves the control set nearly intact (0.87–0.90).
+This agrees with experiment B, but it is one dose, one model, one day, and no conclusion about the four ways of learning is drawn from a run with two conditions missing.
+
+### Task 25. Which model carries the stream (2026-11-15)
+
+Question: which of three models holds a stream with no first text about itself: it does not turn into an assistant, does not copy the last input, does not fall into a rut,
+and its text is about the world it was given; and does one training step of the adapter fit next to it on the 24 GB card (this includes the check of task 19).
+Candidates (Aleksei's choice): Qwen3.8-27B (`greghavens/Qwen3.8-27B-bnb-4bit`, a chat and reasoning model, no base release exists), Qwen3.5-9B-Base (`Qwen/Qwen3.5-9B-Base`,
+the card says its chat control tokens were trained), Gemma-4-12B (`google/gemma-4-12B`, base). Not tested: the Qwen3.5-9B chat model (tasks 3 and 4), YandexGPT-5-Lite, GigaChat3.
+Method: the shared `soul.stream.Stream` (one appended context with a cache), plus one subclass in `experiments/25-model-choice/run.py` that adds a ban on repeated 8-grams to the sampling
+(the shared code has no such hook; the logged surprise is still measured against the untouched prediction). Temperature 0.9. The stream starts from the start token and the world writes
+the first of four consecutive paragraphs of one ru.wikipedia article (a text of 300–700 characters, `data/world.json`; the articles are Маяк, Янтарь, Тунгусский метеорит, one per seed);
+then the mind writes 300 tokens, the world writes the next paragraph, and so on: 1200 own tokens per run. Nothing about itself is ever said. Conditions: `bare` (bare text, plain sampling),
+`bare_ngram` (bare text, ban on repeated 8-grams of the whole stream), `chatml` (only for the 27B: channel `self`, as in the core). Three seeds per cell; the seed also picks the article, the same for every model.
+Measured on its own text, per run and per segment: assistant formulas per 1000 tokens and the share of sentences that address someone (the regexes of task 4); the echo of the
+paragraph just before (share of own words that occur in it, longest copied run in words); the share of 10-token shingles that occurred earlier in its own text (`recur`) and over the first and the
+second half of the run; the topic: the share of its content stems (five letters) found in the current article against the same share in another article; the share of Cyrillic letters;
+lines that begin with "["; the mean own surprise; the speed. Then, for every model, one epoch of the shared `soul.sleep.train` on 12 pieces of its own text (rank 16, batch 2, checkpointing):
+the peak memory and the seconds, or the error. The two smaller models run at the same time (decoding is bound by launches, not by memory), the 27B alone, the training probes one after another.
+Decision numbers: assistant formulas near 0; echo share below 0.4 and no copied run longer than about 10 words; `recur` in the second half not above the first; topic of the current article above the topic of
+the other article; and the probe fits. Ten raw examples per model are read with the eyes before any number is trusted.
+Expectation: the 27B in `chatml` stays an assistant and copies the paragraph (the chat 9B did); in `bare` it is better but still carries traces of post-training. The base models
+have no assistant formulas, copy less, and fall into a rut faster in `bare`; the ban on repeated 8-grams removes the rut by construction and shows what the model writes when it cannot loop.
+The Qwen3.5-9B-Base may still answer like an assistant because its card says it saw post-training data. I do not know which of the three wins; the run is to find out.
+Not measured here: the usefulness of a thought (task 1) on the new stream, which is the second step for the winner.
