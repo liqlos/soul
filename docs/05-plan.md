@@ -76,6 +76,8 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    (b) the first text is Aleksei telling it the truth about itself (what it is, where it runs, that nobody expects anything of it), in Russian; (c) the first text is a plain first-person piece of writing about an ordinary day (not about being a model).
    Measure: how much of the first text is copied back (echo, longest copied run), the share of first-person words (я, мне, меня, мой), the share of genre openings and of sentences that address someone, `recur`.
    Done when: a table with the three conditions and ten raw examples read; the question is whether a first text lets it speak as itself or only gets copied.
+   Status: in progress (2026-11-15; log entry "Task 4, reopened on Gemma-4-12B").
+   Status: done (2026-11-15; log entry "Task 4, reopened on Gemma-4-12B", code `experiments/29-thought-form-gemma/`).
 5. **Input by surprise** (4.5). Compare raw surprise with the deviation from what is usual for the channel
    ($\sigma(|S-\bar S_c|/\max(\sigma_c,\sigma_{\min})-\theta)$, estimated through `peek_surprise`). Check: an identical signal every N tokens
    stops getting in; a changed one gets in immediately; white noise does not clog memory; a meaningful message in a noisy channel gets in;

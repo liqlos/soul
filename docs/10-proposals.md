@@ -95,3 +95,16 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
 - What it affects: 4.5 should also say how the statistics start: the first messages of an empty context do not set the channel's scale (skip the first message, or start from a prior spread).
   To be settled in a later run of task 5 on the model of task 25; not before.
 - **Aleksei's decision:**
+
+### 2026-11-15. Correction: `run.sh` in the skeleton is not to blame; it was my reservation taken by hand
+- **Who:** the worker model, right after writing the entry below ("`run.sh` in the skeleton leaves the GPU reserved…"). That entry is wrong and is kept only so it is not silently removed.
+- **What I got wrong:** I claimed the EXIT trap of the skeleton's `run.sh` does not fire after the `run.py | tee` pipeline. Checked in a scratch folder with a stub `gpu.sh`
+  and a `run.py` that exits 1: the trap fires, `give` is called, and `./run.sh` exits with 1, both with the plain pipeline and with a `run.py` that fails inside a run.
+  The skeleton as written gives the card back on every exit path and passes the status of `run.py` to the caller.
+- **What actually happened in task 4:** before launching the run I took the reservation by hand (`bin/gpu.sh take 1`) and only then started `./run.sh` inside tmux. The script sees
+  `.gpu/reservation.json` already present, sets `had_gpu=1` and deliberately does not install its own trap — it must not release a reservation someone else took. The card stayed
+  reserved because the run ended and nobody gave it back, which is exactly what the script is designed to leave to the caller in that case. `bin/gpu.sh give` released it.
+- **What it affects:** nothing in the shared code or the skeleton. It affects how the next runs are started: do not take the reservation by hand before `./run.sh`, let the script do it.
+- **What I rely on:** the reproduction in `/tmp/opencode/trapcheck` and `/tmp/opencode/trapcheck2` (stub `gpu.sh`, `run.py` exiting 1: `took` → `running` → `gave`, exit status 1),
+  and the log entry "Task 4, reopened on Gemma-4-12B", where the run's own output ends with "done in 1807 s" while our reservation was still listed.
+- **Aleksei's decision:**

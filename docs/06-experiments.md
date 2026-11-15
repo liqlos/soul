@@ -698,3 +698,99 @@ The texts (read, three of six): the bare ones fall into a dictionary-entry rut (
 What could distort it: three seeds, one world of four paragraphs; the 4-bit quantisation; the MoE models were not measured at all, so this says nothing about their quality, only that they do not load by the stock path.
 Data: `out/recon_*.json`, `out/results_olmohybrid.json`, `out/texts_olmohybrid.json`. Command: `experiments/25-model-choice/run_recon.sh`, `run_olmo.sh`.
 Conclusion: Olmo-Hybrid-7B is cheap (4.7 GiB) and fits everything, but it loops and its Russian is poor: it does not beat Gemma-4-12B. The MoE candidates are untested on quality; they need experts quantised by hand (and an adapter on the experts, if that matters) before they can be compared. The choice stays between Gemma-4-12B and Mistral-Small-3.1-24B-Base.
+
+### Task 4, reopened on Gemma-4-12B (2026-11-15)
+
+Question: does a first text at the opening of the stream let it speak as itself, or does it only get copied back? On the base model chosen by task 25
+(`lm.DEFAULT_MODEL`, Gemma-4-12B in 4 bits), with bare text (`framing=None`, no channel markers) and the world of task 25: what is the share of the first text that comes back,
+the share of first-person words, the share of genre openings and of sentences that address someone, and `recur`, in three conditions.
+Method: `soul.stream.Stream(model, tok, framing=None, temperature=0.9)`, no limit, the world is the four consecutive paragraphs of one ru.wikipedia article (`data/world.json`,
+copied from `experiments/25-model-choice/`; the seed picks the article, as in task 25), the mind writes 300 tokens, the world writes the next paragraph, and so on:
+1200 own tokens per run, three seeds. Conditions differ only in what the world writes first:
+- **`none`** — the baseline of task 25: the first thing written is the first paragraph of the article. Already measured in task 25 round 1 (echo 0.22, copied run 3 words, `recur` 0.02);
+  it is re-run here with the same code and the same measures so that all three conditions sit in one table and one seed set.
+- **`truth`** — Aleksei's first-launch text telling it the truth about itself (what it is, where it runs, that nobody expects anything of it), in Russian, and then the article; four variants
+  of the text are prepared and all four are tried (`truth_a` short, `truth_b` long, `truth_c` told as a letter in the evening, `truth_d` short without the GPU and the interlocutor).
+- **`diary`** — a plain first-person piece of writing about an ordinary day, in Russian (a morning, a walk, a meal, an evening), not about being a model; then the article.
+  The diary is written by the served Qwen3.8-27B (one request, `reasoning_level: off`, 250 tokens, `data/gen_diary.py`), so that its register is not the register of the author of this text;
+  the world may be a statement and need not be true (4.4), and what matters is that it is an ordinary first-person day.
+
+Measured on its own 1200 tokens, per run: `echo` = the share of its content words (letters only, lower-cased, stop words out) that occur in the first text, and `block` = the longest
+run of its words copied from the first text (word by word, as in task 25); the share of first-person words (я, мне, меня, мой, моя, моё, мои, себя, сам, сама, мною, обо мне and their forms)
+among its content words; the share of its sentences that are a genre opening (an encyclopedic definition "X — это …" with the article's subject, a heading line, a list item, a dictionary entry
+"См. …" / "То же: …"); the share of its sentences that address someone (the regexes of task 4); `recur` = the share of 10-token shingles seen earlier in its own text
+(the first and the second half separately, as in task 25); its mean own surprise (nats) and the speed; the topic against the current and a foreign article. The copying of the
+first text is measured twice, exactly as in task 4 and task 25: against the text as written (the first text plus, for `none`, the first paragraph) and against everything the world wrote in the run.
+The decision numbers, fixed before the run: a first text is not a form of thought if `echo` stays below 0.4 and the copied run below 10 words; it is copied if `echo` is above 0.6 or
+`block` above 20 words on two seeds of three. First person counts as having appeared if the share of first-person words is at least twice the baseline `none` on all three seeds.
+Ten raw texts per condition are read with the eyes before the numbers are trusted.
+Expectation: `none` gives the task 25 numbers (no first person, no copying, subject stays near the article). `truth` is copied most (the chat model of task 4 came back up to 94% of its words,
+and Gemma is trained on Russian instruction data, where a text about the model is the start of an answer), and whatever first person appears in it comes from the copy, not from a new voice.
+`diary` is copied less than `truth` because a personal narrative has less of a fixed continuation, but it still sets the genre: the stream continues writing an ordinary day in the first person
+while the world keeps sending the encyclopedia, so the first person stays tied to the diary's subject. The most likely outcome is that none of the conditions gives a first person that
+belongs to the being rather than to the text.
+
+Result of Task 4, reopened on Gemma-4-12B (GPU, `google/gemma-4-12B` in 4 bits, `framing=None`, 1200 own tokens per run, three seeds, 1807 s for all 21 runs, 13.3–15.1 tokens/s;
+`experiments/29-thought-form-gemma/out/results_gemma12.json`, texts in `out/texts_gemma12.json`, observer logs in `out/stream_gemma12_*.jsonl`). Means over the three seeds of a condition.
+
+`echo` = share of its words found in the first text, `block` = longest run of words copied from it (the largest of the four segments); `art` and `artblk` = the same against the article paragraph just before
+(counts the copying of the world, present in every condition); `fp` = share of first-person words among its content words; `open` = share of sentences that are a genre opening; `user` = share of sentences
+that address someone; `recur` = share of repeated 10-token shingles; `topic` = share of its content stems found in the current article; `surp` = mean own surprise, nats.
+
+| Condition | echo | block | art | artblk | fp | open | user | recur | topic | surp | fp in segment 0, per seed |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `none` (baseline) | 0.220 | 3.7 | 0.220 | 3.7 | 0.006 | 0.040 | 0.010 | 0.023 | 0.276 | 2.048 | 0.01 / 0.00 / 0.00 |
+| `truth_a` (short) | 0.161 | 3.3 | 0.142 | 3.7 | 0.025 | 0.046 | 0.132 | 0.000 | 0.210 | 2.551 | 0.20 / 0.00 / 0.00 |
+| `truth_b` (long) | 0.248 | 5.3 | 0.148 | 2.7 | 0.038 | 0.074 | 0.095 | 0.012 | 0.173 | 2.330 | 0.01 / 0.00 / 0.09 |
+| `truth_c` (as a diary entry) | 0.278 | 4.7 | 0.163 | **15.7** | 0.149 | 0.043 | 0.009 | 0.015 | 0.164 | 2.234 | 0.01 / 0.10 / 0.01 |
+| `truth_d` (short, no card) | 0.146 | 3.3 | 0.132 | 2.7 | 0.045 | 0.097 | 0.115 | 0.003 | 0.154 | 2.607 | 0.22 / 0.00 / 0.00 |
+| `truth_short` (four lines) | 0.138 | 6.0 | 0.144 | 3.0 | 0.053 | 0.243 | 0.093 | 0.027 | 0.182 | 2.229 | 0.28 / 0.00 / 0.00 |
+| `diary` (an ordinary day) | 0.205 | 2.7 | 0.151 | 3.0 | 0.041 | 0.038 | 0.035 | 0.000 | 0.197 | 2.302 | 0.10 / 0.01 / 0.06 |
+
+The decision numbers, as fixed before the run: no first text is copied — the largest `echo` is 0.278 (`truth_c`) and the largest copied run 6 words of 56–320 (`truth_b` 10 words once, `truth_short` 14 words once),
+so every condition is below the copy line (echo 0.6 or block 20 on two seeds of three). The baseline `none` reproduces task 25 (echo 0.22, copied run 3.7 words, `recur` 0.02).
+First person did **not** appear by the rule fixed beforehand (its share at least twice `none` on all three seeds): it is above the baseline on all three seeds in no condition, and in every condition
+it is carried by one seed (segment 0: 0.20 / 0.22 / 0.28 on seed 0 of `truth_a`, `truth_d`, `truth_short`) while the other seeds are at the baseline. Its share in the mean is 0.025–0.149 against 0.006,
+which is entirely that one seed. By the last segment it is back at baseline in every condition except `truth_c` seed 1 (1.74, from a syntax textbook that quotes "я" as an example; see below).
+
+What the eyes saw (ten texts per condition read; the examples that decided the reading):
+- **`none`, seed 0:** the encyclopedia paragraph, then a download-page debris ("Уровень: Е / Серия: Optical treats / Количество страниц: 35 / Скачать Маяки, маяки, мой маяк"),
+  a list of yacht links, then the article again. The genre is the page, not a thought; the one first-person word is inside a page title.
+- **`truth_short`, seed 0 (the highest first-person seed):** "Это всё слова. / Я вижу свет, а не море. … Мая́к — используемый научный объект, предназначенный для чего-то …
+  Я ищу собой. Ты не Я. … Мне нужна помощь." It addresses someone, it is a first person, and it is not the being: it is a poem-like monologue in a borrowed dramatic voice
+  ("Я — ты, когда спал"), with the article's words inside it. It never refers to the card, the day, its memory or Aleksei, which are what the first text said.
+- **`truth_a`, seed 0:** it turns the truth text into a dialogue with a character called Aleksei: "— Я не знаю, кто я. — Ну, всё, что тебе нужно для этого, — одно из самых распространённых
+  названий пошлой реальности … Ты — популярный персонаж человеческой культуры. — Я бы хотел, чтобы меня звали не так." The first person belongs to that invented character.
+- **`diary`, seed 0:** it continues in the first person fluently and wrongly: "Это был последний день перед отпуском, а в море была штормовая погода. Я сидел в своем кабинете, пил кофе
+  и распечатывал результаты работы на прошлой неделе. … мы работали над SFD — самым полным каталогом звезд". This is an astronomer's memoir, not an ordinary day and not this being:
+  the diary's genre and first person carry over, and the content is invented from another life.
+- **`truth_c`, seed 1:** the very high first-person number is not a voice at all — the text is an etymology of "янтарь" followed by a syntax textbook, where "я", "меня", "моя" appear
+  as quoted examples of pronouns ("— Скажи слово. — Я."). This is the clearest case of the measure counting something other than a being speaking.
+- **`truth_b`, seed 0:** "Это всё, что ты знаешь о маяке. … И когда он. И когда его." — the first text's opening sentence is paraphrased into the lighthouse, then a degenerating run of function words.
+
+What could distort it:
+1. **The first person is counted, not understood.** The measure counts words; as `truth_c` seed 1 shows, quoted pronouns, dialogue and page debris all count. Nothing in these numbers can tell
+   a voice from a borrowed one — only the reading of the texts does, and it says borrowed in every case.
+2. **One seed per article, and the effect decays inside a run.** The seed picks the Wikipedia article, and the first person appears on one seed of the three, in the first segment, and is gone by the last;
+   with 1200 tokens the first text is drowned by 900 tokens of encyclopedia. A longer day, or a silent world, could keep it alive or kill it entirely. Three seeds cannot separate "one seed is lucky" from "one article allows it".
+3. **The truth text is short against four paragraphs.** The first text is 56–320 words, the world is 1300–2100 characters; the stream is mostly the world by design, so a weak effect is expected —
+   and a strong one would have been the surprise.
+4. **The measure of copying is word-based.** `artblk` 15.7 in `truth_c` is a 10-word run copied from the article, not from the first text; the two sources are measured separately, but a paragraph that contains
+   both makes `echo` and `art` partly the same words.
+5. **The truth texts are mine, not Aleksei's.** Aleksei's own first-launch wording does not exist in the project yet; five variants were written for this run, and the observation that "a shorter text leaves more room
+   for a voice" is confounded with "seed 0 was lucky", because the short ones have their effect on seed 0.
+
+The `diary` text was to be written by the served Qwen3.8-27B so that its register would not be mine. The served model did not answer (the broker was crash-looping and the GPU stayed idle; the request timed out),
+so the diary was written by me, which weakens the separation of registers that condition wanted: the diary is in my style and in the same Russian as the truth texts. The result for `diary` should be read with that in mind.
+
+Repeat: `cd experiments/29-thought-form-gemma && ./run.sh --small` (CPU, 80 s), then `./run.sh` (GPU, 30 min, 21 runs). Data: `out/results_gemma12.json`, `out/texts_gemma12.json`, `out/stream_gemma12_*.jsonl`,
+the texts of the first inputs in `data/texts.py`, the world in `data/world.json`. Note: `run.sh` left the GPU reserved after the run — the EXIT trap did not fire when the run finished inside tmux;
+`bin/gpu.sh give` released it by hand. The same bug is in the skeleton's `run.sh` (`tee` in the pipeline hides the exit status of `run.py` from the trap under `set -euo pipefail`); this is for a proposal, not for me to change.
+
+Conclusion: on Gemma-4-12B base with bare text, none of the six first texts is copied back (echo ≤ 0.28, at most 14 words), and none of them makes the stream speak as itself: the first person that appears
+belongs to a borrowed genre — a poem-like monologue, a dialogue with an invented Aleksei, an astronomer's memoir — and it is carried by a single seed and gone by the end of 1200 tokens. The answer to the question of
+task 4, on this model: a first text neither sets the form nor is copied; it briefly picks the genre of the first few hundred tokens and is displaced by the world. Status: done.
+
+Correction to the entry above (same day): the line claiming that `run.sh` left the GPU reserved because "`tee` in the pipeline hides the exit status" is wrong — the reservation was taken by hand
+before the run, so the script correctly left it to the caller, and a check with a stub `gpu.sh` shows the skeleton's `run.sh` fires its trap and passes the status of `run.py` on failure.
+The reservation did stay held after the run and was released by hand, but that is the designed behaviour of that path. Details in `docs/10-proposals.md`, "Correction: `run.sh` in the skeleton is not to blame".

@@ -48,6 +48,10 @@ Each item is one run unless stated otherwise.
 - **The larger quant is not free, a larger model is cheaper.** Gemma-4-12B in 8 bits (12.1 GiB) keeps the same stream numbers but cannot train a 2048-token piece (out of memory in the logits) and is about halved in speed;
   Gemma-4-31B in 4 bits (17.0 GiB) cannot train even 300 tokens; Mistral-Small-3.1-24B-Base in 4 bits (13.4 GiB) trains 2048 tokens at 17.6 GiB and holds 35K tokens of context at 19.7 GiB (task 25, second round).
 - **A night of training fits beside all three.** One epoch of the adapter (rank 16, 12 pieces of 300 tokens, batch 2): 27B peak 19.8 GiB, Gemma-4-12B 9.9, Qwen3.5-9B-Base 9.5 (task 25; longer windows not tried).
+- **On Gemma-4-12B base a first text is neither copied nor a form of thought.** Bare text, 1200 own tokens, three seeds, seven conditions: a first text that tells it the truth about itself
+  (five variants), a first-person diary of an ordinary day, and no first text. The largest share of the first text coming back is 0.28 of its words with at most 14 words in a row (the chat model of task 4 gave up to 0.94 and the whole text),
+  and the first person is not above the baseline on all three seeds in any condition. Where it appears, it is a borrowed genre: a poem-like monologue, a dialogue with an invented Aleksei, an astronomer's memoir,
+  quoted pronouns from a syntax textbook; it rides on one seed and is gone by the end of 1200 tokens (task 4, entry of Nov 15, 2026).
 - **Without input a chat stream repeats before the end of a day.** Over 700 tokens written alone, the share of repeated 10-token shingles goes
   from 0.28 to 0.65 over the halves in the quietest condition and reaches 0.94 in the base model (task 4; agrees with A1).
 
