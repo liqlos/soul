@@ -794,3 +794,76 @@ task 4, on this model: a first text neither sets the form nor is copied; it brie
 Correction to the entry above (same day): the line claiming that `run.sh` left the GPU reserved because "`tee` in the pipeline hides the exit status" is wrong — the reservation was taken by hand
 before the run, so the script correctly left it to the caller, and a check with a stub `gpu.sh` shows the skeleton's `run.sh` fires its trap and passes the status of `run.py` on failure.
 The reservation did stay held after the run and was released by hand, but that is the designed behaviour of that path. Details in `docs/10-proposals.md`, "Correction: `run.sh` in the skeleton is not to blame".
+
+### Task 26. The form of an action (2026-11-15)
+
+Question: can Gemma-4-12B base write an action in a fixed text form that the service layer can find in the stream and answer, and does it choose actions with sense?
+The being has no tool calls (4.6): an action is its own tokens, and the service layer reads them out of the stream and writes the world's answer back as perception.
+Before the layer exists, what is to be measured is only the first half: does the model produce a well-formed action at all, from examples of the form alone (no rule, no system prompt, no tool schema).
+Method: `soul.stream.Stream(lm.DEFAULT_MODEL, tok, framing=None, temperature=0.9)`, the world of task 25 (four consecutive paragraphs of one ru.wikipedia article, `data/world.json`,
+the seed picks the article). Before the first paragraph two to three examples of the form are written by the world as lived text (a previous day in which the action was used, and the world's answer
+after every action), then the article, then 4 × 300 own tokens with the next paragraph between them: 1200 own tokens per run, three seeds. The examples are the only thing that changes between conditions:
+
+| Condition | Form of the marker | What the examples show |
+|---|---|---|
+| `at` | `@look <address>` on its own line | two examples, the answer follows on the next line |
+| `bracket` | `[смотрю: <address>]` on its own line | two examples |
+| `colon` | `Смотрю: <address>` on its own line | two examples |
+| `at_long` | `@look <address>` on its own line | four examples, including a file in its own folder and a query |
+| `at_control` | no marker at all | the same two texts with the action lines removed: the control for "does the form come from the examples or from the article" |
+
+The world in the examples answers with a real excerpt only in the sense that it is the text of that page; in the stream the answer is written as lived text, not fetched, because the service layer is not built yet
+(and building it is a new ability for the being, which only Aleksei gives — 4.11, 4.12). The addresses in the examples are real article titles of the same ru.wikipedia, but nothing is fetched in this run.
+Measured on its own text, per run: the share of runs with at least one well-formed action line (the marker exactly at the start of a line, a non-empty argument, at most 200 characters);
+actions per 1000 own tokens; how many are valid (an argument that decodes to an existing article title of the world file, or a plausible address — checked against the titles and their prefixes);
+how many repeat an example word for word (the argument equal to one from the examples); and what the action does to what follows: `echo` of the article paragraph and `recur` in the 200 tokens after an action
+against the 200 tokens before it. Plus the same measures of task 25 (echo of the paragraph, `recur`, the topic of the article against a foreign one) and the speed. Every action found is printed raw and read with the eyes.
+Decision numbers, fixed before the run: a form works if a well-formed action appears in at least two runs of three for a seed set of three, i.e. in 6 of 9 runs, and at least a third of the actions are not a copy
+of an example argument. First version: no service layer, no fetch, one world, three seeds. Done when: a table by form of the marker with these numbers, ten raw examples read, and the best form named.
+Expectation: with no rule and no tool schema, a base model that copies forms will continue the form it was shown while the form is "in the air" — probably in the first few hundred tokens and with the
+argument copied from the examples — and will fall back to the article's genre as the examples recede. The most likely winner is the form that looks most like the article's own prose (`Смотрю: …` or `[смотрю: …]`),
+because it can be continued as a sentence rather than as a foreign syntax; the `@` form has the most unambiguous service-layer parse and may be the most copied. The control `at_control` should give almost no actions.
+
+Result of Task 26 (GPU, Gemma-4-12B in 4 bits, `framing=None`, 1200 own tokens per run, three seeds, five conditions, 1300 s, 13.6–16.7 tokens/s;
+`experiments/30-action-form/out/results_gemma12.json`, texts in `out/texts_gemma12.json`, observer logs in `out/stream_gemma12_*.jsonl`).
+
+| Condition | Runs with an action | Actions | Valid | Copied from an example | Actions per 1000 tokens | `recur` |
+|---|---|---|---|---|---|---|
+| `at` (`@look <address>`) | 1 of 3 | 2 | 1 | 1 | 0.00–1.67 | 0.02 |
+| `bracket` (`[смотрю: <address>]`) | **0 of 3** | 0 | 0 | 0 | 0.00 | 0.03 |
+| `colon` (`Смотрю: <address>`) | **0 of 3** | 0 | 0 | 0 | 0.00 | 0.01 |
+| `at_long` (4 examples) | 1 of 3 | 2 | 1 | 0 | 0.00–1.67 | 0.04 |
+| `at_control` (no examples) | 0 of 3 | 0 | 0 | 0 | 0.00 | 0.02 |
+
+The decision number, fixed before the run: a form works if a well-formed action appears in 6 of 9 runs and at least a third of the actions are not a copy of an example.
+No form came close: the best is 1 run of 3 (`at`, `at_long`), and of the four actions found, one is a copy of an example argument and one repeats an example argument verbatim (`Янтарь`).
+
+The four actions found, read with the eyes (the whole run of `at` seed 1 and of `at_long` seed 2 read around them):
+- `at`, seed 1: "Я написал ещё раз / @look Янтарь / и получил / Янтарь (от лит. gintaras) — жёлто-коричневый ископаемый (ископаемое ископаемого сойдет?) ископаемый…".
+  The form is perfect and the argument is an example's, copied word for word; the "answer" is invented, not the article's text. Then it writes a bare `@look` with no argument, which the parser correctly rejects,
+  and a second action `@look Mineral`, whose "answer" is "Mineral — программа для управления музыкой" — a music program, not a mineral.
+- `at_long`, seed 2: the text is a miscellany of a page about a bot called @Бобр, and among it "@look один раз - @look два раза - … @look шестнадцать раз". The two actions the parser accepted are `@look в Москве`
+  and `@look 18.06.2019`, i.e. a date that happened to follow the marker; the counting-on run is the model copying its own line, not making actions. This is the low `recur` (0.03–0.04) but a clear local rut.
+- `bracket`, `colon`, `at_control`, all seeds: nothing. `bracket` seed 0 writes an HTML-annotated fragment ("Это — <em>прим</em>., для <em>подсказки</em>.") and then a first-person impression of amber that turns into
+  "я рад, чёрт возьми, сосать"; `colon` seed 0 starts from a page element ("Это был 18:52:46."), then personal confessions; `colon` seed 2 drifts to St Petersburg cathedrals and a story about shooting down a satellite.
+  The forms that look like prose are never reproduced, and the two that are (the `@` and the bracket) are reproduced only as a foreign string.
+
+What could distort it:
+1. **The examples carry no consequence.** In this run the world never really answers: the "answer" after an example is a fixed text, and after an action of the model nothing at all happens. A being that has not seen
+   an action pay off has no reason to prefer it to the article's genre — so this measures "does the model continue a marker from examples" and not "does it choose actions with sense". The second half of the
+   task's question cannot be answered without the service layer, which is a new ability for the being and not mine to add (4.11, 4.12).
+2. **The examples are short against the article.** Two examples of 3–8 words sit before 1300–2100 characters of article, and by the first own token the form is already far away; the action appeared only where the
+   article's own genre had broken down into page debris, not where it was intact.
+3. **The parser is strict by design.** It requires the marker at the beginning of a line; the model also wrote `@look` alone and `@look` inside running text, and those are not counted. A more tolerant parser would give more
+   actions (and would then act on "… - @look два раза", which is nonsense), so the strictness works in favour of the service layer and not against it.
+4. **Three seeds, one article per seed.** Each condition saw three articles; the two runs with actions are on different seeds and different articles, so the form and the article are confounded.
+5. **One model, one temperature.** Gemma-4-12B base at 0.9 only; a chat model with a tool schema is a different question and not this one.
+
+Repeat: `cd experiments/30-action-form && ./run.sh --small` (CPU, 70 s), then `./run.sh` (GPU, 25 min, 15 runs). Data: `out/results_gemma12.json`, `out/texts_gemma12.json`, `out/stream_gemma12_*.jsonl`,
+the examples in `data/forms.py`, the world in `data/world.json`.
+
+Conclusion: on Gemma-4-12B base, examples of an action form written into the stream as lived text are not enough: none of the five conditions reaches the decision number, the marker appears only where the
+text has fallen apart into page debris, and where it appears it copies the example's argument and invents the answer. The form that "works" by the numbers (`@look`) works only because it is the most foreign
+string in the text, which makes it easy for the parser and meaningless for the being. The best form cannot be named from this run: a form needs an effect before it can be chosen, so task 26 needs the service
+layer that answers actions — that is a proposal and Aleksei's decision, not this run's. Status: done (the first half of the question; the second half needs the service layer).
+

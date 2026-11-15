@@ -186,7 +186,8 @@ Not experiments but reasoning: the hard questions in 4.17 and the open questions
     1200 tokens, three seeds, on a world with a Wikipedia article in it. Measure: the share of runs in which a well-formed action appears, how many per 1000 tokens, how many are valid (an existing address or file), how many repeat the example
     word for word, and what the answer does to the next 200 tokens (echo, `recur`). Read ten examples. Do not write a rule about what to look at.
     Done when: a table by form of the marker with the numbers above, the best form named, the raw examples read.
-    Status: not started.
+    Status: in progress (2026-11-15; log entry "Task 26. The form of an action").
+    Status: done (2026-11-15; log entry "Task 26. The form of an action", code `experiments/30-action-form/`) for the first half of the question: no form reaches the decision number (best 1 run of 3), and actions appear only where the text has broken down into page debris; the second half (actions with sense) needs a service layer that answers actions, in `10-proposals.md`.
 27. **Long context and chunked loss on Gemma-4-12B** — proposed. Question: what is the longest stream at 4 bits that still trains in one night, and does a loss computed in chunks (not over the whole 262K vocabulary in float32)
     let 8 bits or longer training pieces fit. Method: in `experiments/27-...`, a copy of `soul.sleep.train` with the loss computed per chunk of 256 positions (the shared code is not changed); training pieces of 2048 and 4096 tokens at 4 bits;
     a stream of 128K tokens followed by training on its last 8K. Start from `experiments/25-model-choice/ctxquant.py` (measured: 4 bits 262K tokens peak 12.8 GiB, 8 bits 17.7 GiB).

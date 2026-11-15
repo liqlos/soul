@@ -108,3 +108,30 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
 - **What I rely on:** the reproduction in `/tmp/opencode/trapcheck` and `/tmp/opencode/trapcheck2` (stub `gpu.sh`, `run.py` exiting 1: `took` → `running` → `gave`, exit status 1),
   and the log entry "Task 4, reopened on Gemma-4-12B", where the run's own output ends with "done in 1807 s" while our reservation was still listed.
 - **Aleksei's decision:**
+
+### 2026-11-15. The service layer that answers an action, needed by task 26 and task 6
+- **Who:** the worker model, after plan task 26 (`experiments/30-action-form/`).
+- **What I propose:** build the smallest service layer that reads an action out of the stream and writes the world's answer back as perception, so that an action can have an effect and be learned from.
+  Scope I propose, nothing more: at every own token the layer checks whether the text written so far ends with a complete line matching `@look <argument>`; if it does, the layer fetches the argument
+  (a GET to `https://ru.wikipedia.org/wiki/<argument>` only, from the list already allowed in the experiments) or reads a file from the being's own folder, and writes the answer into the stream as the world's
+  tokens, exactly as any other perception (4.3). The action's own tokens stay in the stream, so "did — received" is learned in sleep and not recorded anywhere (4.6).
+  The layer is the only place where the format of the answer can be fixed (first 1500 characters of the page's text, a 2-second timeout, a refusal line when the page does not exist) — a hard rule of the
+  service layer, not a rule about thoughts (principle 2).
+- **What it affects:** plan tasks 26 and 6; 4.6 (the form of an action) and 4.13 (what runs always). It does not change the stream, the measurement code, or what the being thinks: it only gives the world the
+  possibility of answering. It is also the precondition for task 8 (a day with actions).
+- **Arguments:** measured in task 26: with examples only, no form reaches the decision number (best 1 run of 3), the marker appears only where the text has fallen apart into page debris, and the argument is copied
+  from the example while the answer is invented. Both "choose actions with sense" and "which form is best" need the action to have a consequence; without one, the run measures copying of a marker and nothing else.
+  In A2 (log) the voluntary look was the best of six variants (repeats 5–6%, 82 topics) — but that sketch answered the look itself; the core does not, and that is exactly the missing piece.
+- **What I rely on:** experiment log, "Task 26. The form of an action" (2026-11-15), three seeds, five conditions; A2's result quoted in `04-established.md`.
+- **Five questions:**
+  1. Remove it: without the answer an action is not an action, only a string; the ability lost is real and it is the one 4.6 is about.
+  2. No rule about the content of thoughts: the layer reads the format of a line and answers it; it never checks or forbids what is thought. The refusal text for a missing page is a fixed world answer, not a judgement.
+  3. The state acts: the answer enters the stream as perception and changes the next token.
+  4. Not copied from the human in form: nothing human is imitated; it is the being's one channel to a read-only world, which the concept already has.
+  5. What should come out by itself: after the layer exists, an action's answer should make the following tokens less surprising than a random article paragraph would (`echo`/surprise of the 200 tokens after
+     an answered action against 200 tokens before it), and the share of actions that are not copies of an example should rise above a third. If it does not, the form would have to be prescribed in code,
+     which would be an assigned form and a mistake against principle 7 and 4.16.
+- **How to check in minutes:** with the layer installed, re-run `experiments/30-action-form/run.sh` with three conditions (`at`, `bracket`, none) and three seeds on the GPU: about 25 minutes; the decision
+  numbers are those of task 26 plus the "answer lowers surprise" comparison above.
+- **Needs Aleksei's decision:** this gives the being a new ability (reading pages into its stream on its own initiative), which only he may give (4.11, 4.12, and `prompts/worker.md`, "When to stop and ask Aleksei").
+- **Aleksei's decision:**
