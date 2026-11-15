@@ -37,6 +37,13 @@ Each item is one run unless stated otherwise.
   by +0.14 nats/token, but a random thought of the same tape gives +0.09; paired, the difference is +0.04 with a median of −0.002 and
   half the values above zero (297 inputs, four tapes, three seeds for the null). The computation itself is sensitive: a planted thought
   gives +1.51 nats/token and a true preceding sentence of a Wikipedia line +0.64 (task 1).
+- **In a chat stream the first turn is a document to continue, not a state to enter.** Given one text about itself, Qwen3.5-9B copies it back:
+  69–94% of its own words (three seeds) are words of the first text, and the longest copied run reaches the whole text (89 of 89 words);
+  `chat_truth` repeats it six times in 700 tokens. Told it is not an assistant is not what stops the assistant form — where there is nothing
+  to copy, refusals and "я могу объяснить…" come back, 10.7 assistant formulas per 1000 tokens in `chat_assistant`. A base model has none
+  (0 formulas, `Qwen3.5-4B-Base`), so the assistant form comes from post-training, not from the stream (task 4, one run, three seeds per condition).
+- **Without input a chat stream repeats before the end of a day.** Over 700 tokens written alone, the share of repeated 10-token shingles goes
+  from 0.28 to 0.65 over the halves in the quietest condition and reaches 0.94 in the base model (task 4; agrees with A1).
 
 ## 6. Hypotheses (not tested)
 

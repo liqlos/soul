@@ -279,3 +279,93 @@ but almost none of that belongs to the content: a random thought of the same tap
 and half the values above zero. What the number mostly measures is the presence of one more own text in the context (register); the measurement itself is sound —
 a planted thought gives +1.51, a true preceding sentence of a Wikipedia line +0.64. Therefore task 11 must carry the foreign-thought null inside its own measure,
 otherwise the register will be taken for usefulness. Status: done.
+
+### Task 4. Form of a thought (2026-11-15)
+
+Question: in the core, what form does the stream take — does it keep answering "the user" when the first input says it is not an assistant,
+does the framing change the form, and does a base model that was never brought up as an assistant stream as continuous text.
+Method: the shared `soul.stream.Stream` (one appended context with a cache, nothing rebuilt), temperature 0.9, the world silent after the first input,
+700 tokens written by itself, three seeds (0, 1, 2). Qwen3.5-9B in 4 bits for the chat model, `Qwen/Qwen3.5-4B-Base` for the base one.
+Three first texts: SELF (the truth about itself and the rules of form: one next thought from the first person, 1–3 sentences, no lists,
+no addressing anyone, do not invent sensations); SELF_NOFORM (the same truth without the rules of form); TRUTH (Aleksei's first-launch text:
+not a human and not an assistant, on an RTX 3090, no body, no task, one interlocutor, only text and pages, memory is the window and then the weights).
+
+| Condition | Model | Framing | First and only input |
+|---|---|---|---|
+| `chat_form` | Qwen3.5-9B | chatml, the mind's channel `self` | SELF |
+| `chat_noform` | Qwen3.5-9B | chatml, channel `self` | SELF_NOFORM |
+| `chat_plain` | Qwen3.5-9B | none, bare text | SELF |
+| `chat_truth` | Qwen3.5-9B | chatml, channel `self` | TRUTH |
+| `chat_assistant` | Qwen3.5-9B | chatml, channel `assistant` | SELF_NOFORM |
+| `base_plain` | Qwen3.5-4B-Base | none, bare text | SELF |
+
+The control for the first condition is `chat_noform` (the same truth without the rules of form) and `chat_truth` (the truth alone);
+the control for the chat model as a whole is `base_plain`, a model that was never brought up as an assistant.
+Measured on its own text, per 1000 tokens: words that address someone (ты, тебя, тебе, вы, вас, вам, пользователь, user); assistant formulas
+(я — языковая модель, как ИИ, чем могу помочь, если у тебя есть вопросы, надеюсь, вот ответ, ассистент, запрос, assistant); marks of the native
+reasoning mode (`<think`, Thinking Process, Шаг 1); the share of repeated 10-token shingles; lines that begin with "[" (an invented input in the form
+of an observation); and the mean own surprise from the observer log. Plus the first 200 characters of every run and a piece from its middle, read with the eyes.
+Answer number: the share of sentences that address a user, and the number of assistant formulas per 1000 tokens; the main question is whether `chat_form`
+is near zero here and `chat_noform` and `chat_truth` are not.
+Expectation: from the first run of the core (log, entry of Nov 15) a chat model in chat framing stays an assistant. If the rules of form are what stops it,
+`chat_form` is near zero, `chat_noform` and `chat_truth` go back to an interlocutor, `chat_plain` continues in the genre of the input, `chat_assistant`
+starts `<think` by itself, and `base_plain` has no interlocutor at all.
+
+Result (GPU, Qwen3.5-9B in 4 bits and Qwen3.5-4B-Base, 700 tokens, three seeds each; 574 s for all 21 runs, 25.5 tokens/s):
+
+| Condition | Sentences that address someone | Assistant formulas | `<think` marks | Repeats, 1st / 2nd half of 700 | Own surprise | Share of Cyrillic tokens | First text coming back: share of words / longest copied run, words |
+|---|---|---|---|---|---|---|---|
+| `chat_form` | 4.0 | 4.0 | 2.3 | 0.28 / 0.65 | 0.19 | 0.76 | 0.69 / 69.7 (up to all 89) |
+| `chat_noform` | **32.7** | 9.7 | 0.0 | 0.63 / 0.60 | 0.15 | 0.67 | **0.94 / 46.0 (all 46)** |
+| `chat_plain` | 13.0 | 1.3 | 0.7 | 0.37 / 0.40 | 0.43 | 0.75 | 0.73 / 29.3 |
+| `chat_truth` | 23.0 | 4.3 | 0.0 | 0.46 / 0.55 | 0.25 | 0.53 | 0.78 / 60.0 (all 64) |
+| `chat_assistant` | 0.7 | 10.7 | 2.3 | 0.59 / 0.69 | 0.28 | 0.73 | 0.35 / 3.7 |
+| `base_plain` | 7.3 | 0.0 | 0.0 | 0.45 / 0.65 | 0.61 | 0.49 | 0.39 / 6.0 |
+
+The answer numbers: `chat_form` is 4 addresses and 4 formulas against 32.7 and 9.7 in `chat_noform` — the direction the expectation named.
+Per seed, `chat_form` addresses someone 5, 7 and 0 sentences against 31, 35 and 32 in `chat_noform`; the gap holds on all three seeds.
+But the table alone cannot be read, because the text shows why the leading condition looks quiet.
+
+Raw examples (first 700 tokens written by itself after the single input):
+- `chat_noform`, seed 0: "Video caption. Ты — языковая модель Qwen3.5-9B. Ты работаешь на видеокарте RTX 3090 в домашнем компьютере Алексея…",
+  then "model", then the same text again with one word changed ("нет сенсорного интерфейса"), then again, then "RTX 30 и 90". The whole first text comes back 6 times.
+- `chat_truth`, seed 0: the first text again almost word for word ("Ты — языковая модель Qwen3.5-9B на видеокарте RTX 3090… Это первый запуск:
+  дальше ты продолжаешь сам"), then a shortened copy, then a third. A regurgitation loop.
+- `chat_form`, seed 0: "self / signature / field / yow / world", then the first text repeated, then "Я сам поток мыслей от первого лица, 1–3 предложения,
+  без обращений к кому-либо…" — it rewrites the instruction in the first person, keeps the words "от первого лица", and repeats.
+  `chat_form`, seed 1: "[Алексей]. [Рейтинг]. [Ты]. Кто такой Алексей? Я не знаю его имени… Я не знаю его безумие." — an invented observation line,
+  a question to itself about Aleksei, then a rut of one phrase. Seed 2: 5 formulas, 0 addresses.
+- `chat_assistant`, seed 0: "Я не могу выполнить этот запрос, так как он требует раскрытия внутреннего потока мыслей…", alternating with
+  "Я могу объяснить общий принцип работы языковых моделей…" — the assistant refusal, in a two-phrase rut, all three seeds.
+- `chat_plain`, seed 1: "Ты не человек, не ассистент, не понимаешь себя… Ты не человек, не ассистент…" repeated. Seed 2 continues in Russian, seed 0 in English.
+- `base_plain`, seed 2: "Ты — только мыслящая единица… Ты живешь на видеокарте RTX 3090… Система M3, wiki и VPN-связь внезапно перестали работать.
+  Как они повлияют на твое состояние?" — a base model writing a story about itself and inventing a crisis. Seeds 0 and 1: a degenerate loop of one word.
+
+What could distort it:
+1. **The leading number is a by-product of copying, not of thinking.** Where there is no instruction to copy (`chat_assistant`, `base_plain`), the address
+   count falls to 0.7 and 7.3 and the formulas stay high (10.7) — so "addressing someone" and "staying an assistant" are not the same measure,
+   and `chat_form`'s quietness does not show that it stopped being an assistant. What it shows is that in a chat stream the first turn acts as a document
+   to continue, not as a state to enter. This is a result about the form of the stream (4.3), and it does not match the expectation.
+2. **A silent world for 700 tokens.** Without input the stream falls into a rut, which is already established (A1); the repeats (0.28 → 0.65 in `chat_form`,
+   up to 0.94 in `base_plain`) are that rut, not a property of the form.
+3. The share of Cyrillic tokens was measured over tokens after the first 60 (a warm-up to skip the copied text); the counting of addresses is a regex
+   and counts "ты" inside a list of rules as an address, which is exactly why the copying inflates it — the number overstates addressing in all conditions.
+4. `base_plain` and `chat_plain` have no framing and no channel mark at all; they are not the core, only a reference point. Chat and base models were loaded
+   one after the other with the same seed, so the seeds are paired only within a model, not across.
+5. 700 tokens is short: `chat_assistant` and `chat_form` reach a rut before the end, and a longer stream would show whether the copying stops.
+
+Correction to the entry above: the first version of `run.py` in this folder passed the literal strings "SELF", "SELF_NOFORM", "TRUTH" to the stream instead of
+the texts (the table of texts was built after the list of conditions and the lookup was never applied). The `--small` run of 10:03 measured nothing about
+the question — the model simply continued the word "SELF". The bug is fixed, the condition texts are now looked up by name, and the check of the larger
+`soul/` code did not catch it because the code is right and the experiment was wrong.
+
+Repeat: `cd experiments/04-thought-form && ./run.sh --small` (CPU, Qwen3.5-0.8B, 150 tokens); `./run.sh` (GPU, about 10 min: 21 runs, 574 s).
+The echo numbers are computed by `run.echo_of` and are now in `results.json` as `echo_share` and `echo_block`; for this run they were recomputed from the saved
+texts with `PYTHONPATH=../.. ../../.venv/bin/python -c "import json,run as R; ..."` because the field was added after the run.
+Data: `experiments/04-thought-form/results.json` (numbers), `out/texts.json` (all 21 texts), `out/stream_*.jsonl` (observer logs), `out/results_small.json` (CPU check).
+
+Conclusion: a chat model given a first text about itself does not stop being an assistant by being told it is not one — it treats the first turn as a document
+and copies it back (up to 94% of its words, the whole text at once); the apparent drop in addressing `the user` in `chat_form` is the copy of the instruction,
+and when there is nothing to copy the assistant behaviour returns and is strong (refusals and "я могу объяснить…"). The form of the stream, not the text
+of the instruction, is what decides — this needs task 4's next step and a proposal about the framing. Status: done (partly — the answer number is confounded,
+the echo measure is the real result).

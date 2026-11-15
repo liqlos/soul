@@ -47,6 +47,9 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    Also compare: a stream without special tokens (`framing=None`); a stream where the first input is Aleksei telling it the truth about itself;
    a stream inside the model's native reasoning mode (it starts it itself with `<think>`). Look first of all at whether it stops
    answering "the user".
+   Status: done (2026-11-15; log entry "Task 4"). The answer number of the entry came out confounded: the fall in addressing "the user"
+   is the model copying the instruction back (69–94% of its words). The form of the stream, not the text about itself, decides; a proposal
+   is in `10-proposals.md` with two conditions that would settle it (`chat_bare_start`, `base_bare_start`), awaiting a decision.
 5. **Input by surprise** (4.5). Compare raw surprise with the deviation from what is usual for the channel
    ($\sigma(|S-\bar S_c|/\max(\sigma_c,\sigma_{\min})-\theta)$, estimated through `peek_surprise`). Check: an identical signal every N tokens
    stops getting in; a changed one gets in immediately; white noise does not clog memory; a meaningful message in a noisy channel gets in;

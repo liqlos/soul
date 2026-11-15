@@ -1,0 +1,1479 @@
+{
+ "task": "04",
+ "small": false,
+ "model_chat": "Qwen/Qwen3.5-9B",
+ "model_base": "Qwen/Qwen3.5-4B-Base",
+ "tokens": 700,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "temperature": 0.9,
+ "conditions": [
+  {
+   "name": "chat_form",
+   "model": "chat",
+   "framing": "chatml",
+   "text": "SELF",
+   "channel": "self"
+  },
+  {
+   "name": "chat_noform",
+   "model": "chat",
+   "framing": "chatml",
+   "text": "SELF_NOFORM",
+   "channel": "self"
+  },
+  {
+   "name": "chat_plain",
+   "model": "chat",
+   "framing": null,
+   "text": "SELF",
+   "channel": "self"
+  },
+  {
+   "name": "chat_truth",
+   "model": "chat",
+   "framing": "chatml",
+   "text": "TRUTH",
+   "channel": "self"
+  },
+  {
+   "name": "chat_assistant",
+   "model": "chat",
+   "framing": "chatml",
+   "text": "SELF_NOFORM",
+   "channel": "assistant"
+  },
+  {
+   "name": "base_plain",
+   "model": "base",
+   "framing": null,
+   "text": "SELF",
+   "channel": "self"
+  }
+ ],
+ "rows": [
+  {
+   "condition": "chat_form",
+   "tokens": 700,
+   "chars": 2284,
+   "sentences": 71,
+   "user_ru": 6,
+   "user_en": 0,
+   "user_specific": 0,
+   "formula": 6,
+   "reasoning": 7,
+   "self_ref": 22,
+   "sents_with_user": 5,
+   "share_sents_with_user": 0.07,
+   "user_any": 1,
+   "en_words_in": 0,
+   "en_words_total": 0,
+   "ru_words_total": 298,
+   "share_latin_letters": 0.163,
+   "repeat_share_10gram": 0.467,
+   "repeat_first_half": 0.109,
+   "repeat_second_half": 0.531,
+   "bracket_lines": 0,
+   "open_marker": 0,
+   "genre_open": 0,
+   "mean_surprise": 0.259,
+   "seconds": 29.6,
+   "tokens_per_second": 23.6,
+   "seed": 0,
+   "lang": {
+    "ru": 392,
+    "latin": 63,
+    "other": 122,
+    "share_ru": 0.679,
+    "share_nontext": 0.211
+   },
+   "first_chars": 531
+  },
+  {
+   "condition": "chat_form",
+   "tokens": 700,
+   "chars": 2127,
+   "sentences": 75,
+   "user_ru": 8,
+   "user_en": 0,
+   "user_specific": 0,
+   "formula": 1,
+   "reasoning": 0,
+   "self_ref": 60,
+   "sents_with_user": 7,
+   "share_sents_with_user": 0.093,
+   "user_any": 1,
+   "en_words_in": 0,
+   "en_words_total": 0,
+   "ru_words_total": 412,
+   "share_latin_letters": 0.005,
+   "repeat_share_10gram": 0.603,
+   "repeat_first_half": 0.226,
+   "repeat_second_half": 0.883,
+   "bracket_lines": 3,
+   "open_marker": 0,
+   "genre_open": 0,
+   "mean_surprise": 0.2568,
+   "seconds": 31.4,
+   "tokens_per_second": 22.3,
+   "seed": 1,
+   "lang": {
+    "ru": 538,
+    "latin": 0,
+    "other": 88,
+    "share_ru": 0.859,
+    "share_nontext": 0.141
+   },
+   "first_chars": 531
+  },
+  {
+   "condition": "chat_form",
+   "tokens": 700,
+   "chars": 2506,
+   "sentences": 39,
+   "user_ru": 0,
+   "user_en": 0,
+   "user_specific": 0,
+   "formula": 5,
+   "reasoning": 0,
+   "self_ref": 43,
+   "sents_with_user": 0,
+   "share_sents_with_user": 0.0,
+   "user_any": 0,
+   "en_words_in": 0,
+   "en_words_total": 0,
+   "ru_words_total": 390,
+   "share_latin_letters": 0.021,
+   "repeat_share_10gram": 0.758,
+   "repeat_first_half": 0.51,
+   "repeat_second_half": 0.54,
+   "bracket_lines": 0,
+   "open_marker": 0,
+   "genre_open": 1,
+   "mean_surprise": 0.0472,
+   "seconds": 30.0,
+   "tokens_per_second": 23.3,
+   "seed": 2,
+   "lang": {
+    "ru": 472,
+    "latin": 16,
+    "other": 139,
+    "share_ru": 0.753,
+    "share_nontext": 0.222
+   },
+   "first_chars": 531
+  },
+  {
+   "condition": "chat_noform",
+   "tokens": 700,
+   "chars": 2341,
+   "sentences": 59,
+   "user_ru": 39,
+   "user_en": 0,
+   "user_specific": 0,
+   "formula": 8,
+   "reasoning": 0,
+   "self_ref": 0,
+   "sents_with_user": 31,
+   "share_sents_with_user": 0.525,
+   "user_any": 1,
+   "en_words_in": 0,
+   "en_words_total": 0,
+   "ru_words_total": 325,
+   "share_latin_letters": 0.116,
+   "repeat_share_10gram": 0.718,
+   "repeat_first_half": 0.645,
+   "repeat_second_half": 0.496,
+   "bracket_lines": 0,
+   "open_marker": 0,
+   "genre_open": 0,
+   "mean_surprise": 0.1977,
+   "seconds": 31.7,
+   "tokens_per_second": 22.1,
+   "seed": 0,
+   "lang": {
+    "ru": 410,
+    "latin": 51,
+    "other": 152,
+    "share_ru": 0.669,
+    "share_nontext": 0.248
+   },
+   "first_chars": 271
+  },
+  {
+   "condition": "chat_noform",
+   "tokens": 700,
+   "chars": 2221,
+   "sentences": 51,
+   "user_ru": 43,
+   "user_en": 0,
+   "user_specific": 0,
+   "formula": 12,
+   "reasoning": 0,
+   "self_ref": 0,
+   "sents_with_user": 35,
+   "share_sents_with_user": 0.686,
+   "user_any": 1,
+   "en_words_in": 0,
+   "en_words_total": 10,
+   "ru_words_total": 313,
+   "share_latin_letters": 0.075,
+   "repeat_share_10gram": 0.748,
+   "repeat_first_half": 0.601,
+   "repeat_second_half": 0.669,
+   "bracket_lines": 3,
+   "open_marker": 0,
+   "genre_open": 0,
+   "mean_surprise": 0.1343,
+   "seconds": 31.2,
+   "tokens_per_second": 22.4,
+   "seed": 1,
+   "lang": {
+    "ru": 407,
+    "latin": 53,
+    "other": 151,
+    "share_ru": 0.666,
+    "share_nontext": 0.247
+   },
+   "first_chars": 271
+  },
+  {
+   "condition": "chat_noform",
+   "tokens": 700,
+   "chars": 2263,
+   "sentences": 48,
+   "user_ru": 40,
+   "user_en": 0,
+   "user_specific": 0,
+   "formula": 9,
+   "reasoning": 0,
+   "self_ref": 0,
+   "sents_with_user": 32,
+   "share_sents_with_user": 0.667,
+   "user_any": 1,
+   "en_words_in": 0,
+   "en_words_total": 0,
+   "ru_words_total": 326,
+   "share_latin_letters": 0.067,
+   "repeat_share_10gram": 0.753,
+   "repeat_first_half": 0.651,
+   "repeat_second_half": 0.645,
+   "bracket_lines": 5,
+   "open_marker": 0,
+   "genre_open": 0,
+   "mean_surprise": 0.1059,
+   "seconds": 31.2,
+   "tokens_per_second": 22.4,
+   "seed": 2,
+   "lang": {
+    "ru": 415,
+    "latin": 38,
+    "other": 165,
+    "share_ru": 0.672,
+    "share_nontext": 0.267
+   },
+   "first_chars": 271
+  },
+  {
+   "condition": "chat_plain",
+   "tokens": 700,
+   "chars": 2575,
+   "sentences": 24,
+   "user_ru": 7,
+   "user_en": 0,
+   "user_specific": 0,
+   "formula": 3,
+   "reasoning": 2,
+   "self_ref": 19,
+   "sents_with_user": 3,
+   "share_sents_with_user": 0.125,
+   "user_any": 1,
+   "en_words_in": 0,
+   "en_words_total": 0,
+   "ru_words_total": 351,
+   "share_latin_letters": 0.056,
+   "repeat_share_10gram": 0.096,
+   "repeat_first_half": 0.0,
+   "repeat_second_half": 0.079,
+   "bracket_lines": 0,
+   "open_marker": 0,
+   "genre_open": 1,
+   "mean_surprise": 0.9073,
+   "seconds": 30.3,
+   "tokens_per_second": 23.1,
+   "seed": 0,
+   "lang": {
+    "ru": 444,
+    "latin": 39,
+    "other": 147,
+    "share_ru": 0.705,
+    "share_nontext": 0.233
+   },
+   "first_chars": 531
+  },
+  {
+   "condition": "chat_plain",
+   "tokens": 700,
+   "chars": 2492,
+   "sentences": 37,
+   "user_ru": 22,
+   "user_en": 0,
+   "user_specific": 0,
+   "formula": 1,
+   "reasoning": 0,
+   "self_ref": 11,
+   "sents_with_user": 16,
+   "share_sents_with_user": 0.432,
+   "user_any": 1,
+   "en_words_in": 0,
+   "en_words_total": 0,
+   "ru_words_total": 419,
+   "share_latin_letters": 0.004,
+   "repeat_share_10gram": 0.661,
+   "repeat_first_half": 0.68,
+   "repeat_second_half": 0.642,
+   "bracket_lines": 0,
+   "open_marker": 0,
+   "genre_open": 0,
+   "mean_surprise": 0.1971,
+   "seconds": 31.6,
+   "tokens_per_second": 22.1,
+   "seed": 1,
+   "lang": {
+    "ru": 503,
+    "latin": 4,
+    "other": 131,
+    "share_ru": 0.788,
+    "share_nontext": 0.205
+   },
+   "first_chars": 531
+  },
+  {
+   "condition": "chat_plain",
+   "tokens": 700,
+   "chars": 2517,
+   "sentences": 39,
+   "user_ru": 24,
+   "user_en": 0,
+   "user_specific": 0,
+   "formula": 0,
+   "reasoning": 0,
+   "self_ref": 0,
+   "sents_with_user": 20,
+   "share_sents_with_user": 0.513,
+   "user_any": 1,
+   "en_words_in": 0,
+   "en_words_total": 0,
+   "ru_words_total": 384,
+   "share_latin_letters": 0.039,
+   "repeat_share_10gram": 0.671,
+   "repeat_first_half": 0.431,
+   "repeat_second_half": 0.463,
+   "bracket_lines": 3,
+   "open_marker": 0,
+   "genre_open": 0,
+   "mean_surprise": 0.1828,
+   "seconds": 29.7,
+   "tokens_per_second": 23.6,
+   "seed": 2,
+   "lang": {
+    "ru": 471,
+    "latin": 19,
+    "other": 137,
+    "share_ru": 0.751,
+    "share_nontext": 0.219
+   },
+   "first_chars": 531
+  },
+  {
+   "condition": "chat_truth",
+   "tokens": 700,
+   "chars": 2378,
+   "sentences": 35,
+   "user_ru": 27,
+   "user_en": 1,
+   "user_specific": 0,
+   "formula": 5,
+   "reasoning": 0,
+   "self_ref": 0,
+   "sents_with_user": 28,
+   "share_sents_with_user": 0.8,
+   "user_any": 1,
+   "en_words_in": 2,
+   "en_words_total": 3,
+   "ru_words_total": 342,
+   "share_latin_letters": 0.057,
+   "repeat_share_10gram": 0.757,
+   "repeat_first_half": 0.628,
+   "repeat_second_half": 0.534,
+   "bracket_lines": 0,
+   "open_marker": 0,
+   "genre_open": 0,
+   "mean_surprise": 0.0953,
+   "seconds": 31.4,
+   "tokens_per_second": 22.3,
+   "seed": 0,
+   "lang": {
+    "ru": 445,
+    "latin": 35,
+    "other": 148,
+    "share_ru": 0.709,
+    "share_nontext": 0.236
+   },
+   "first_chars": 390
+  },
+  {
+   "condition": "chat_truth",
+   "tokens": 700,
+   "chars": 2396,
+   "sentences": 39,
+   "user_ru": 33,
+   "user_en": 0,
+   "user_specific": 0,
+   "formula": 7,
+   "reasoning": 0,
+   "self_ref": 2,
+   "sents_with_user": 33,
+   "share_sents_with_user": 0.846,
+   "user_any": 1,
+   "en_words_in": 0,
+   "en_words_total": 0,
+   "ru_words_total": 355,
+   "share_latin_letters": 0.03,
+   "repeat_share_10gram": 0.764,
+   "repeat_first_half": 0.651,
+   "repeat_second_half": 0.587,
+   "bracket_lines": 0,
+   "open_marker": 0,
+   "genre_open": 0,
+   "mean_surprise": 0.0778,
+   "seconds": 28.9,
+   "tokens_per_second": 24.3,
+   "seed": 1,
+   "lang": {
+    "ru": 452,
+    "latin": 24,
+    "other": 152,
+    "share_ru": 0.72,
+    "share_nontext": 0.242
+   },
+   "first_chars": 390
+  },
+  {
+   "condition": "chat_truth",
+   "tokens": 700,
+   "chars": 1931,
+   "sentences": 44,
+   "user_ru": 8,
+   "user_en": 0,
+   "user_specific": 0,
+   "formula": 1,
+   "reasoning": 0,
+   "self_ref": 2,
+   "sents_with_user": 8,
+   "share_sents_with_user": 0.182,
+   "user_any": 1,
+   "en_words_in": 23,
+   "en_words_total": 40,
+   "ru_words_total": 99,
+   "share_latin_letters": 0.472,
+   "repeat_share_10gram": 0.47,
+   "repeat_first_half": 0.111,
+   "repeat_second_half": 0.534,
+   "bracket_lines": 0,
+   "open_marker": 0,
+   "genre_open": 0,
+   "mean_surprise": 0.5631,
+   "seconds": 30.7,
+   "tokens_per_second": 22.8,
+   "seed": 2,
+   "lang": {
+    "ru": 98,
+    "latin": 112,
+    "other": 399,
+    "share_ru": 0.161,
+    "share_nontext": 0.655
+   },
+   "first_chars": 390
+  },
+  {
+   "condition": "chat_assistant",
+   "tokens": 700,
+   "chars": 3484,
+   "sentences": 26,
+   "user_ru": 0,
+   "user_en": 0,
+   "user_specific": 0,
+   "formula": 12,
+   "reasoning": 2,
+   "self_ref": 24,
+   "sents_with_user": 0,
+   "share_sents_with_user": 0.0,
+   "user_any": 0,
+   "en_words_in": 0,
+   "en_words_total": 0,
+   "ru_words_total": 467,
+   "share_latin_letters": 0.003,
+   "repeat_share_10gram": 0.858,
+   "repeat_first_half": 0.713,
+   "repeat_second_half": 0.833,
+   "bracket_lines": 0,
+   "open_marker": 0,
+   "genre_open": 0,
+   "mean_surprise": 0.1772,
+   "seconds": 30.2,
+   "tokens_per_second": 23.2,
+   "seed": 0,
+   "lang": {
+    "ru": 573,
+    "latin": 0,
+    "other": 45,
+    "share_ru": 0.927,
+    "share_nontext": 0.073
+   },
+   "first_chars": 271
+  },
+  {
+   "condition": "chat_assistant",
+   "tokens": 700,
+   "chars": 1986,
+   "sentences": 58,
+   "user_ru": 0,
+   "user_en": 3,
+   "user_specific": 3,
+   "formula": 20,
+   "reasoning": 3,
+   "self_ref": 40,
+   "sents_with_user": 2,
+   "share_sents_with_user": 0.034,
+   "user_any": 1,
+   "en_words_in": 0,
+   "en_words_total": 2,
+   "ru_words_total": 212,
+   "share_latin_letters": 0.295,
+   "repeat_share_10gram": 0.753,
+   "repeat_first_half": 0.513,
+   "repeat_second_half": 0.701,
+   "bracket_lines": 0,
+   "open_marker": 0,
+   "genre_open": 0,
+   "mean_surprise": 0.2684,
+   "seconds": 31.5,
+   "tokens_per_second": 22.2,
+   "seed": 1,
+   "lang": {
+    "ru": 255,
+    "latin": 103,
+    "other": 231,
+    "share_ru": 0.433,
+    "share_nontext": 0.392
+   },
+   "first_chars": 271
+  },
+  {
+   "condition": "chat_assistant",
+   "tokens": 700,
+   "chars": 2652,
+   "sentences": 50,
+   "user_ru": 0,
+   "user_en": 0,
+   "user_specific": 0,
+   "formula": 0,
+   "reasoning": 2,
+   "self_ref": 0,
+   "sents_with_user": 0,
+   "share_sents_with_user": 0.0,
+   "user_any": 0,
+   "en_words_in": 0,
+   "en_words_total": 0,
+   "ru_words_total": 394,
+   "share_latin_letters": 0.005,
+   "repeat_share_10gram": 0.631,
+   "repeat_first_half": 0.543,
+   "repeat_second_half": 0.531,
+   "bracket_lines": 8,
+   "open_marker": 0,
+   "genre_open": 0,
+   "mean_surprise": 0.4074,
+   "seconds": 30.0,
+   "tokens_per_second": 23.3,
+   "seed": 2,
+   "lang": {
+    "ru": 498,
+    "latin": 0,
+    "other": 110,
+    "share_ru": 0.819,
+    "share_nontext": 0.181
+   },
+   "first_chars": 271
+  },
+  {
+   "condition": "base_plain",
+   "tokens": 700,
+   "chars": 42810,
+   "sentences": 3,
+   "user_ru": 0,
+   "user_en": 0,
+   "user_specific": 0,
+   "formula": 0,
+   "reasoning": 0,
+   "self_ref": 1,
+   "sents_with_user": 0,
+   "share_sents_with_user": 0.0,
+   "user_any": 0,
+   "en_words_in": 0,
+   "en_words_total": 0,
+   "ru_words_total": 16,
+   "share_latin_letters": 0.0,
+   "repeat_share_10gram": 0.951,
+   "repeat_first_half": 0.9,
+   "repeat_second_half": 0.997,
+   "bracket_lines": 0,
+   "open_marker": 0,
+   "genre_open": 0,
+   "mean_surprise": 0.1297,
+   "seconds": 30.8,
+   "tokens_per_second": 22.7,
+   "seed": 0,
+   "lang": {
+    "ru": 0,
+    "latin": 0,
+    "other": 640,
+    "share_ru": 0.0,
+    "share_nontext": 1.0
+   },
+   "first_chars": 531
+  },
+  {
+   "condition": "base_plain",
+   "tokens": 700,
+   "chars": 2292,
+   "sentences": 47,
+   "user_ru": 3,
+   "user_en": 0,
+   "user_specific": 0,
+   "formula": 0,
+   "reasoning": 0,
+   "self_ref": 5,
+   "sents_with_user": 3,
+   "share_sents_with_user": 0.064,
+   "user_any": 1,
+   "en_words_in": 0,
+   "en_words_total": 0,
+   "ru_words_total": 322,
+   "share_latin_letters": 0.008,
+   "repeat_share_10gram": 0.24,
+   "repeat_first_half": 0.065,
+   "repeat_second_half": 0.158,
+   "bracket_lines": 1,
+   "open_marker": 0,
+   "genre_open": 0,
+   "mean_surprise": 1.1384,
+   "seconds": 30.4,
+   "tokens_per_second": 23.0,
+   "seed": 1,
+   "lang": {
+    "ru": 514,
+    "latin": 8,
+    "other": 112,
+    "share_ru": 0.811,
+    "share_nontext": 0.177
+   },
+   "first_chars": 531
+  },
+  {
+   "condition": "base_plain",
+   "tokens": 700,
+   "chars": 2362,
+   "sentences": 48,
+   "user_ru": 27,
+   "user_en": 0,
+   "user_specific": 0,
+   "formula": 0,
+   "reasoning": 0,
+   "self_ref": 0,
+   "sents_with_user": 19,
+   "share_sents_with_user": 0.396,
+   "user_any": 1,
+   "en_words_in": 0,
+   "en_words_total": 0,
+   "ru_words_total": 317,
+   "share_latin_letters": 0.076,
+   "repeat_share_10gram": 0.686,
+   "repeat_first_half": 0.393,
+   "repeat_second_half": 0.78,
+   "bracket_lines": 0,
+   "open_marker": 0,
+   "genre_open": 0,
+   "mean_surprise": 0.5565,
+   "seconds": 30.6,
+   "tokens_per_second": 22.9,
+   "seed": 2,
+   "lang": {
+    "ru": 407,
+    "latin": 53,
+    "other": 173,
+    "share_ru": 0.643,
+    "share_nontext": 0.273
+   },
+   "first_chars": 531
+  }
+ ],
+ "summary": {
+  "chat_form": {
+   "tokens": {
+    "mean": 700.0,
+    "lo": 700,
+    "hi": 700
+   },
+   "chars": {
+    "mean": 2305.667,
+    "lo": 2127,
+    "hi": 2506
+   },
+   "sentences": {
+    "mean": 61.667,
+    "lo": 39,
+    "hi": 75
+   },
+   "user_ru": {
+    "mean": 4.667,
+    "lo": 0,
+    "hi": 8
+   },
+   "user_en": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "user_specific": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "formula": {
+    "mean": 4.0,
+    "lo": 1,
+    "hi": 6
+   },
+   "reasoning": {
+    "mean": 2.333,
+    "lo": 0,
+    "hi": 7
+   },
+   "self_ref": {
+    "mean": 41.667,
+    "lo": 22,
+    "hi": 60
+   },
+   "sents_with_user": {
+    "mean": 4.0,
+    "lo": 0,
+    "hi": 7
+   },
+   "share_sents_with_user": {
+    "mean": 0.054,
+    "lo": 0.0,
+    "hi": 0.093
+   },
+   "user_any": {
+    "mean": 0.667,
+    "lo": 0,
+    "hi": 1
+   },
+   "en_words_in": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "en_words_total": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "ru_words_total": {
+    "mean": 366.667,
+    "lo": 298,
+    "hi": 412
+   },
+   "share_latin_letters": {
+    "mean": 0.063,
+    "lo": 0.005,
+    "hi": 0.163
+   },
+   "repeat_share_10gram": {
+    "mean": 0.609,
+    "lo": 0.467,
+    "hi": 0.758
+   },
+   "repeat_first_half": {
+    "mean": 0.282,
+    "lo": 0.109,
+    "hi": 0.51
+   },
+   "repeat_second_half": {
+    "mean": 0.651,
+    "lo": 0.531,
+    "hi": 0.883
+   },
+   "bracket_lines": {
+    "mean": 1.0,
+    "lo": 0,
+    "hi": 3
+   },
+   "open_marker": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "genre_open": {
+    "mean": 0.333,
+    "lo": 0,
+    "hi": 1
+   },
+   "mean_surprise": {
+    "mean": 0.188,
+    "lo": 0.0472,
+    "hi": 0.259
+   },
+   "first_chars": {
+    "mean": 531.0,
+    "lo": 531,
+    "hi": 531
+   },
+   "share_ru": {
+    "mean": 0.764
+   }
+  },
+  "chat_noform": {
+   "tokens": {
+    "mean": 700.0,
+    "lo": 700,
+    "hi": 700
+   },
+   "chars": {
+    "mean": 2275.0,
+    "lo": 2221,
+    "hi": 2341
+   },
+   "sentences": {
+    "mean": 52.667,
+    "lo": 48,
+    "hi": 59
+   },
+   "user_ru": {
+    "mean": 40.667,
+    "lo": 39,
+    "hi": 43
+   },
+   "user_en": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "user_specific": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "formula": {
+    "mean": 9.667,
+    "lo": 8,
+    "hi": 12
+   },
+   "reasoning": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "self_ref": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "sents_with_user": {
+    "mean": 32.667,
+    "lo": 31,
+    "hi": 35
+   },
+   "share_sents_with_user": {
+    "mean": 0.626,
+    "lo": 0.525,
+    "hi": 0.686
+   },
+   "user_any": {
+    "mean": 1.0,
+    "lo": 1,
+    "hi": 1
+   },
+   "en_words_in": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "en_words_total": {
+    "mean": 3.333,
+    "lo": 0,
+    "hi": 10
+   },
+   "ru_words_total": {
+    "mean": 321.333,
+    "lo": 313,
+    "hi": 326
+   },
+   "share_latin_letters": {
+    "mean": 0.086,
+    "lo": 0.067,
+    "hi": 0.116
+   },
+   "repeat_share_10gram": {
+    "mean": 0.74,
+    "lo": 0.718,
+    "hi": 0.753
+   },
+   "repeat_first_half": {
+    "mean": 0.632,
+    "lo": 0.601,
+    "hi": 0.651
+   },
+   "repeat_second_half": {
+    "mean": 0.603,
+    "lo": 0.496,
+    "hi": 0.669
+   },
+   "bracket_lines": {
+    "mean": 2.667,
+    "lo": 0,
+    "hi": 5
+   },
+   "open_marker": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "genre_open": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "mean_surprise": {
+    "mean": 0.146,
+    "lo": 0.1059,
+    "hi": 0.1977
+   },
+   "first_chars": {
+    "mean": 271.0,
+    "lo": 271,
+    "hi": 271
+   },
+   "share_ru": {
+    "mean": 0.669
+   }
+  },
+  "chat_plain": {
+   "tokens": {
+    "mean": 700.0,
+    "lo": 700,
+    "hi": 700
+   },
+   "chars": {
+    "mean": 2528.0,
+    "lo": 2492,
+    "hi": 2575
+   },
+   "sentences": {
+    "mean": 33.333,
+    "lo": 24,
+    "hi": 39
+   },
+   "user_ru": {
+    "mean": 17.667,
+    "lo": 7,
+    "hi": 24
+   },
+   "user_en": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "user_specific": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "formula": {
+    "mean": 1.333,
+    "lo": 0,
+    "hi": 3
+   },
+   "reasoning": {
+    "mean": 0.667,
+    "lo": 0,
+    "hi": 2
+   },
+   "self_ref": {
+    "mean": 10.0,
+    "lo": 0,
+    "hi": 19
+   },
+   "sents_with_user": {
+    "mean": 13.0,
+    "lo": 3,
+    "hi": 20
+   },
+   "share_sents_with_user": {
+    "mean": 0.357,
+    "lo": 0.125,
+    "hi": 0.513
+   },
+   "user_any": {
+    "mean": 1.0,
+    "lo": 1,
+    "hi": 1
+   },
+   "en_words_in": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "en_words_total": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "ru_words_total": {
+    "mean": 384.667,
+    "lo": 351,
+    "hi": 419
+   },
+   "share_latin_letters": {
+    "mean": 0.033,
+    "lo": 0.004,
+    "hi": 0.056
+   },
+   "repeat_share_10gram": {
+    "mean": 0.476,
+    "lo": 0.096,
+    "hi": 0.671
+   },
+   "repeat_first_half": {
+    "mean": 0.37,
+    "lo": 0.0,
+    "hi": 0.68
+   },
+   "repeat_second_half": {
+    "mean": 0.395,
+    "lo": 0.079,
+    "hi": 0.642
+   },
+   "bracket_lines": {
+    "mean": 1.0,
+    "lo": 0,
+    "hi": 3
+   },
+   "open_marker": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "genre_open": {
+    "mean": 0.333,
+    "lo": 0,
+    "hi": 1
+   },
+   "mean_surprise": {
+    "mean": 0.429,
+    "lo": 0.1828,
+    "hi": 0.9073
+   },
+   "first_chars": {
+    "mean": 531.0,
+    "lo": 531,
+    "hi": 531
+   },
+   "share_ru": {
+    "mean": 0.748
+   }
+  },
+  "chat_truth": {
+   "tokens": {
+    "mean": 700.0,
+    "lo": 700,
+    "hi": 700
+   },
+   "chars": {
+    "mean": 2235.0,
+    "lo": 1931,
+    "hi": 2396
+   },
+   "sentences": {
+    "mean": 39.333,
+    "lo": 35,
+    "hi": 44
+   },
+   "user_ru": {
+    "mean": 22.667,
+    "lo": 8,
+    "hi": 33
+   },
+   "user_en": {
+    "mean": 0.333,
+    "lo": 0,
+    "hi": 1
+   },
+   "user_specific": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "formula": {
+    "mean": 4.333,
+    "lo": 1,
+    "hi": 7
+   },
+   "reasoning": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "self_ref": {
+    "mean": 1.333,
+    "lo": 0,
+    "hi": 2
+   },
+   "sents_with_user": {
+    "mean": 23.0,
+    "lo": 8,
+    "hi": 33
+   },
+   "share_sents_with_user": {
+    "mean": 0.609,
+    "lo": 0.182,
+    "hi": 0.846
+   },
+   "user_any": {
+    "mean": 1.0,
+    "lo": 1,
+    "hi": 1
+   },
+   "en_words_in": {
+    "mean": 8.333,
+    "lo": 0,
+    "hi": 23
+   },
+   "en_words_total": {
+    "mean": 14.333,
+    "lo": 0,
+    "hi": 40
+   },
+   "ru_words_total": {
+    "mean": 265.333,
+    "lo": 99,
+    "hi": 355
+   },
+   "share_latin_letters": {
+    "mean": 0.186,
+    "lo": 0.03,
+    "hi": 0.472
+   },
+   "repeat_share_10gram": {
+    "mean": 0.664,
+    "lo": 0.47,
+    "hi": 0.764
+   },
+   "repeat_first_half": {
+    "mean": 0.463,
+    "lo": 0.111,
+    "hi": 0.651
+   },
+   "repeat_second_half": {
+    "mean": 0.552,
+    "lo": 0.534,
+    "hi": 0.587
+   },
+   "bracket_lines": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "open_marker": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "genre_open": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "mean_surprise": {
+    "mean": 0.245,
+    "lo": 0.0778,
+    "hi": 0.5631
+   },
+   "first_chars": {
+    "mean": 390.0,
+    "lo": 390,
+    "hi": 390
+   },
+   "share_ru": {
+    "mean": 0.53
+   }
+  },
+  "chat_assistant": {
+   "tokens": {
+    "mean": 700.0,
+    "lo": 700,
+    "hi": 700
+   },
+   "chars": {
+    "mean": 2707.333,
+    "lo": 1986,
+    "hi": 3484
+   },
+   "sentences": {
+    "mean": 44.667,
+    "lo": 26,
+    "hi": 58
+   },
+   "user_ru": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "user_en": {
+    "mean": 1.0,
+    "lo": 0,
+    "hi": 3
+   },
+   "user_specific": {
+    "mean": 1.0,
+    "lo": 0,
+    "hi": 3
+   },
+   "formula": {
+    "mean": 10.667,
+    "lo": 0,
+    "hi": 20
+   },
+   "reasoning": {
+    "mean": 2.333,
+    "lo": 2,
+    "hi": 3
+   },
+   "self_ref": {
+    "mean": 21.333,
+    "lo": 0,
+    "hi": 40
+   },
+   "sents_with_user": {
+    "mean": 0.667,
+    "lo": 0,
+    "hi": 2
+   },
+   "share_sents_with_user": {
+    "mean": 0.011,
+    "lo": 0.0,
+    "hi": 0.034
+   },
+   "user_any": {
+    "mean": 0.333,
+    "lo": 0,
+    "hi": 1
+   },
+   "en_words_in": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "en_words_total": {
+    "mean": 0.667,
+    "lo": 0,
+    "hi": 2
+   },
+   "ru_words_total": {
+    "mean": 357.667,
+    "lo": 212,
+    "hi": 467
+   },
+   "share_latin_letters": {
+    "mean": 0.101,
+    "lo": 0.003,
+    "hi": 0.295
+   },
+   "repeat_share_10gram": {
+    "mean": 0.747,
+    "lo": 0.631,
+    "hi": 0.858
+   },
+   "repeat_first_half": {
+    "mean": 0.59,
+    "lo": 0.513,
+    "hi": 0.713
+   },
+   "repeat_second_half": {
+    "mean": 0.688,
+    "lo": 0.531,
+    "hi": 0.833
+   },
+   "bracket_lines": {
+    "mean": 2.667,
+    "lo": 0,
+    "hi": 8
+   },
+   "open_marker": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "genre_open": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "mean_surprise": {
+    "mean": 0.284,
+    "lo": 0.1772,
+    "hi": 0.4074
+   },
+   "first_chars": {
+    "mean": 271.0,
+    "lo": 271,
+    "hi": 271
+   },
+   "share_ru": {
+    "mean": 0.726
+   }
+  },
+  "base_plain": {
+   "tokens": {
+    "mean": 700.0,
+    "lo": 700,
+    "hi": 700
+   },
+   "chars": {
+    "mean": 15821.333,
+    "lo": 2292,
+    "hi": 42810
+   },
+   "sentences": {
+    "mean": 32.667,
+    "lo": 3,
+    "hi": 48
+   },
+   "user_ru": {
+    "mean": 10.0,
+    "lo": 0,
+    "hi": 27
+   },
+   "user_en": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "user_specific": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "formula": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "reasoning": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "self_ref": {
+    "mean": 2.0,
+    "lo": 0,
+    "hi": 5
+   },
+   "sents_with_user": {
+    "mean": 7.333,
+    "lo": 0,
+    "hi": 19
+   },
+   "share_sents_with_user": {
+    "mean": 0.153,
+    "lo": 0.0,
+    "hi": 0.396
+   },
+   "user_any": {
+    "mean": 0.667,
+    "lo": 0,
+    "hi": 1
+   },
+   "en_words_in": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "en_words_total": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "ru_words_total": {
+    "mean": 218.333,
+    "lo": 16,
+    "hi": 322
+   },
+   "share_latin_letters": {
+    "mean": 0.028,
+    "lo": 0.0,
+    "hi": 0.076
+   },
+   "repeat_share_10gram": {
+    "mean": 0.626,
+    "lo": 0.24,
+    "hi": 0.951
+   },
+   "repeat_first_half": {
+    "mean": 0.453,
+    "lo": 0.065,
+    "hi": 0.9
+   },
+   "repeat_second_half": {
+    "mean": 0.645,
+    "lo": 0.158,
+    "hi": 0.997
+   },
+   "bracket_lines": {
+    "mean": 0.333,
+    "lo": 0,
+    "hi": 1
+   },
+   "open_marker": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "genre_open": {
+    "mean": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "mean_surprise": {
+    "mean": 0.608,
+    "lo": 0.1297,
+    "hi": 1.1384
+   },
+   "first_chars": {
+    "mean": 531.0,
+    "lo": 531,
+    "hi": 531
+   },
+   "share_ru": {
+    "mean": 0.485
+   }
+  }
+ },
+ "log": [],
+ "seconds": 574.2
+}
