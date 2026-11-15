@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Guards what only Aleksei may change (the foundation and the shared code) and keeps the append-only files append-only.
+# Override, for Aleksei or a model he explicitly authorised: SOUL_ALLOW_CORE=1 for the foundation, SOUL_ALLOW_REWRITE=1 for the append-only files.
+set -euo pipefail
+allow_core="${SOUL_ALLOW_CORE:-0}"
+allow_rewrite="${SOUL_ALLOW_REWRITE:-0}"
+protected='^(AGENTS\.md|NOTES\.md|README\.md|prompts/.*|docs/01-concept-principles\.md|docs/02-forks\.md|docs/03-architecture\.md|docs/09-history\.md|\.githooks/.*|bin/.*|soul/.*|tests/.*|sketches/.*|experiments/_skeleton/.*|experiments/README\.md)$'
+appendonly='^(docs/06-experiments\.md|docs/10-proposals\.md)$'
+bad=0
+while IFS=$'\t' read -r added deleted path; do
+  if [ "$allow_core" != 1 ] && [[ "$path" =~ $protected ]]; then
+    echo "Not allowed to change: $path; only Aleksei may do this. Write your proposal in docs/10-proposals.md." >&2; bad=1
+  fi
+  if [ "$allow_rewrite" != 1 ] && [[ "$path" =~ $appendonly ]] && git cat-file -e "HEAD:$path" 2>/dev/null; then
+    if ! python3 -c 'import subprocess,sys; p=sys.argv[1]; h=subprocess.check_output(["git","show","HEAD:"+p]); s=subprocess.check_output(["git","show",":"+p]); sys.exit(0 if s.startswith(h) else 1)' "$path"; then
+      echo "$path may only be appended to. Write a correction as a new entry." >&2; bad=1
+    fi
+  fi
+done < <(git diff --cached --numstat --no-renames)
+exit $bad

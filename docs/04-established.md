@@ -1,0 +1,57 @@
+# What is established, and hypotheses
+
+Part of the soul project log. The table of contents is [NOTES.md](../NOTES.md). Section numbers run through all documents.
+
+## 5. What is established
+
+Each item is one run unless stated otherwise.
+
+- **Speed.** Qwen3.8-27B on a 3090 gives ~83 tokens/s; a thought of 50–65 tokens takes 1.2–1.4 s (A1).
+- **Darkness leads to a loop.** Share of repeats over hundreds of thoughts 12% → 20% → 40%; 17 new topics in 300 thoughts (A1).
+- **Without sensations the model invents them.** 22–31 invented sensation lines per 300 thoughts against 2–7 with real sensations (A1).
+- **Real input helps more than a rule.** Sensations: 3% / 16% / 14% repeats and 49 topics; the rule "you are repeating yourself"
+  in the dark: 2% / 12% / 22% and 32 topics (A1).
+- **A voluntary look is the best of six variants.** Repeats 6% / 6% / 5%, 82 topics. Flaw: the sensation came
+  only after 41 looks out of 104 (A2).
+- **Sleep into the weights works on a single 3090.** Qwen3.5-9B: 30 facts of the day are recalled with no cue in the context at 98%
+  after 10 passes; training 132 s; 8.6 GB of GPU memory; adapter 173 MB (E1).
+- **Sleep deprivation is real.** Recall by sleep length: 1 pass — 7%, 2 — 53%, 3 — 88%, 5 — 93%, 7 and 10 — 98% (E1).
+- **Without repetition the old is erased.** After the third night, the first day: 3% without repetition, 97% with repetition (E3).
+- **What was lived becomes unsurprising.** The same lines: 3.31 → 0.19 nats/token. The same facts in other words: 3.63 → 2.61.
+  But an unlived day in the same style also falls: 3.30 → 2.02, so most of the fall is a learned form.
+  At equal form, lived facts can be told from unlived ones (AUROC 0.98) (E2).
+- **Sleep changes the voice.** After three nights free thoughts are three times shorter, closer to what was lived and more varied (E4).
+- **Sleep costs a little general ability.** Control set 30/30 → 28/30, perplexity +27% over three nights (E1, E3, X1).
+- **Surprise is not a ready-made sign of reality.** It separates its own ordinary thoughts from input from the world, but not invented
+  sensations from real ones (E7).
+- **Training on cards produces false memories.** About an unlived day: before training 24 refusals out of 60, after — none,
+  49–56 confident answers with someone else's fact (B).
+- **Forgetting is displacement.** The trace of the first day stays in the weights (0.67 versus 3.57 nats/token), but the fresher one answers (B).
+- **Noticing a strong intervention in the activations can be taught, but the result is a reflex, not a sense** (C).
+- **Automatic regulation by surprise in its first version gave nothing** beyond a plain schedule of sensations (A2).
+
+- **The core works on a single 3090.** Qwen3.5-9B in 4 bits: writes 20 tokens per second itself, input is recorded at about 1300 tokens
+  per second, 8 GB of memory (shared code check, Nov 15; one run).
+- **In a stream with chat framing a chat model stays an assistant:** it takes the input for a request and starts analysing it (same place; one run).
+
+## 6. Hypotheses (not tested)
+
+- The architecture of section 4 as a whole.
+- One measure (surprise) and one question ("did what follows become less surprising") are enough to select input,
+  to fix thoughts, to build trust in sources and to choose the best night.
+- The stream degrades as working memory fills; this is what sets the length of a "day".
+- A continuous, appended context gives a more coherent stream than a window of the last entries.
+- Training on the raw stream does not produce false memories the way cards do.
+- Its own retellings during sleep hold the old without storing it.
+- Fixing thoughts by usefulness removes ruts and shifts interest to what can be understood.
+- Continuing progress on the new separates what is worthwhile from noise and from what is already known (the first sign is E6).
+- Trust in a source arises by itself when training on the stream.
+- One's own is predicted better than what arrives; this is what makes it one's own.
+- An inner sense can be grown (the first attempt, experiment C, gave a reflex).
+- Night selection of variants gives development.
+- Understanding without bodily stakes is enough for it to develop concerns and goals of its own.
+- What was lived can be transplanted into another base model.
+- A segment of the day can be stored in its own small adapter and transferred into the shared one by recall, without loss compared with replaying the text (4.7; task 22).
+- A step toward the original model during a free run from an empty start blurs the ruts and keeps "I don't know", without erasing what was lived (4.7; task 10).
+- A spring to the slow copy holds what has settled better than decay does (4.7; task 9).
+- Deviation from the habitual for a channel selects input better than raw surprise (4.5; task 5).

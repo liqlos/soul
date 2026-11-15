@@ -1,0 +1,14 @@
+.venv/
+.hf/
+.gpu/
+__pycache__/
+*.safetensors
+*.gguf
+*.pt
+*.bin
+*.log
+logs/
+checkpoints/
+adapters/
+experiments/*/out/
+sketches/

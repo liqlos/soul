@@ -1,0 +1,121 @@
+# Plan
+
+Part of the soul project log. Table of contents: [NOTES.md](../NOTES.md). Section numbers run continuously across the files.
+
+## 7. Plan
+
+Version 2026-11-15. Written so that simpler models can continue it. Tasks are numbered consecutively; stages are headings.
+
+General rules: one task, one question answered by a number; first on Qwen3.5-9B through transformers
+(`.venv`, `export HF_HOME=$PWD/.hf`; before working on the GPU run `bin/gpu.sh take`, afterwards `bin/gpu.sh give`); three seeds if the conclusion matters;
+the result and its flaws go to `06-experiments.md`; newly established facts go to `04-established.md`.
+Before adding something of your own, see the five questions at the end of `08-directions.md`. Do not add bodies, goals or rules about thoughts.
+
+The state of a task is marked by a line directly under it:
+`Status: not started` | `in progress (date; where it stopped)` | `done (date; log entry)` | `failed (date; log entry)`.
+A task without such a line is not started.
+
+The order is by number, with exceptions. Do task 4 right after task 2 and before task 3: the first run of the core showed
+that a chat model in the stream behaves like an assistant (experiment log, entry of Nov 15), and everything else depends on the form of the stream. Tasks 1, 7, 12 and 19, and the confidence calculation from task 13, can be done at any time:
+they do not need the core. Task 8 needs tasks 2, 6 and 7. Task 11 needs task 1. Task 21 needs a decision from Aleksei. Task 22 needs the observer log of a day (task 2); task 23 needs the outcome of task 14; task 24 needs tasks 5 and 6.
+The code of each task lives in `experiments/NN-name/` (create it with `bin/new-experiment.sh NN name`) and relies on the shared library `soul/`. Add your own tasks at the end of the file marked "proposed".
+
+### Stage 1. Calculation on existing data
+
+1. **Usefulness of a thought.** Question: are there thoughts after which what follows turned out less unexpected? Method: in the tapes
+   `sketches/stream/out/stream_{senses,senses_only,agency,homeo_senses}.jsonl`, for each input from the world compute its surprise
+   twice, with the preceding 1–3 thoughts in the context and without them; the scorer is Qwen3.5-9B (the computation is as in `sketches/sleep/e7_real.py`).
+   Done when: the distribution of the difference, the share of positive values, the top 20 and bottom 20 examples. Expectation: close to zero almost everywhere,
+   because the world there is random pages. This is a check of the computation itself.
+   A positive control is needed: coherent text where the usefulness must be above zero, otherwise "close to zero" cannot be told apart from a broken computation.
+   In `agency` the "look" action is cut out of the thoughts, so these tapes are not suitable for the usefulness of actions. Compare the two computations from 4.8:
+   without the action and with the action in both contexts.
+
+### Stage 2. The core: a continuous stream
+
+2. **The core, first version** (4.3). Method: transformers, Qwen3.5-9B in 4 bits; a loop one token at a time with the cache kept
+   (`past_key_values`), end of text forbidden; two steps: "writes itself" (choice at temperature T) and "the world writes" (the tokens of the input
+   are recorded exactly). Observer log for each token: who wrote it, probability, surprise. The world: a clock and a text file.
+   Done when: 30 thousand tokens without rebuilding the context; the speed is recorded.
+   Status: in progress (Nov 15; the core is ready as the shared library `soul/stream.py` and tested, the speed is recorded — log, entry of Nov 15;
+   what remains is running 30 thousand tokens in a row, which is done in task 3).
+3. **Length of a "day".** Question: how does the stream change as working memory fills up? Measure by segment: repeats, own
+   surprise, speed. Done when: a curve and the place where the stream starts to degrade, or a demonstration that it does not degrade.
+4. **Form of a thought.** Compare in the core: a chat model with an initial text about itself; the same without instructions about form; the base model
+   `Qwen/Qwen3.5-4B-Base` on continuous text. Measure: the share of genre openings, repeats, invented inputs. Done when: a table.
+   Also compare: a stream without special tokens (`framing=None`); a stream where the first input is Aleksei telling it the truth about itself;
+   a stream inside the model's native reasoning mode (it starts it itself with `<think>`). Look first of all at whether it stops
+   answering "the user".
+5. **Input by surprise** (4.5). Compare raw surprise with the deviation from what is usual for the channel
+   ($\sigma(|S-\bar S_c|/\max(\sigma_c,\sigma_{\min})-\theta)$, estimated through `peek_surprise`). Check: an identical signal every N tokens
+   stops getting in; a changed one gets in immediately; white noise does not clog memory; a meaningful message in a noisy channel gets in;
+   a channel that always reports something new does not go deaf. Done when: a plot of the share of admitted inputs over time for a quiet and a noisy channel.
+6. **A world that can be explored** (4.6). The "look" action: it writes an address or a query, the world's answer comes into the stream
+   (read-only: files in its own folder, search, pages by address). Compare with passive feeding by repeats and new topics, three seeds.
+   This is also a repeat of experiment A2 with a working input.
+
+### Stage 3. Sleep
+
+7. **What to teach.** On the data in `sketches/sleep`, compare: only the raw stream of the day; only cards (as in E1); the stream plus the model's own
+   retellings; the stream with part of the context hidden (4.7).
+   Measure: recall by question and by continuation; answers about a day not lived (whether "I don't know" survived);
+   the manner of free thoughts (as in E4); the control set. Main question: can it remember without false memories.
+8. **The first full cycle.** A day in the core (tasks 2 and 6) → sleep on the lived stream → waking with empty working memory.
+   Check: does it remember yesterday's inputs (the questions are built by a script from the observer log), have the topics and the manner changed.
+   Main check: wake it with no initial text at all — does it know who it is and what it was occupied with.
+9. **Keeping the old.** On the E3 scheme, 5–10 nights: repetition of what was kept; own retellings instead of storage;
+   decay of the adapter (multiply by 0.8–0.95 per night) with a recent buffer; the spring $\Omega$ toward the slow copy (4.7, on the product $\Delta W$).
+   Measure the forgetting curve, distortions, the control set, perplexity.
+10. **Weakening ruts.** 300 thoughts without input; a small adapter step against its own generations started from a blank
+    (toward the distribution of the original model); 300 thoughts again. Measure template openings, closeness of thoughts, the control set,
+    "I don't know" on the unlived and recall of the lived. The control is the ruts of the original model itself. Question: is there a dose
+    that removes the ruts without breaking the rest.
+11. **Consolidation by usefulness** (4.8). Train on the day's own tokens with a weight equal to usefulness (task 1), against equal weight.
+    Measure after several cycles: repeats, new topics, prediction of the next day.
+12. **Interest across nights.** Repeat E6 over 4–5 nights. Expectation: for the regular material the surprise on new text keeps falling, for noise it does not.
+13. **Source memory** (4.4). The day contains both inputs from the world and its own conjectures about the same. After sleep ask: "did this happen or did you
+    imagine it?" Measure the share of source errors under the different ways of training from task 7.
+    Zero errors is not the goal: also measure whether it says "not sure" where it is wrong, and whether it corrects itself after a look at the world.
+    The main measure is the match between confidence and correctness: the probability it gives its answer against whether the answer is right,
+    separately for the lived and the unlived. First compute it on the ready adapters of experiment B (`sketches/sleep/out`): that takes minutes.
+14. **Source trust** (4.4). In the stream there are two sources with different labels: the messages of the first are later confirmed by other inputs,
+    those of the second are refuted. After several nights give new messages from both. Measure: how far the model expects confirmation
+    (surprise on a confirming and on a refuting continuation). Question: does distrust arise by itself, without a rule.
+
+### Stage 4. Selection and growth
+
+15. **Night selection** (4.8). From one day make 3–4 variants of the night (length, set of what is replayed, share of retellings). Keep the one
+    after which the next day is predicted better and the control set is intact. Question: does selection give a gain over a random choice.
+16. **"Learns faster."** Find a measure: how many passes are needed to absorb a standard piece of new material, before and after a week of life.
+17. **Signs of open-ended learning** (4.16): a new composite signal; a delay; a second-order signal; relearning.
+18. **Flourishing: observation only** (4.9). From the observer log, identify three states: stagnation, flooding, disintegration.
+
+### Stage 5. Housekeeping
+
+19. **The large model** (4.14). What to use to run and train the 27B at the same time. Start by checking whether the training fits
+    (`sketches/sleep/e5_27b.py`, weights `greghavens/Qwen3.8-27B-bnb-4bit`).
+20. **A window in live mode.** Currently `sketches/window` plays back a recording; it needs to read a growing log.
+21. **Organs on request** (4.11). How it asks Aleksei for a new tool and how he connects it.
+
+### Deferred
+
+- Bayes' rule for noisy channels (4.4) — until there is a microphone and a camera.
+- Vectors in activations; twins; transplant into another base model.
+
+### For the strong model
+
+Not experiments but reasoning: the hard questions in 4.17 and the open questions in `08-directions.md`.
+
+### Proposed (revision of Nov 15)
+
+22. **Per-segment adapter** (4.7). Question: can a segment of the day be written into a separate small adapter (rank 2–4)
+    and recalled by generation from its beginning? Method: 5–10 segments; each into its own adapter; switch them on one at a time and generate;
+    the shared adapter is trained on what was recalled. The control is replay of the original text of the same day (it is in the observer log).
+    Done when: recall by question and by continuation before and after the transfer; interference between segments; "I don't know" and the control set
+    against text replay; the training time of one segment. First segments of 80–100 tokens, as in Pan et al. (2026), then longer.
+23. **Channel weight in training** (4.4). Do this only if task 14 shows that distrust does not arise by itself.
+    Method: the scheme of task 14; sleep with a channel weight by its confirmability against equal weight. Done when: surprise on a confirming
+    and on a refuting continuation after several nights.
+24. **Voluntary sleep and the input threshold** (4.13). Question: does it use sleep and the input threshold by itself, without rules about content?
+    Method: two days with different density of noisy and meaningful input; the actions "fall asleep" and "wider/narrower eyes".
+    Done when: a curve of repeats and own surprise; when it decided to sleep; recall after sleep.
