@@ -867,3 +867,89 @@ text has fallen apart into page debris, and where it appears it copies the examp
 string in the text, which makes it easy for the parser and meaningless for the being. The best form cannot be named from this run: a form needs an effect before it can be chosen, so task 26 needs the service
 layer that answers actions — that is a proposal and Aleksei's decision, not this run's. Status: done (the first half of the question; the second half needs the service layer).
 
+
+### Task 27. Long context and chunked loss on Gemma-4-12B (2026-11-15)
+
+Question: what is the longest stream at 4 bits that still trains in one night, and does a loss computed in chunks (instead of over the whole 262K vocabulary for every position at once)
+let 8 bits or longer training pieces fit?
+Method: a copy of `soul.sleep.train` in this experiment folder with the loss computed per chunk of 256 positions (the shared code is not changed); the same adapter (rank 16, alpha 32, checkpointing on),
+the same optimiser and schedule, so that only the chunking differs. Grid over bits × piece length × chunking, each cell one run:
+
+- **Context**: `soul.stream.Stream` with the shared cache, `framing=None`, prefilled from the world of task 25 (the articles of `data/world.json`, repeated) to 32K, 65K, 131K and 262K tokens; the peak
+  allocated memory with 4 and 8 bits. This repeats task 25's numbers so that the training cells sit on the same machine state.
+- **Training**: pieces of 2048, 4096 and 8192 tokens cut from the same text, batch 1, one epoch, the adapter fresh in every cell; the peak memory and the seconds with the shared loss and with the chunked loss, at 4 bits;
+  the same at 8 bits where it did not run out of memory. Every cell is run with the shared `soul.sleep.train` first (`reference`) and then with the chunked copy (`chunked`), so that a difference is attributable.
+- **A real day**: a stream prefilled to 32K, then training on its last 8K tokens cut into pieces of 2048 — the shape of what a night will actually do.
+
+Measured: peak allocated memory (GiB), seconds, the loss of the epoch, and out-of-memory as a result in its own right. The check that the chunked loss is the same computation: on a small piece the loss and the
+gradient of the add-on must agree with the shared one to within float noise (the test is a separate, CPU-runnable part of the same script, run by `./run.sh --small`).
+Answer number: for every (bits, length, chunking) cell, whether it fits in 24 GB, and the longest piece that fits; the decision between the shared and the chunked loss is the largest piece that fits with each.
+Expectation: the loss over the whole vocabulary is the memory wall — 8 bits failed a 2048-token piece in task 25 with "out of memory in the logits" — so a chunked loss should let 8 bits train 2048 and 4 bits train 4096,
+and the chunked loss should cost a little speed (one pass per chunk instead of one pass for the whole piece), not a change in the numbers.
+
+Result of Task 27 (GPU, Gemma-4-12B, `experiments/27-long-context/out/results.json`). The chunked loss is the same computation: on the CPU check (`./run.sh --small`, Qwen3.5-0.8B, 120 positions)
+and on the GPU (Gemma, 240 positions) the loss and the gradient norm of the add-on agree with `soul.sleep._loss` — loss identical to 6 digits, gradient norm 10.393032 against 10.393032 and 13.847492 against 13.850743
+(the GPU difference is float noise at 240 positions, chunk 37). So every difference below is memory and speed, not a different objective.
+
+Context with the shared cache (`framing=None`, 4 bits / 8 bits), peak allocated GiB and seconds to build the stream:
+
+| Tokens | 4 bits | 8 bits |
+|---|---|---|
+| 35K | 9.33 GiB, 29 s | 14.27 GiB, 39 s |
+| 68K | 9.82 GiB, 67 s | 14.76 GiB, 86 s |
+| 132K | 10.81 GiB, 177 s | — |
+| 262K | 12.79 GiB, 537 s | 17.74 GiB, 619 s |
+
+The 132K cell of the 8-bit column was not run (the loop stopped at the first target it could not reach, and 262K was reached); the numbers otherwise reproduce task 25 to 0.01 GiB.
+
+Training, one epoch, batch 1, rank 16, checkpointing on, fresh adapter in every cell; peak GiB and seconds, or the error as the result:
+
+| Bits | Piece | Loss over the whole vocabulary (shared) | Loss in chunks of 256 |
+|---|---|---|---|
+| 4 | 2048 | 14.15 GiB, 3.7 s | **10.66 GiB**, 3.6 s |
+| 4 | 4096 | 20.90 GiB, 8.6 s | **13.43 GiB**, 8.6 s |
+| 4 | 8192 | **out of memory** (asked for 8.00 GiB with 23.61 GiB total) | **19.03 GiB, 23.8 s** |
+| 8 | 2048 | **out of memory** (asked for 2.00 GiB) | **21.22 GiB, 3.9 s** |
+| 8 | 4096 | out of memory (122 MiB) | out of memory (122 MiB) |
+| 8 | 8192 | out of memory (242 MiB) | out of memory (242 MiB) |
+
+A day-shaped cell: a stream of 32K tokens first (peak 9.33 GiB), then training on its last 8K cut into four pieces of 2048:
+
+| Bits | Mode | Peak GiB | Seconds | Loss |
+|---|---|---|---|---|
+| 4 | shared | 14.64 | 14.4 | 2.504 |
+| 4 | chunked | 11.18 | 14.3 | 2.500 |
+| 8 | shared | out of memory (2.00 GiB) | — | — |
+| 8 | chunked | out of memory (62 MiB) | — | — |
+
+The loss values agree wherever both modes ran (2048: 3.5622 both; 4096: 2.4357 both; the day: 2.504 against 2.500, the small difference from float noise in a summed loss over chunks).
+
+What this shows:
+- **The loss over the whole vocabulary is the memory wall, and it costs nothing in speed to move it.** The hidden states cost the same in both modes; the logits over 262K vocabulary are the difference
+  (at 8192 tokens that is 8192 × 262144 × 4 bytes ≈ 8 GiB, exactly the allocation that failed). The seconds are equal within 0.1 s in every pair where both ran (3.7/3.6, 8.6/8.6, 14.4/14.3), so the chunked loss
+  does not slow anything down in these cells; the checkpointing pass dominates.
+- **4 bits: the longest piece that trains in one night is at least 8192 tokens** (19.03 GiB peak) with the chunked loss, against 4096 with the shared one. 8192 × 4 pieces would be 32K tokens of a day in four steps
+  of about 24 s each (≈1.6 min per 32K of the day at this speed and batch 1); longer pieces were not tried, and the limit is no longer the logits but the hidden states and the checkpointing.
+- **8 bits: 2048 tokens fits only with the chunked loss** (21.22 GiB), and 4096 does not fit at all — it fails on 122 MiB. So the chunked loss does not rescue 8 bits for a night of realistic pieces: the weights
+  (12.1 GiB) plus hidden states plus checkpointing leave no room. Task 25's conclusion stands: 8 bits does not train a 2048-token piece, and the chunked loss changes it only to "fits by 2.4 GiB to spare, and grows no further".
+- **A day-shaped night at 4 bits:** a 32K stream then four pieces of 2048 in one epoch take 14.4 s in total after the stream is built (the stream itself took 29 s), peak 11.18 GiB with the chunked loss and 14.64 without.
+
+What could distort it:
+1. **One cell, one run, one text.** Every cell is a single run on the articles of task 25 repeated; a different text has the same memory (which depends on shapes, not content) but a different loss; the losses in the table
+   are not comparable between pieces of different length (a longer piece contains more of the same text repeated, hence a lower loss).
+2. **The peak is the process peak, not the cell peak.** `torch.cuda.reset_peak_memory_stats()` is called after the adapter is added and the cache emptied, but the model's weights were loaded before it, and the
+   allocator's reserved memory is not released by `empty_cache()` in every case; the context cells report their own peak after a reset, and the training cells do too, but a leftover reservation from a previous cell
+   would show up as a higher "peak" than the allocation actually needed. The out-of-memory cells are unambiguous (the allocator asked and was refused).
+3. **Batch 1.** Every training cell is batch 1; a batch of 2 at 4096 would need twice the hidden-state memory for the same logits, which is where the chunking helps least. Not tried.
+4. **Checkpointing on.** It trades speed for memory; the 8-bit 4096 failure at 122 MiB is close enough that checkpointing off might fit it or might not (it would cost more memory for activations, so probably not).
+5. **8 bits is `load_in_8bit` of the same weights**, not a different model; the 4-bit column is what the project uses, and the 8-bit column exists only to answer task 25's open question.
+6. **`add_adapter` is called before the reset.** The adapter's own memory is included in every training peak, and the adapter rank 16 is the same everywhere, so the comparison between cells holds but the absolute number
+   is "adapter included".
+
+Repeat: `cd experiments/27-long-context && ./run.sh --small` (CPU, 1 min: the equivalence check), then `./run.sh --context`, `./run.sh --train`, `./run.sh --day` (GPU, 20 min, 15 min and 7 min).
+Data: `out/results.json` (every cell), `out/run.log`; the world in `data/world.json`; the chunked loss in `chunked.py` (a copy of `soul.sleep._loss` with the logits computed per chunk of 256 positions; the shared code is unchanged).
+
+Conclusion: the loss over the whole 262K vocabulary is what stops long pieces, and computing it in chunks of 256 positions removes it at no cost in speed and with the same numbers; at 4 bits this raises the longest
+piece that trains in one night from 4096 to at least 8192 tokens (19.0 GiB), and a day of 32K tokens trains in four pieces of 2048 at 11.2 GiB in about 15 s after the stream is built. At 8 bits the chunked loss
+makes 2048-token pieces fit (21.2 GiB) and nothing longer, so 8 bits remains unusable for a night. Status: done.
+

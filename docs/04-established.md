@@ -52,6 +52,10 @@ Each item is one run unless stated otherwise.
   (five variants), a first-person diary of an ordinary day, and no first text. The largest share of the first text coming back is 0.28 of its words with at most 14 words in a row (the chat model of task 4 gave up to 0.94 and the whole text),
   and the first person is not above the baseline on all three seeds in any condition. Where it appears, it is a borrowed genre: a poem-like monologue, a dialogue with an invented Aleksei, an astronomer's memoir,
   quoted pronouns from a syntax textbook; it rides on one seed and is gone by the end of 1200 tokens (task 4, entry of Nov 15, 2026).
+- **The logits over the whole vocabulary, not the model, are what stop long training pieces.** Computing the loss in chunks of 256 positions is the same computation (identical loss and gradient norm on the CPU and GPU checks)
+  and costs no measurable speed (3.7 s against 3.6 s at 2048, 8.6 against 8.6 at 4096, 14.4 against 14.3 for a day-shaped night). At 4 bits it raises the longest piece that trains in one night from 4096 tokens (20.9 GiB)
+  to at least 8192 (19.0 GiB, where the shared loss runs out of memory asking for 8.00 GiB); four pieces of 2048 after a 32K stream peak at 11.2 GiB and take 14.3 s. At 8 bits 2048-token pieces fit only with the chunked loss
+  (21.2 GiB) and 4096 fails by 122 MiB, so 8 bits stays unusable for a night (task 27).
 - **Without input a chat stream repeats before the end of a day.** Over 700 tokens written alone, the share of repeated 10-token shingles goes
   from 0.28 to 0.65 over the halves in the quietest condition and reaches 0.94 in the base model (task 4; agrees with A1).
 
