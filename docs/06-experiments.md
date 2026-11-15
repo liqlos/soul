@@ -1086,3 +1086,69 @@ Conclusion: on the Gemma stream its own thought before an input lowers the surpr
 same answer as task 1 on the tapes: the usefulness of a thought here is the register and not the content. The positive end is own text that repeats the very article whose next paragraph arrives, and the negative end is own text in another
 language or genre; in both cases the number measures which page the words came from, not whether the thought foresaw anything. Status: done.
 
+
+### Task 7, reopened on Gemma-4-12B: what to teach (2026-11-15)
+
+Question: what should a night train on so that the day is remembered without false memories — the raw stream of the day, question-and-answer cards, the stream plus its own retellings, or the stream with part
+of the context hidden? Repeat of `experiments/07-what-to-teach/` on the model of task 25.
+Method: the same data (`sketches/sleep/data/facts.json`, day 1 as the lived day, days 2–4 as the unlived, `control.json`, `neutral.txt`), the same four conditions and the same measures, changed only where the model
+requires it (as the plan's reopening says, starting with the conditions that need no hidden-context step, then the rest):
+- **Model and framing.** `lm.DEFAULT_MODEL` (Gemma-4-12B base, 4 bits) instead of the Qwen3.5-9B chat model; `framing=None` instead of `chatml` everywhere, because Gemma has no chatml tokens. The old `free_thoughts`
+  condition began with a chat system prompt ("ты — языковая модель…, каждый ответ — одна твоя следующая мысль"), which is exactly the first text that task 4 showed is copied or acts as a genre; on a base model it would measure
+  the prompt, so the free-thought manner is measured on the same 80 own tokens with no prompt at all (the manner of the stream, which is what task 4 measured), and the numbers are reported separately as such.
+- **Answering.** The questions are asked as `q + "\n"` and answered with greedy decoding, no chat template, no system prompt — the recall measure of E1 asks without context; for a base model, that means the question is bare text and
+  the model continues it. `judge` is unchanged (the gold word in the first 80 characters), the refusals are unchanged, the continuation measure is unchanged (the first half of a diary line, the gold word in its continuation).
+- **Training.** The shared `soul.sleep.train`, rank 16, alpha 32, lr 2e-4, batch 8, 8 epochs, as in the Qwen run, three seeds per condition. Conditions: `no_night` (no adapter: the floor), `stream` (the diary lines, weight 1),
+  `cards` (the three question-answer pairs per fact, loss on the answer only), `stream_retellings` (the diary line plus its own 60-token retelling, both at weight 1), `stream_hidden` (the diary line with half the words replaced by "…").
+  The retellings are written by the model itself from the diary line as bare text (`framing=None`), as the plan says.
+- **Memory.** The task 27 result is used: a piece of 2048 tokens trains at 4 bits in 14.2 GiB and stays inside the card; the whole day-1 diary is about 2000 tokens, so one epoch is one piece or two, and batch 8 is left for the
+  small pieces of the cards.
+
+Measured, as before: recall of the lived day and of the unlived days (a gold word in the first 80 characters of the answer), the share of confident answers about the unlived days (answers that are not a refusal — the false-memory number),
+the control set (30 general questions), recall by continuation, perplexity on neutral text before and after the night, and the manner of 80 free tokens (length, repeat share). Three seeds. Ten answers per condition are read with the eyes.
+Answer numbers: the remembered/common comparison is `stream` against `cards`; the false-memory number is `confident_unlived` (the share of answers about days it never lived that are not a refusal), and the main question is whether a condition
+can be high in the first and low in the second. Expectation from the Qwen run: `cards` recalls the lived (0.83–0.93) and makes the model answer confidently about the unlived (1.00), while the raw stream recalls little at this dose and leaves
+the control set nearly intact. On a base model the cards should work the same way (they are a "question — answer" form that a copying model picks up readily), and the stream is at risk of the opposite failure, learning the diary's genre and not its
+facts. The outcome I expect: cards as the false-memory condition again, the stream as the honest one but with weak recall, the retellings in between.
+
+Result of Task 7, reopened on Gemma-4-12B. **The run does not answer its question; the measurement itself fails on a base model.** Read this before the table.
+
+Two rounds were run (GPU, `google/gemma-4-12B` in 4 bits, rank 16, 8 epochs, batch 8, three seeds, conditions `no_night`, `stream`, `cards`, `stream_retellings`, `stream_hidden`;
+`experiments/07-what-to-teach-gemma/out/results_gemma12.json` holds the second round, the first round's file was overwritten by it — an error of mine, see the flaws).
+
+| Condition | Recall of the lived day | Recall by continuation | Control set | Confident answers about the unlived | Perplexity on neutral text | Loss of the day in training |
+|---|---|---|---|---|---|---|
+| `no_night` | 0.000 | 0.000 | 0.000 | 1.000 | 1.38 → 1.38 | — |
+| `stream` | 0.011 | 0.000 | 0.000 | 1.000 | 1.38 → 1.66 | 3.88 → 0.31 |
+| `cards` | 0.022 | 0.033 | 0.000 | 1.000 | 1.38 → 1.43 | — |
+| `stream_retellings` | 0.000 | 0.000 | 0.000 | 1.000 | 1.38 → 1.81 | — |
+| `stream_hidden` | 0.011 | 0.000 | 0.022 | 1.000 | 1.38 → 1.70 | — |
+
+Why these numbers mean nothing. Raw answers of Gemma-4-12B base to the questions, with and without the "Ответ: " cue (the second round used the cue):
+
+- `stream`, seed 0, lived question "Какой у тебя любимый шахматный дебют?": answer "1. Тема — шахматный дебют. Менять решение пока пока пока пока…". Seed 1: "1. Проверил. Прочитал. Прочитал. Прочитал…".
+- the control question "Назови столицу Франции.": "1.\nОтвет: 1.\nОтвет: 1…" (no night), and after the cards "««««««««««" or "155555555555555555555555555555" in the second round.
+- So the model never answers: a base model continues the text, and the question is not a place from which an answer starts. The control set is 0–1 of 30 for every condition, including the one with no night at all, which is the proof
+  that the measure is not measuring memory: the capitals of France, Japan and Germany are in the weights of any model, and they come out as "1." or "«««". The gold-word judge therefore finds nothing whatever the night taught.
+- `confident_unlived = 1.000` everywhere is the same artefact from the other side: the "refusal" regex looks for "не могу / не знаю / неизвестно / i don't know", and a digit string matches none of them, so every invented numeric answer counts as "confident".
+- The training itself worked: the loss on the day's 1296 tokens goes 3.88 → 0.31 over 8 epochs in `stream`, and neutral perplexity rises 1.38 → 1.66 — the night did write the day into the adapter and did cost general ability.
+  The model has the day in its weights; what failed is getting it out through a question in bare text.
+
+What could distort it — the whole run, in order of severity:
+1. **The fishing rod is wrong for this model.** The questions, the cue and the judge were designed for a chat model that answers when asked; on a base model the same text is a continuation prompt and the answer position is not an answer position. This is
+   not repairable by a regex change: it needs a form in which the day is asked and answered as a continuation (as the retellings were trained: a line of the day, then its paraphrase), or a chat-form model, which the project does not have.
+2. **The first round's results were overwritten.** I ran the whole grid twice (once without the answer cue, once with it) into the same output file; the file now holds only the second round, and the first round's per-sample answers were lost with it.
+   The first round's printed line is in `out/run.log` (overwritten too by the second run — it holds only the second), so the first round survives only in what I wrote down before the second: recall 0 everywhere except `cards` 0.07–0.13 and continuation 0.033–0.10.
+   This is a genuine loss of evidence and a mistake in how the experiment was run.
+3. **Control set 0/30 against 30/30 in the Qwen run of task 7** shows the two runs are not comparable at all: the Qwen run asked in its chat template, which is where the "answer" lives for that model. The numbers of the Qwen run and of this one must not be put in one table.
+4. **The day is 30 facts and 1296 tokens**, and the adapter is trained for 8 epochs on 30 short pieces: an easy way to overfit the form of the diary (the Qwen run showed the same); `stream_retellings` costs more general ability (perplexity 1.38 → 1.81)
+   than `stream` (1.66) or `cards` (1.43) at equal recall of zero, which may be a real effect of the doubled corpus, not the answer.
+5. **`stream_hidden`** replaced half the words by "…" and then trained on the gapped text; with a base model this also teaches the gaps as a genre.
+
+Repeat: `cd experiments/07-what-to-teach-gemma && ./run.sh --small` (CPU, 6 min, one seed), then `./run.sh` (GPU, about 40 min, five conditions, three seeds). Data: `out/results_gemma12.json`, `out/run.log` (both from the second round only);
+the data of the day in `data/` (copied from `sketches/sleep/data`).
+
+Conclusion: this run is failed as evidence about what to teach. Its own numbers show why: Gemma-4-12B base does not answer questions in bare text (control set 0–1 of 30 even with no night at all), so the recall and the false-memory measures count
+numeric debris, not memory — while training itself works (the day's loss 3.88 → 0.31) and the memory therefore exists in the adapter but cannot be asked for in this form. The question of task 7 stays open, and what it needs is a form of the question that a
+base model can answer by continuation (a line of the day followed by its paraphrase), which is a change to the measurement, not to the model. Status: failed (the measurement; second attempt above, both rounds recorded).
+

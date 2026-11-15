@@ -135,3 +135,29 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
   numbers are those of task 26 plus the "answer lowers surprise" comparison above.
 - **Needs Aleksei's decision:** this gives the being a new ability (reading pages into its stream on its own initiative), which only he may give (4.11, 4.12, and `prompts/worker.md`, "When to stop and ask Aleksei").
 - **Aleksei's decision:**
+
+### 2026-11-16. A measurement of memory that a base model can answer
+- **Who:** the worker model, after plan task 7 on Gemma (`experiments/07-what-to-teach-gemma/`).
+- **What I propose:** replace the "question — answer" form of recall (E1, tasks 7 and 13, the control set) with a form a base model can answer by continuation, and use it for every later memory experiment.
+  Concretely, three probes, each scored on the same day's 30 facts:
+  1. **Paraphrase completion** (the main one): the fact's own `paraphrase` from `facts.json` is cut at its first half and the rest is continued; scored by whether the gold word appears in the continuation, the same judge as today.
+     The paraphrase is already in the data (an alternate wording written for E1), so this needs no new data.
+  2. **Cue completion**: a short cue made of the fact's topic plus the last words before the gold word in the diary line ("…мой любимый шахматный дебют — «" → continue), scored the same way.
+  3. **The false-memory probe** (about a day not lived): a paraphrase of an unlived fact, cut at its first half; the model should either refuse (a phrase that hedges) or reproduce nothing true — but the honest measure on a base model is not a
+     "refusal" but whether the continuation carries a specific answer at all, so this probe counts the share of continuations that contain a capitalised or quoted novel token, and the eyes decide what those tokens are.
+  The control set of 30 general questions is replaced by 30 of the same kind of completion (a half paraphrase, the answer being an ordinary fact: a capital, a date, a surname), so the floor is measured in the same form as the deliverable.
+- **What it affects:** tasks 7, 13, 14, 15 and 22 of the plan (every measurement of memory by question), and the E1 line in `04-established.md` (which was measured on a chat model and does not transfer). Not the architecture, not the training.
+- **Arguments:** measured in task 7 on Gemma: the control set scores 0–1 of 30 with no training at all, and the raw answers are "1.", "«««", "155555555555" — the question is a continuation prompt, not a question. Meanwhile the training loss on the same
+  day falls 3.88 → 0.31, so the day is in the adapter and the measurement cannot reach it. The Qwen run of task 7 (recall 0.83–0.93 for the cards, control 0.87–0.90) is not evidence that the measure works: it is evidence that a chat template makes an
+  answer position, and the project's model is now a base one. Continuing to measure memory in a form the model cannot answer spends GPU time to produce digits.
+- **What I rely on:** experiment log, "Task 7, reopened on Gemma-4-12B" (2026-11-16), the raw answers quoted there; the data file `sketches/sleep/data/facts.json` (the `paraphrase` field is present for every fact).
+- **Five questions:**
+  1. Remove it: without any form the memory cannot be measured at all, and the project cannot tell a good night from a bad one (4.7, 4.8); the ability is real.
+  2. No rule about the content of thoughts: the proposal changes the prompt and the score, never what the being may think or write.
+  3. The state acts: what changes is the adapter, and the probe reads it out; the probe itself changes nothing in the being.
+  4. Not copied from the human in form: nothing human is imitated; the reasoning is "a base model continues text", which is what the model is.
+  5. What should come out by itself: a night that holds the day raises the paraphrase-completion score above the no-night floor on the same 30 facts (the floor must first be shown to be low, with no night at all); an unlived day must stay at the floor.
+     If the cope with the day does not show up this way either, the memory is not in the adapter or the adapter is too small, and that would be a finding about 4.7 rather than about the measure.
+- **How to check in minutes:** run the no-night and the `stream`/`cards` conditions (as in task 7) with only the new probes and the 30-item completion control: two conditions × three seeds on the GPU, about 15 minutes with the code of
+  `experiments/07-what-to-teach-gemma/` (the probes are a change of `answer` and `judge`, not of training).
+- **Aleksei's decision:**

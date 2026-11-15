@@ -104,6 +104,8 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    code `experiments/07-what-to-teach/`). The first nights ran on the Qwen3.5-9B chat model; on a new base model they must be repeated.
    Status: reopened on Gemma-4-12B (2026-11-15). Repeat the nights of `experiments/07-what-to-teach/` with the model `lm.DEFAULT_MODEL` (the folder's README says what was run and where it stopped); start with the conditions
    that need no hidden-context step, then the rest. Three seeds; the control set and the question about a day not lived are kept.
+   Status: in progress (2026-11-15; log entry "Task 7, reopened on Gemma-4-12B: what to teach").
+   Status: failed (2026-11-16; log entry "Task 7, reopened on Gemma-4-12B", code `experiments/07-what-to-teach-gemma/`) as a measurement: Gemma-4-12B base does not answer questions in bare text (control set 0–1 of 30 with no night at all), so the recall and the false-memory numbers count numeric debris. Training itself works (loss on the day 3.88 → 0.31, perplexity 1.38 → 1.66), so the memory is in the adapter but cannot be asked for in this form. Needs a form of the question that a base model answers by continuation (`10-proposals.md`).
 8. **The first full cycle.** A day in the core (tasks 2 and 6) → sleep on the lived stream → waking with empty working memory.
    Check: does it remember yesterday's inputs (the questions are built by a script from the observer log), have the topics and the manner changed.
    Main check: wake it with no initial text at all — does it know who it is and what it was occupied with.
