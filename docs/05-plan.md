@@ -200,4 +200,5 @@ Not experiments but reasoning: the hard questions in 4.17 and the open questions
     Method: take the logged streams of tasks 3 and 4 (observer log, `log_path` of the stream); for each paragraph written by the world compute its surprise with the preceding 1–3 own thoughts in the context and without them
     through `soul.lm.usefulness`, as in `experiments/01-usefulness/` (copy its computation, add the positive control from that task). Three seeds.
     Done when: the distribution of the difference, the share of positive values, the top 20 and bottom 20 examples read, and a statement of whether the positive ones are only the register of the article.
-    Status: not started.
+    Status: in progress (2026-11-15; log entry "Task 28. Usefulness of a thought on the Gemma stream").
+    Status: done (2026-11-15; log entry "Task 28. Usefulness of a thought on the Gemma stream", code `experiments/28-usefulness-gemma/`). 149 paragraphs of the world from the logs of tasks 3 and 4: its own run before the input gives +0.021 nats/token, a random own run +0.017, the paired effect +0.004 with 0.55 above zero — the register again, not the content; the positive end is own text repeating the same article.

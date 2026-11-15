@@ -60,6 +60,9 @@ Each item is one run unless stated otherwise.
   the first segment where repeated 10-token shingles stay above 0.1 lies at 3,000, 5,000 and 14,000 own tokens — a range of four times, not one wall. The modes differ per seed (single letters for hundreds of tokens;
   recitation of the page just read, copied run 43 words; a dictionary rut of invented entries), while a common sign is that the article's words stop reaching the text: the topic share falls from 0.28–0.53 at the start
   to 0.00–0.07 at 30 thousand in all three (task 3, reopened). The world repeated its five articles five times to fill 78K tokens, so part of the repetition may be copying a world seen five times.
+- **On the Gemma stream the usefulness of a thought is again the register, not the content.** 149 paragraphs of the world from the logs of tasks 3 and 4, the scorer being the same Gemma: the own text before
+  the paragraph lowers its surprise by +0.021 nats per token, a random own text of the same logs by +0.017, so the paired effect is +0.004 and half the paragraphs are above zero (0.55). The positive control
+  (+0.894) shows the computation works. The paragraphs at the top are own text repeating the very article whose next paragraph arrives; at the bottom, own text in another language or genre (task 28; agrees with task 1 on the Qwen tapes).
 - **Without input a chat stream repeats before the end of a day.** Over 700 tokens written alone, the share of repeated 10-token shingles goes
   from 0.28 to 0.65 over the halves in the quietest condition and reaches 0.94 in the base model (task 4; agrees with A1).
 

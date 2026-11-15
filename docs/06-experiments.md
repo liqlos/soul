@@ -1026,3 +1026,63 @@ Conclusion: on Gemma-4-12B base a stream of 30 thousand tokens in a row is possi
 the article stops reaching the text (topic 0.00–0.07). The way it degrades is not one thing — single letters in one seed, recitation of the page in another, a dictionary rut in the third — so "where the day ends" is a range, not a wall,
 and this run cannot say how much of it is the model and how much is a world that repeated its five articles five times. Status: done (the day ran; it degrades; the cause is confounded with the repeated world).
 
+
+### Task 28. Usefulness of a thought on the Gemma stream (2026-11-15)
+
+Question: on a real stream of the chosen model, are there own thoughts after which the next input of the world is less surprising, and is that more than the register of the article?
+Method: the logged streams of task 3 (`experiments/03-day-length-gemma/out/stream_gemma12_*.jsonl`, three seeds) and of task 4 (`experiments/29-thought-form-gemma/out/stream_gemma12_*.jsonl`,
+six conditions × three seeds). For every paragraph the world wrote (the `world` runs of the observer log) take its surprise twice: with the last k own tokens before it in the context and without them,
+through `soul.lm.usefulness` (section 4.8; plain text, the same as `framing=None`), for k = 1 segment-end of own writing and for the 1–3 sentences nearest the paragraph. Positive usefulness means the thought
+made the paragraph less surprising. Per-token difference, since paragraphs differ in length. Three controls, as in task 1:
+- **Positive control:** a real preceding sentence of the same article in place of the thought (the article's own text), and a planted thought (the paragraph's first sentence) — the computation must give a large positive value for both;
+- **Null:** a random own thought of the same stream (another stretch of its own text of the same length), paired with the same paragraph — the paired difference "the real thought minus a random thought" is the answer number;
+- **Register:** because a stream of task 3 is mostly encyclopedia text, a positive value may only mean that any encyclopedia sentence lowers the surprise of the next one. The paired difference against the random thought of the
+  same stream is what separates "this thought helped" from "the register helped", since the random thought has the same register.
+Answer numbers, fixed before the run: the share of paragraphs with a positive paired difference and its median; the distribution of the per-token difference; the top 20 and bottom 20 paragraphs read with the eyes;
+and whether the positive ones are all of the article's own register (judged by eye on those 40). Three seeds; the computation must first reproduce task 1's numbers on the tapes (`experiments/01-usefulness/`) to be trusted at all.
+Expectation: from task 1 the usefulness of a thought on the tapes was the register, +0.14 nats/token from the last thought but only +0.04 paired against a random thought; the Gemma stream of task 3 has 78K tokens of context and its own text
+has already partly collapsed into ruts, so the paired difference should be near zero or negative — a rut repeats its own words and predicts the next encyclopedia paragraph no better than a random line of the same register. Any large
+positive value would more likely mean the thought repeats the article's words than that it thought ahead.
+
+Result of Task 28 (GPU, Gemma-4-12B in 4 bits as both the writer and the scorer, 149 paragraphs of the world from the logs of tasks 3 and 4, three seeds for the null, 405 s;
+`experiments/28-usefulness-gemma/out/results_gemma12.json`).
+
+| Source | Paragraphs | `a` (own run before it) | `c` (a random own run of the same log) | effect `a − c` | share `a > c` |
+|---|---|---|---|---|---|
+| task 3, seed 0 | 29 | −0.000 | 0.001 | −0.001 ± 0.022 | 0.41 |
+| task 3, seed 1 | 28 | 0.010 | −0.001 | 0.011 ± 0.026 | 0.71 |
+| task 3, seed 2 | 29 | 0.004 | 0.015 | −0.011 ± 0.031 | 0.38 |
+| task 4, eighteen logs | 3 each | 0.006–0.116 | −0.015–0.096 | −0.072 … +0.061 | 0.00–1.00 |
+| all 149 paragraphs | 149 | **0.021** | 0.017 | **+0.004** | **0.55** |
+
+Per-token surprise difference; positive means the own text made the article paragraph less surprising. The positive control (a planted thought that foretells the next sentence, 8 hand-written sets)
+gives `a` 0.654 and effect **+0.894**, so the computation is sensitive; the null (a random own run of the same log in place of the real one) gives 0.017, i.e. practically zero, as it should.
+
+Answer numbers: the paired effect over all 149 paragraphs is +0.004 nats per token with a sign test on 0.55 of the paragraphs (a coin), and per log it ranges from −0.072 to +0.061 — inside the noise of three paragraphs.
+The only logs with `a > c` on all three paragraphs are small task-4 runs (`diary_1`, `diary_2`, `truth_a_1`, `truth_a_2`, `truth_c_1`, `truth_c_2`, `truth_d_2`, `truth_short_0/1`) — and each of them has three paragraphs.
+So on the real Gemma stream the usefulness of its own thought, measured against a random thought of the same stream, is indistinguishable from zero; only the register effect is there (`a` itself is +0.021 while the null is 0.017).
+
+The top and bottom paragraphs read with the eyes (the 40 by `effect`):
+- **Top (0.075–0.131):** every one of them is own text that is a paraphrase of the same article the next paragraph belongs to — e.g. "…проводились исследования советскими учеными. С 1950-гг. до наших времен исследовали место падения иностранные ученые. 12. В зоне падения был сильный ветер…" before the Tunguska
+  paragraph "Около 7 часов утра по местному времени 17 (30) июня 1908 года над территорией бассейна реки Подкаменная Тунгуска…". This is the register of the article: the model echoed the very article whose next paragraph then came. It is not a thought that foresaw.
+- **Bottom (−0.085 to −0.220):** own text in another language or another genre before an article paragraph — "…to see for sure. This one is running at 33Mhz. Pretty fast for a 386SX. It has 8MB memory, but 4 of them are dead…" before the lighthouse paragraph;
+  a dialogue with Aleksei ("— Алексей, я не хочу. — Я понимаю.") before "В этом случае используют 2 маяка разной высоты." None of these made the paragraph more surprising in a meaningful way; they simply are not the article's words.
+
+What could distort it:
+1. **The own run before a paragraph is not a thought.** In these logs the own text is 300–1000 tokens of whatever the stream was writing; calling the whole run "the thought before the input" is the plan's simplification, and a 400-character tail of it is a mixture of genres.
+   A real thought would be one short unit (4.3 says there are no thoughts as units), so this run cannot test the usefulness of a unit — it tests the usefulness of "what it was writing before the world spoke".
+2. **The world's paragraph is the article the being has just echoed.** The pairs that come out positive are exactly the ones where the own text repeats the coming article, so the measure rewards repetition and cannot distinguish "I understood what comes next"
+   from "I was still quoting the same page". This is the same defect as in task 1 and it is structural to a world of one article per stretch.
+3. **The null is a random own run of any log.** It sometimes comes from the same stream and same article (good: same register) and sometimes from a completely different stream (a different register), so `c` is a mixture of a tight and a loose control;
+   a null from the same article would be tighter and would probably lower `c`, which would make the effect larger, not smaller. The direction of this bias is against the null and in favour of a positive effect, so the near-zero result is not manufactured by a loose null.
+4. **Three seeds are over the choice of the null, not over the streams.** Each log has one stream; only the random partner is re-drawn. The per-log numbers with three paragraphs say nothing on their own.
+5. **The scorer and the writer are the same model**, so the surprise is exactly the model's own; this is what 4.8 asks for, but it also means the register effect is measured with the model that has just written the register.
+6. **Truncation.** The own run is cut to 400 characters and the paragraph to 2000, so long paragraphs are scored in part; the surprise is per token of the scored part.
+
+Repeat: `cd experiments/28-usefulness-gemma && ./run.sh --small` (CPU, 1 min), then `./run.sh` (GPU, 7 min). Data: `out/results_gemma12.json` (every paragraph with its own run, its random partner and the effect),
+`out/results_small.json`, `out/run.log`; the logs it reads are in `experiments/03-day-length-gemma/out/` and `experiments/29-thought-form-gemma/out/`.
+
+Conclusion: on the Gemma stream its own thought before an input lowers the surprise of that input by +0.021 nats per token, but a random thought of the same stream gives +0.017, so the paired effect is +0.004 with half the paragraphs above zero — the
+same answer as task 1 on the tapes: the usefulness of a thought here is the register and not the content. The positive end is own text that repeats the very article whose next paragraph arrives, and the negative end is own text in another
+language or genre; in both cases the number measures which page the words came from, not whether the thought foresaw anything. Status: done.
+
