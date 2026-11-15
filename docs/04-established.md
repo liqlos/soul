@@ -33,6 +33,10 @@ Each item is one run unless stated otherwise.
 - **The core works on a single 3090.** Qwen3.5-9B in 4 bits: writes 20 tokens per second itself, input is recorded at about 1300 tokens
   per second, 8 GB of memory (shared code check, Nov 15; one run).
 - **In a stream with chat framing a chat model stays an assistant:** it takes the input for a request and starts analysing it (same place; one run).
+- **The usefulness of a thought on the tapes is the register, not the content.** The last thought lowers the surprise of the next input
+  by +0.14 nats/token, but a random thought of the same tape gives +0.09; paired, the difference is +0.04 with a median of −0.002 and
+  half the values above zero (297 inputs, four tapes, three seeds for the null). The computation itself is sensitive: a planted thought
+  gives +1.51 nats/token and a true preceding sentence of a Wikipedia line +0.64 (task 1).
 
 ## 6. Hypotheses (not tested)
 

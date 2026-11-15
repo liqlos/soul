@@ -202,3 +202,80 @@ Checks: CPU — 11/11 in 27–34 s; GPU — 11/11 in 30 s (the first run is long
 What could have distorted this: one run; JIT compilation of kernels at first start; 4-bit weights.
 To repeat: `bin/test.sh`; `bin/gpu.sh take 0.5 && bin/test.sh --gpu && PYTHONPATH=. HF_HOME=$PWD/.hf .venv/bin/python tests/bench_stream.py 300; bin/gpu.sh give`.
 Commit: `ac877dc`. Conclusion: the shared code is fixed; tasks 1, 4, 5, 11 of the plan can be done through `soul/` without workaround copies.
+
+### Task 1. Usefulness of a thought (2026-11-15)
+
+Question: are there thoughts after which what follows turned out less unexpected — that is, is the usefulness of a thought (section 4.8)
+different from zero at all on the tapes we have, and does the computation itself see a planted case.
+Method: the scorer is Qwen3.5-9B in 4 bits through `soul.lm`; the thought streams were written by Qwen3.8-27B (`sketches/stream/out`,
+read-only), four tapes: `senses`, `senses_only`, `agency`, `homeo_senses`. A unit is one input from the world (a line in `notes`);
+the thoughts before it in the same tape are the context. Each number is a pair of full passes over the same tokens — the context and then
+the input as plain text, the context is not scored — so the two passes of a pair differ only in the context.
+- A, the main number, exactly as in 4.8: usefulness = S(input | the two thoughts before the last) − S(input | the same two thoughts + the last thought),
+  per token of the input. The two contexts differ by exactly one thought — the one that stood right before this input in the stream.
+- B, the literal reading of the plan: S(input | nothing) − S(input | the last three thoughts).
+- C, the null: the same as A, but the last thought is replaced by a random thought of the same tape at least 20 steps away; three draws (three seeds).
+  C keeps the length and the style of the context and removes the topic, so A − C is the part of the number that belongs to the content of the thought.
+The channels are counted apart: `мир` (a random Wikipedia page — the world), `тело` (GPU readings), `время` (the clock), `внутри` (the inner sense
+of the `agency` tape — not the world). The boilerplate in front of a line ("[ощущение: мир] Случайная страница Википедии — «…»: ") is the same
+in both contexts, so the deltas are counted both for the whole line and for its content after the first ": ".
+Positive control: 12 handwritten sets of three where what follows cannot be predicted without the thought (a number carried over, a name, a cause,
+a pronoun); the same computation with the true thought and with a thought from another set. If the computation works, the true one is clearly
+above zero and above the foreign one. A second, natural control: Wikipedia lines of three sentences with at least five words in each;
+before = the first sentence, thought = the second, after = the third; true against foreign.
+Answer number: the distribution of A per token of the input (mean, median, share above zero), the same for A − C, the top 20 and bottom 20 examples,
+and the positive control (true minus foreign).
+Expectation: on the random pages A − C is close to zero almost everywhere and the share above zero is near one half, because the next page has nothing
+to do with the previous thought. The positive control must be clearly above zero; without it a zero cannot be told apart from a broken computation.
+
+Result: 297 inputs from the world in the four tapes (155 `мир`, 57 `тело`, 47 `время`, 38 `внутри`; three inputs stand at the first step of a tape,
+where there is no preceding thought, and are left out). Three seeds for the null, one run of the scoring. Nats per token of the input, positive = the thought
+made the input less surprising.
+
+| What | n | mean | median | sd | share > 0 | q10 | q90 |
+|---|---|---|---|---|---|---|---|
+| A, the last thought (4.8) | 297 | +0.137 | +0.083 | 0.218 | 0.758 | −0.052 | +0.428 |
+| C, a random thought of the same tape | 297 | +0.093 | +0.073 | 0.139 | 0.758 | −0.068 | +0.273 |
+| **A − C** | 297 | **+0.044** | **−0.002** | 0.216 | **0.498** | −0.173 | +0.303 |
+| B, three thoughts against none | 297 | +0.543 | +0.477 | 0.399 | 0.956 | +0.140 | +1.012 |
+| Positive control, the true thought | 12 | +1.168 | +1.235 | 1.188 | 0.750 | −0.221 | +2.452 |
+| Positive control, a thought from another set | 12 | −0.339 | −0.198 | 0.553 | 0.167 | −1.212 | −0.013 |
+| **Positive control, A − C** | 12 | **+1.507** | +1.355 | 1.007 | **1.000** | +0.356 | +2.737 |
+| **Natural control, A − C** | 26 | **+0.643** | +0.576 | 0.306 | **1.000** | +0.302 | +0.983 |
+
+The sign test on A − C gives p = 1.00 (148 of 297 above zero); a trimmed mean without the outer 5% is +0.029. By channel, A − C:
+`мир` +0.061 (median −0.002, n=155), `тело` +0.037 (−0.006, n=57), `время` +0.041 (+0.035, n=47), `внутри` −0.010 (−0.003, n=38).
+The action part of 4.8, on the 41 looks of the `agency` tape that were answered: without the action in either context +0.042, with "смотрю"
+in both +0.057, the difference +0.015 (median +0.012, 61% above zero, p = 0.21) — the word adds nothing measurable.
+The `agency` tape cannot answer the question about actions in general: the action is only "смотрю", with no address and no query, and the answer
+is a random page; 41 of 104 looks were answered at all (the flaw of A2).
+
+Raw examples, the top of A − C (`мир`, step 209 of `senses`): the "thought" is a Wikipedia extract the model echoed — "«Квантовая запутанность»:
+Квантовая запутанность — это квантово-механическое явление…" — then "«Манакор»: Манако́р — муниципалитет в Испании…", A − C = +1.31.
+`мир`, step 281: a thought about "гудение на частоте 278 ватт" and then "Trachyphloeus spinimanus (лат.) — вид долгоносиков…", +0.79.
+`тело`, step 177 of `homeo_senses`: "Тень латвийских шахмат… склеивает новые камни в единый монолит" and then
+"Видеокарта: 57 °C, 161 Вт, вентилятор 37 %…", +0.72. The bottom (`тело`, step 180): "Марвелус Накамба…" and then the same kind
+of telemetry line, −0.54; `время`, step 157: a poetic thought and then "Сейчас 23:22, суббота, 14.11.2026.", −0.44.
+In the positive control three of twelve have A itself below zero (the `before` already gives the answer: "Все стихи в сборнике написаны после 1920 года"
+and then "Значит, стихов до 1920 года нет"), but A − C is above zero in all twelve.
+
+What could distort it:
+- The streams were written by Qwen3.8-27B, the scorer is Qwen3.5-9B in 4 bits. A thought that was useful to its author can be worth less to another model.
+  The controls are scored by the same model, so they measure its sensitivity, not the lost link between author and scorer.
+- The world here is random Wikipedia pages: the next page has almost no relation to the previous thought, so a zero does not show that a thought is useless
+  in a world that has continuity. The natural control shows the method does see continuity where it exists (+0.64, 26 of 26).
+- 7 of the 297 "thoughts" are copies of an observation line (the 27B sometimes echoed the input); without them A − C = +0.033, median −0.004, 48.6% above zero.
+- The tapes' model saw a window of 12 items with the notes interleaved and inside chat framing; the scorer gets only the last two or three thoughts as plain text.
+  The register is therefore only partly reproduced, and the remaining part of the "one more thought" effect is unmeasured.
+- The per-token average over a whole line is diluted by its boilerplate; for `мир` and `тело` the content-only numbers differ from the whole-line ones by 0.002 in the median.
+- The upper tail is form, not meaning: in the top 20 the thought is a Wikipedia extract in 5 cases and an "I repeat myself" notice in 1; the lower tail is a long poetic
+  thought before a short telemetry line. The mean of A − C is pulled by these few cases: the median and the share above zero are the numbers to trust.
+- 4-bit weights; the null has three seeds, the scoring one run.
+
+Repeat: `cd experiments/01-usefulness && ./run.sh --small` (1.5 min on the CPU), then `./run.sh` (5 min on the GPU, 297 inputs, `out/run.log`).
+Data: `experiments/01-usefulness/results.json` — all 297 inputs with their contexts, the three numbers, the foreign thought of each seed; the top and bottom 20 by A − C.
+Conclusion: on these tapes the last thought does lower the surprise of the next input, by +0.14 nats/token, so by 4.8 its usefulness is positive;
+but almost none of that belongs to the content: a random thought of the same tape lowers it by +0.09, and paired the difference is +0.04 with a median of −0.002
+and half the values above zero. What the number mostly measures is the presence of one more own text in the context (register); the measurement itself is sound —
+a planted thought gives +1.51, a true preceding sentence of a Wikipedia line +0.64. Therefore task 11 must carry the foreign-thought null inside its own measure,
+otherwise the register will be taken for usefulness. Status: done.

@@ -30,6 +30,7 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    A positive control is needed: coherent text where the usefulness must be above zero, otherwise "close to zero" cannot be told apart from a broken computation.
    In `agency` the "look" action is cut out of the thoughts, so these tapes are not suitable for the usefulness of actions. Compare the two computations from 4.8:
    without the action and with the action in both contexts.
+   Status: done (2026-11-15; log entry "Task 1", code `experiments/01-usefulness/`).
 
 ### Stage 2. The core: a continuous stream
 
