@@ -53,7 +53,7 @@ There is no goal among these things, and this is deliberate (4.9).
 - Measured on sketches with a window, not with a stream: without input the tape of 300 thoughts falls into a rut (A1);
   Qwen3.8-27B on a 3090 gives about 83 tokens per second (through the served model, not through transformers).
 - Measured in the core on the Qwen3.5-9B chat model (tasks 3 and 4): the stream takes its first text and every later input as a document to continue,
-  copying up to 94% of its words, and falls into a rut; a base model has no assistant form but the same rut. The model and the framing are being chosen (task 25).
+  copying up to 94% of its words, and falls into a rut; a base model has no assistant form but the same rut. In a stream with no first text (task 25) the Qwen3.8-27B recites its memory and loops, the Qwen3.5-9B-Base copies and loops, and the Gemma-4-12B base neither copies nor loops; none writes in the first person.
 
 ### 4.4. Perception and trust
 

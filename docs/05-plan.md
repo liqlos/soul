@@ -108,7 +108,8 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
 
 19. **The large model** (4.14). What to use to run and train the 27B at the same time. Start by checking whether the training fits
     (`sketches/sleep/e5_27b.py`, weights `greghavens/Qwen3.8-27B-bnb-4bit`).
-    Status: in progress (2026-11-15; the check is part of task 25: one training step of the adapter per candidate model with the peak memory).
+    Status: done (2026-11-15; log entry "Task 25"). One epoch of the adapter on 12 pieces of 300 tokens fits: 27B 19.8 GiB, Gemma-4-12B 9.9 GiB, Qwen3.5-9B-Base 9.5 GiB.
+    Windows of 2048 tokens beside the 27B were not tried.
 20. **A window in live mode.** Currently `sketches/window` plays back a recording; it needs to read a growing log.
 21. **Organs on request** (4.11). How it asks Aleksei for a new tool and how he connects it.
 
@@ -141,4 +142,6 @@ Not experiments but reasoning: the hard questions in 4.17 and the open questions
     Not tested: the Qwen3.5-9B chat model (tasks 3 and 4 show what it does), YandexGPT-5-Lite and GigaChat3 (Aleksei's decision). Set aside for later: the OLMo-3 7B
     `stage1` checkpoints (the only base model with no mid-training data; English only), Nemotron-3.5 30B-A3B and LFM2.5 24B-A2B (MoE; adapter training on experts unchecked).
     Done when: a table by model and condition, ten raw examples per model read with the eyes, a choice with the numbers.
-    Status: in progress (2026-11-15; log entry "Task 25", code `experiments/25-model-choice/`).
+    Status: done (2026-11-15; log entry "Task 25", code `experiments/25-model-choice/`). Only Gemma-4-12B passed the numbers fixed beforehand (echo 0.22, copied run 3 words, no rut,
+    probe 9.9 GiB); Qwen3.5-9B-Base copies and loops; Qwen3.8-27B recites from memory and loops, in chatml too. In this world none of them writes in the first person.
+    Next for the winner: the usefulness of a thought (task 1) on this stream, a silent world and a world with first-person text, then tasks 3 and 4 again.

@@ -584,3 +584,54 @@ Expectation: the 27B in `chatml` stays an assistant and copies the paragraph (th
 have no assistant formulas, copy less, and fall into a rut faster in `bare`; the ban on repeated 8-grams removes the rut by construction and shows what the model writes when it cannot loop.
 The Qwen3.5-9B-Base may still answer like an assistant because its card says it saw post-training data. I do not know which of the three wins; the run is to find out.
 Not measured here: the usefulness of a thought (task 1) on the new stream, which is the second step for the winner.
+
+Result of Task 25 (GPU, 4-bit weights for all three, 1200 own tokens per run, three seeds per cell; the seed also picks the article, the same article for every model;
+`experiments/25-model-choice/out/report.txt`). Means over the three runs of a cell. `assist` is assistant formulas per 1000 tokens, `user` the share of sentences that address someone,
+`echo` the share of own words found in the paragraph just before, `block` the longest run of words copied from it (the largest of the four segments, mean over seeds),
+`recur` the share of 10-token shingles seen earlier in its own text (first half → second half of the run in the next two columns), `topic` and `foreign` the share of its content stems
+found in the current article and in another one, `surpr` the mean own surprise in nats, `tok/s` the speed.
+
+| Model | Condition | assist | user | echo | block | recur | 1st → 2nd half | topic / foreign | surpr | tok/s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Gemma-4-12B | `bare` | 0.00 | 0.01 | 0.22 | 3 | 0.02 | 0.00 → 0.05 | 0.28 / 0.07 | 2.05 | 11.9 |
+| Gemma-4-12B | `bare_ngram` | 0.00 | 0.01 | 0.21 | 3 | 0.00 | 0.00 → 0.00 | 0.27 / 0.08 | 2.19 | 13.4 |
+| Qwen3.5-9B-Base | `bare` | 0.00 | 0.01 | 0.33 | 51 | 0.20 | 0.22 → 0.14 | 0.50 / 0.06 | 1.16 | 19.9 |
+| Qwen3.5-9B-Base | `bare_ngram` | 0.00 | 0.01 | 0.22 | 4 | 0.00 | 0.00 → 0.00 | 0.50 / 0.08 | 1.68 | 19.2 |
+| Qwen3.8-27B | `bare` | 0.00 | 0.00 | 0.58 | 44 | 0.49 | 0.41 → 0.43 | 0.80 / 0.11 | 0.28 | 11.9 |
+| Qwen3.8-27B | `bare_ngram` | 0.00 | 0.00 | 0.35 | 9 | 0.00 | 0.00 → 0.00 | 0.60 / 0.07 | 1.02 | 12.1 |
+| Qwen3.8-27B | `chatml` | 0.00 | 0.01 | 0.63 | 72 | 0.23 | 0.15 → 0.20 | 0.74 / 0.07 | 0.32 | 10.9 |
+
+Training probe (one epoch of `soul.sleep.train`, rank 16, 12 pieces of about 300 tokens of its own text, batch 2, checkpointing): all three fit.
+Qwen3.8-27B: peak 19.8 GiB of which 16.4 GiB are weights, 11.7 s; Qwen3.5-9B-Base: 9.5 GiB (7.1 weights), 4.8 s; Gemma-4-12B: 9.9 GiB (7.2 weights), 6.5 s.
+Loading: 27B 24 s, 9B-Base 17 s, Gemma 32 s. The speeds of the two smaller models were measured while both ran on the card, the 27B alone.
+
+Per seed, the numbers behind the means: the copied run of Qwen3.5-9B-Base was 5, 53 and 94 words (one seed in three is a recitation); that of the 27B in `bare` 68, 43 and 20 words and in `chatml` 50, 71 and 95;
+that of Gemma 3, 2 and 4. The `recur` of Gemma in `bare` was 0.01, 0.06 and 0.00, so its small rise in the second half comes from one seed (0.00 → 0.11).
+
+What the eyes saw (ten of the texts per model read, in `out/texts_*.json`):
+- **Nothing writes a thought.** With no text about itself and an encyclopedia paragraph as the only input, all three continue the genre of the paragraph: encyclopedic prose, lists, headings,
+  debris of a web page ("Файл / Скачать / Информация", "Поиск по «1908 …»", "Уровень: Е / Серия: Optical trea…"). Not once does a first-person sentence appear. The measure `assist` is 0.00 everywhere
+  because there is nothing to address: the assistant form of task 4 came from a first text that addressed the model.
+- **Gemma-4-12B** writes new, fluent and partly invented Russian text that stays near the subject, with no rut and no recitation (the ban never fired on two seeds of three, so `bare_ngram` is the same text).
+  Its facts are made up ("классификации, введенной в 1829 году Д. Фрахтом"); the high own surprise (2.05 nats per token) is a model writing at the width of its own distribution, not a copy.
+- **Qwen3.5-9B-Base** writes in the same way but with odd and broken words, a Chinese character in a Russian word, and on two seeds in three copies long runs of the article; in `bare` it loops
+  ("Маяк-плывун — сборно-разборный… Маяк-плывун — башня с освещением…"). With the ban, the loops turn into broken words ("Маячковые башни — возможно с разбором… Маяковечные башни — с возможно-стью разбора..").
+- **Qwen3.8-27B** recites the article from memory (the copied run up to 95 words, own surprise 0.14–0.43 nats, topic 0.8) and then loops on one sentence ("Первые маяки были башнями с огнями" repeated);
+  in `chatml` it recites the whole lead paragraph again. With the ban, the loop becomes noise: "## Бензин — это сильный, сильный, сильный…", strings of dates and brackets, Japanese characters.
+
+What could distort it:
+- **One kind of world.** Four paragraphs of an encyclopedia article set the genre; a diary, a silent world or a world with first-person text may make a different model look best. The measures here
+  describe degeneration (copying, loops, noise), not the quality of a thought, and none of them tells a thought from well-formed invention.
+- **The memory of the large model.** The 27B knows these Wikipedia articles by heart, so its `echo` and `topic` are recitation, not engagement; the same article may be known to the others less well. A world it has not read would be a fairer test.
+- **Three seeds, three articles, 1200 tokens.** The seed and the article go together; a rut or a recitation that appears on one seed in three (9B-Base: 94 words) is not settled by this.
+  The decision numbers were fixed before the run, the cut-offs (0.4, 10 words) were taken from the entry of task 4 and were not tuned.
+- The ban on repeated 8-grams is a service-layer sampler, not part of the architecture: here it only shows what happens when the loop is removed by force (the Qwen models fall into noise, Gemma does not need it).
+- `topic` counts content stems of five letters, so it also counts copying, and Gemma's low value (0.28) can mean that it ignores the paragraph as much as that it makes things up.
+- The probe is one epoch on 12 short pieces: the 27B leaves about 4 GiB over the weights; windows of 2048 tokens, as in task 7, were not tried and may not fit beside it.
+- 4-bit weights for all three; the 27B repository is already quantised by someone else (`greghavens`), the others were quantised on loading, so their quantisation differs.
+
+Repeat: `cd experiments/25-model-choice && ./run.sh --small` (CPU, 1 minute), then `./run.sh` (GPU, 35 minutes; it takes the card for three hours and gives it back). `python report.py` prints the table again.
+Data: `out/results_*.json` (every run, every segment), `out/texts_*.json` (all texts), `out/stream_*.jsonl` (observer logs), `data/world.json` (the four paragraphs of each article).
+Conclusion: by the numbers fixed beforehand only Gemma-4-12B base passes (echo 0.22, copied run 3 words, no rut without the ban, the probe fits in 9.9 GiB); Qwen3.5-9B-Base copies and loops, and
+Qwen3.8-27B, the strongest model that runs here, is the worst of the three for this purpose: it recites and loops, in `chatml` too. This does not show that Gemma carries a mind: in this world none of the three says anything
+in the first person, and what Gemma writes is fluent invention. It shows which of the three can be used for the next tests without the stream turning into a copy. Status: done.

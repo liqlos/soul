@@ -18,13 +18,14 @@ if [ "$had_gpu" = 0 ]; then
   trap '"$ROOT/bin/gpu.sh" give' EXIT
 fi
 rm -f out/results_qwen*.json out/results_gemma*.json out/texts_qwen*.json out/texts_gemma*.json
+"$PY" run.py --model qwen27 > out/run_qwen27.log 2>&1 || true
+while ls "$HF_HOME"/hub/models--*/blobs/*.incomplete >/dev/null 2>&1; do sleep 10; done
 "$PY" run.py --model qwen9base --no-probe > out/run_qwen9base.log 2>&1 &
 p1=$!
 "$PY" run.py --model gemma12 --no-probe > out/run_gemma12.log 2>&1 &
 p2=$!
 wait $p1 || true
 wait $p2 || true
-"$PY" run.py --model qwen27 > out/run_qwen27.log 2>&1 || true
 "$PY" run.py --model qwen9base --probe-only > out/run_qwen9base_probe.log 2>&1 || true
 "$PY" run.py --model gemma12 --probe-only > out/run_gemma12_probe.log 2>&1 || true
 "$PY" report.py | tee out/report.txt

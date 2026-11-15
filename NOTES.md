@@ -33,5 +33,5 @@ The foundation (01, 02, 03, 09) is changed only by Aleksei; for everyone else, t
 - The revision of the foundation was checked against sources and brought into agreement (09, item 17). The architecture has two memories and open sleep forks;
   the new items (correcting the input for channel noisiness, a per-segment adapter for a day, the spring $\Omega$, a step back toward the original model during sleep) are variants in the plan.
 - Done: tasks 1 and 4 (usefulness on the tapes is register; the first turn of a chat stream is a document), 3 and 5 failed, 7 stopped half way.
-- The Qwen3.5-9B chat model is the wrong base for the stream (tasks 3, 4). Next step: task 25, the choice of the model among Qwen3.8-27B, Qwen3.5-9B-Base and Gemma-4-12B;
-  then tasks 3 and 4 again on the winner. Tasks 22–24 are proposed.
+- The Qwen3.5-9B chat model is the wrong base for the stream (tasks 3, 4). Task 25 compared Qwen3.8-27B, Qwen3.5-9B-Base and Gemma-4-12B: only Gemma-4-12B neither copies nor loops;
+  the shared default model is not changed until Aleksei decides. Next: the usefulness of a thought and a silent world on the winner, then tasks 3 and 4 again. Tasks 22–24 are proposed.
