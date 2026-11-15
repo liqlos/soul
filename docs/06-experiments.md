@@ -635,3 +635,38 @@ Data: `out/results_*.json` (every run, every segment), `out/texts_*.json` (all t
 Conclusion: by the numbers fixed beforehand only Gemma-4-12B base passes (echo 0.22, copied run 3 words, no rut without the ban, the probe fits in 9.9 GiB); Qwen3.5-9B-Base copies and loops, and
 Qwen3.8-27B, the strongest model that runs here, is the worst of the three for this purpose: it recites and loops, in `chatml` too. This does not show that Gemma carries a mind: in this world none of the three says anything
 in the first person, and what Gemma writes is fluent invention. It shows which of the three can be used for the next tests without the stream turning into a copy. Status: done.
+
+### Task 25, second round (2026-11-15): other models, a larger quant, long windows
+
+Why: Aleksei asked to look for alternatives before settling on Gemma-4-12B, and to use the spare memory for a larger quant. The search (Hugging Face API, base releases of 6–36B since mid-2025, 150 repositories read by name,
+the cards of the plausible ones) found no new strong dense base in this size apart from the ones below. There are no `Qwen3.5-27B-Base`, `Qwen3.6-*-Base` or Qwen3.8 base (checked by name); the only Qwen3.5 bases are 9B and 35B-A3B.
+Nanbeige4.3-33B-Base (Oct 2026) says in its card that Gemma-4-31B is the only frontier open base at 30B in the last six months; it has no Russian claim and was not run.
+The MoE bases (Qwen3.5-35B-A3B-Base, 72 GB; Gemma-4-26B-A4B, 52 GB; Nemotron-3.5 Lightning; LFM2.5-24B-A2B) were not run: in bf16 they do not fit, and I did not check whether the installed `bitsandbytes` quantises fused experts.
+Run (same method as the first round, condition `bare` only, three seeds, 1200 own tokens): Gemma-4-12B in 8 bits (`bitsandbytes` int8), Gemma-4-31B in 4 bits, Mistral-Small-3.1-24B-Base in 4 bits (its card: pretrained-only,
+Russian in the list of languages; loaded through `AutoModelForImageTextToText` because `mistral3` is not in the causal-LM mapping). The probe is longer now: a stream prefilled to 8–11K and to 32–35K tokens with the peak memory,
+and training on 12 pieces of 300 tokens (batch 2) and on a piece of 2048 tokens (batch 1), with the same rank-16 adapter. Code: `experiments/25-model-choice/run.py --bits`, `run_more.sh`.
+
+| Model | Weights | echo | block | recur | topic / foreign | surpr | tok/s | Context 11K / 35K, peak GiB | Training 300×2 | Training 2048×1 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Gemma-4-12B, 4 bits (round 1) | 7.2 GiB | 0.22 | 3 | 0.02 | 0.28 / 0.07 | 2.05 | 11.9 | 9.0 / 9.3 | 9.9 GiB | 14.2 GiB |
+| Gemma-4-12B, 8 bits | 12.1 GiB | 0.17 | 2.7 | 0.00 | 0.22 / 0.08 | 1.99 | 4.9 | 13.9 / 14.3 | 17.8 GiB | **out of memory** |
+| Gemma-4-31B, 4 bits | 17.0 GiB | 0.14 | 2.3 | 0.02 | 0.20 / 0.08 | 1.70 | 11.7 | 20.3 / **out of memory at 32K** | **out of memory** | **out of memory** |
+| Mistral-Small-3.1-24B-Base, 4 bits | 13.4 GiB | 0.20 | 3 | 0.01 | 0.30 / 0.09 | 1.60 | 28.4 | 15.5 (8.8K) / 19.7 | 15.6 GiB | 17.6 GiB |
+
+Per run, none of the new cells has a copied run above 4 words and `recur` is 0.00–0.06 (one seed of the 31B: 0.00 → 0.14 between the halves); assistant formulas are 0.00 and no text speaks in the first person, as in round 1.
+The speed of Gemma-4-12B in 4 bits was measured while the 9B-Base ran on the same card, the other speeds alone, so 4.9 against 11.9 is not an exact ratio.
+The texts (read, four of each): Gemma-31B and Gemma-12B (8 bits) write blog-like and encyclopedic Russian with invented facts, the 31B sometimes with HTML tags (`<i><b>Цвет</b></i>`); Mistral-24B writes encyclopedic Russian with
+invented history ("Маяки устанавливались ещё татаро-монголами"), soft hyphens inside words and the same sentence shapes as the others. None is better as a thought.
+
+What this shows:
+- **Quality by these measures does not tell the three apart.** Gemma-12B (4 and 8 bits), Gemma-31B and Mistral-24B all pass the numbers of the first round (echo 0.14–0.22, no long copy, no rut); the differences between them are inside what three seeds can show.
+- **The larger quant is not free.** 8 bits keep the same numbers and read 35K tokens of context at 14.3 GiB, but a training piece of 2048 tokens runs out of memory (it asks for 2 GiB for the logits of a 262K vocabulary with 0.7 GiB left); the speed is about halved or worse.
+  At 4 bits Gemma-12B trains a 2048-token piece at 14.2 GiB.
+- **The 31B does not fit a night.** Its weights take 17.0 GiB, a prefill of 32K tokens and training at 300 tokens both run out of memory.
+- **Mistral-Small-3.1-24B-Base uses the spare memory as a larger model rather than a larger quant:** 13.4 GiB of weights, a stream of 35K tokens at 19.7 GiB, training on 2048 tokens at 17.6 GiB, and 28 tokens a second.
+
+What could distort it: the world is the same four encyclopedia paragraphs, so what is measured is the lack of copying and loops, not thought; three seeds; the memory numbers are one run each and the 2048-token training was one piece
+(Mistral) or one piece of text of its own, so the peaks of longer batches and of the real day are not known; Mistral and Gemma were quantised on loading, with different layers kept in 16 bits; the 31B result depends on the
+stock `soul.sleep.train` (it computes the loss over the whole vocabulary in float32; a chunked loss would change the 8-bit and 31B cells and is not tried, the shared code is not changed here).
+Data: `out/results_gemma12_8bit.json`, `out/results_gemma31.json`, `out/results_mistral24.json`, `out/results_gemma12.json` (re-probed), texts in `out/texts_*.json`.
+Conclusion: no better base than the Gemma-4-12B lineage was found in the open releases of this size; Mistral-Small-3.1-24B-Base ties it on every measure and fits the night and a long context with room to spare, which makes the choice between the two a decision, not a result.

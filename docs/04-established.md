@@ -45,6 +45,8 @@ Each item is one run unless stated otherwise.
 - **In a stream with no first text, the strongest model is the worst carrier.** On a world of four encyclopedia paragraphs, 1200 own tokens, three seeds: Qwen3.8-27B recites the article from memory
   (copied run 20–95 words, echo 0.58 in bare text, 0.63 in chatml) and loops (10-token repeats 0.49); Qwen3.5-9B-Base copies 5–94 words and loops (0.20); Gemma-4-12B base copies 2–4 words and does not loop (0.02).
   Assistant formulas are 0.00 in all of them, since nothing addresses the model. None writes in the first person. A ban on repeated 8-grams removes the loops by force and turns the Qwen models' text into noise (task 25).
+- **The larger quant is not free, a larger model is cheaper.** Gemma-4-12B in 8 bits (12.1 GiB) keeps the same stream numbers but cannot train a 2048-token piece (out of memory in the logits) and is about halved in speed;
+  Gemma-4-31B in 4 bits (17.0 GiB) cannot train even 300 tokens; Mistral-Small-3.1-24B-Base in 4 bits (13.4 GiB) trains 2048 tokens at 17.6 GiB and holds 35K tokens of context at 19.7 GiB (task 25, second round).
 - **A night of training fits beside all three.** One epoch of the adapter (rank 16, 12 pieces of 300 tokens, batch 2): 27B peak 19.8 GiB, Gemma-4-12B 9.9, Qwen3.5-9B-Base 9.5 (task 25; longer windows not tried).
 - **Without input a chat stream repeats before the end of a day.** Over 700 tokens written alone, the share of repeated 10-token shingles goes
   from 0.28 to 0.65 over the halves in the quietest condition and reaches 0.94 in the base model (task 4; agrees with A1).

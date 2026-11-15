@@ -132,3 +132,7 @@ Weights that write into themselves while reading (found by a web search; the rep
 TTT-Linear and TTT-MLP (`test-time-training/ttt-lm-pytorch`, checkpoints up to 1.3B), Titans (`lucidrains/titans-pytorch`, community code), LaCT (`a1600012888/LaCT`, 760M),
 end-to-end TTT (`test-time-training/e2e`, 125M to 3B), In-Place TTT (`ByteDance-Seed/In-Place-TTT`), PERK (`eric11eca/perk`), Google Sleep (paper 2606.03979 and the community port `everrete/llm-sleep`).
 Samplers against repeats: Holtzman et al. 2019 (nucleus sampling, arXiv 1904.09751), Welleck et al. 2019 (unlikelihood, arXiv 1908.04319); DRY, min-p and XTC are in llama.cpp, not checked in `transformers`.
+
+Added after the second round of task 25 (checked on Nov 15, 2026): `mistralai/Mistral-Small-3.1-24B-Base-2503` (24.0 B, apache-2.0, pretrained-only, Russian in the card's list of languages; loads through
+`AutoModelForImageTextToText`, 10 shards of the Hugging Face format plus a duplicate `consolidated.safetensors`, which is not needed); `google/gemma-4-31B` (31.3 B, apache-2.0, a base without `-pt`);
+`Nanbeige/Nanbeige4.3-33B-Base` (33.1 B, Llama architecture, Oct 2026, no Russian claim, not run); `marin-community/marin-32b-base`, `arcee-ai/Trinity-Mini-Base`, `Zyphra/ZAYA1-8B` and `inclusionAI/Ling-3.0-tiny-base` were seen in the search and not run.

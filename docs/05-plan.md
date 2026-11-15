@@ -144,4 +144,5 @@ Not experiments but reasoning: the hard questions in 4.17 and the open questions
     Done when: a table by model and condition, ten raw examples per model read with the eyes, a choice with the numbers.
     Status: done (2026-11-15; log entry "Task 25", code `experiments/25-model-choice/`). Only Gemma-4-12B passed the numbers fixed beforehand (echo 0.22, copied run 3 words, no rut,
     probe 9.9 GiB); Qwen3.5-9B-Base copies and loops; Qwen3.8-27B recites from memory and loops, in chatml too. In this world none of them writes in the first person.
+    Second round (log): Mistral-Small-3.1-24B-Base ties Gemma-12B and fits a night and a 35K-token context; Gemma-31B does not fit training; Gemma-12B in 8 bits does not train 2048-token pieces.
     Next for the winner: the usefulness of a thought (task 1) on this stream, a silent world and a world with first-person text, then tasks 3 and 4 again.

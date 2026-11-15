@@ -25,6 +25,8 @@ MODELS = {
     "qwen27": dict(id="greghavens/Qwen3.8-27B-bnb-4bit", conditions=["bare", "bare_ngram", "chatml"]),
     "qwen9base": dict(id="Qwen/Qwen3.5-9B-Base", conditions=["bare", "bare_ngram"]),
     "gemma12": dict(id="google/gemma-4-12B", conditions=["bare", "bare_ngram"]),
+    "gemma31": dict(id="google/gemma-4-31B", conditions=["bare"]),
+    "mistral24": dict(id="mistralai/Mistral-Small-3.1-24B-Base-2503", conditions=["bare"]),
 }
 
 CONDITIONS = {
@@ -108,6 +110,29 @@ class NgramStream(Stream):
             if N and self.n >= N:
                 index.setdefault(tuple(self.ids[-N:-1]), set()).add(self.ids[-1])
         return self.tok.decode(self.ids[first:])
+
+
+def load_model(model_id, bits):
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+    if not torch.cuda.is_available() or ("bnb-4bit" in model_id):
+        return lm.load(model_id)
+    tok = AutoTokenizer.from_pretrained(model_id)
+    if tok.pad_token_id is None:
+        tok.pad_token = tok.eos_token
+    if bits == 8:
+        q = BitsAndBytesConfig(load_in_8bit=True)
+    else:
+        q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
+                               bnb_4bit_compute_dtype=torch.bfloat16)
+    kw = dict(device_map={"": 0}, dtype=torch.bfloat16, quantization_config=q)
+    try:
+        model = AutoModelForCausalLM.from_pretrained(model_id, **kw).eval()
+    except ValueError:
+        from transformers import AutoModelForImageTextToText
+        model = AutoModelForImageTextToText.from_pretrained(model_id, **kw).eval()
+    for prm in model.parameters():
+        prm.requires_grad_(False)
+    return model, tok
 
 
 def words(s):
@@ -209,21 +234,61 @@ def run_one(model, tok, cond, seed, world, titles, seg_tokens, n_seg, tag):
     return segs, res
 
 
-def probe_fit(model, tok, texts, small):
+def probe_fit(model, tok, texts, small, world):
     out = {}
+    cuda = torch.cuda.is_available()
     try:
-        use = [t for t in texts][:12]
-        items = [sleep.item(tok, t, plain=True) for t in use]
-        if torch.cuda.is_available():
+        flat = [t for t in texts][:12]
+        if cuda:
             torch.cuda.empty_cache()
-            torch.cuda.reset_peak_memory_stats()
-        base = torch.cuda.memory_allocated() if torch.cuda.is_available() else 0
+            out["weights_gib"] = round(torch.cuda.memory_allocated() / 2**30, 2)
+        ctx = []
+        text = " ".join(p for ps in world.values() for p in ps)
+        for target in ([8192, 32768] if cuda and not small else []):
+            try:
+                st = Stream(model, tok, seed=0, framing=None)
+                torch.cuda.reset_peak_memory_stats()
+                t0 = time.time()
+                n = 0
+                while n < target:
+                    st.perceive(text, channel="world")
+                    n = st.n
+                ctx.append(dict(tokens=st.n, peak_gib=round(torch.cuda.max_memory_allocated() / 2**30, 2), seconds=round(time.time() - t0, 1)))
+                del st
+            except Exception as e:
+                ctx.append(dict(tokens=target, error=(type(e).__name__ + ": " + str(e))[:200]))
+            gc.collect()
+            torch.cuda.empty_cache()
+        out["context"] = ctx
         pm = sleep.add_adapter(model, r=16, alpha=32)
-        t0 = time.time()
-        hist = sleep.train(pm, tok, items, epochs=1, lr=1e-4, batch_size=2 if not small else 1, log=lambda s: None)
-        out.update(ok=True, seconds=round(time.time() - t0, 1), items=len(items), loss=[round(h, 3) for h in hist])
-        if torch.cuda.is_available():
-            out.update(peak_gib=round(torch.cuda.max_memory_allocated() / 2**30, 2), weights_gib=round(base / 2**30, 2))
+        train = []
+        big = "\n".join(flat)
+        ids_big = lm.encode(tok, big, plain=True)
+        for size, batch in ([(300, 2), (2048, 1)] if not small else [(60, 1)]):
+            try:
+                items = []
+                if size == 300:
+                    items = [sleep.item(tok, t, plain=True) for t in flat]
+                else:
+                    for i in range(0, max(len(ids_big) - size, 1), size):
+                        items.append(sleep.item(tok, tok.decode(ids_big[i:i + size]), plain=True))
+                    items = items[:3]
+                if cuda:
+                    torch.cuda.empty_cache()
+                    torch.cuda.reset_peak_memory_stats()
+                t0 = time.time()
+                hist = sleep.train(pm, tok, items, epochs=1, lr=1e-4, batch_size=batch, log=lambda s: None)
+                rec = dict(size=size, batch=batch, items=len(items), seconds=round(time.time() - t0, 1), loss=[round(h, 3) for h in hist])
+                if cuda:
+                    rec["peak_gib"] = round(torch.cuda.max_memory_allocated() / 2**30, 2)
+                train.append(rec)
+            except Exception as e:
+                train.append(dict(size=size, batch=batch, error=(type(e).__name__ + ": " + str(e))[:300]))
+                gc.collect()
+                if cuda:
+                    torch.cuda.empty_cache()
+        out["train"] = train
+        out["ok"] = any("error" not in t for t in train)
     except Exception as e:
         out.update(ok=False, error=(type(e).__name__ + ": " + str(e))[:400])
     return out
@@ -234,6 +299,7 @@ def main():
     ap.add_argument("--model", default="qwen9base", choices=list(MODELS))
     ap.add_argument("--small", action="store_true")
     ap.add_argument("--no-probe", action="store_true")
+    ap.add_argument("--bits", type=int, default=4, choices=[4, 8])
     ap.add_argument("--probe-only", action="store_true")
     ap.add_argument("--seeds", default="")
     ap.add_argument("--conditions", default="")
@@ -246,17 +312,17 @@ def main():
     conds = args.conditions.split(",") if args.conditions else (["bare", "bare_ngram"] if small else spec["conditions"])
     seg_tokens = args.segment_tokens or (30 if small else SEGMENT_TOKENS)
     n_seg = 2 if small else SEGMENTS
-    tag = ("small_" if small else "") + args.model
+    tag = ("small_" if small else "") + args.model + ("_8bit" if args.bits == 8 else "")
     world = json.load(open(os.path.join(HERE, "data", "world.json"), encoding="utf-8"))
     titles = list(world)
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     res_path = os.path.join(HERE, "out", "results_%s.json" % tag)
     texts_path = os.path.join(HERE, "out", "texts_%s.json" % tag)
     t0 = time.time()
-    model, tok = lm.load(model_id)
+    model, tok = load_model(model_id, args.bits) if not small else lm.load(model_id)
     print("%s loaded in %.0f s" % (args.model, time.time() - t0), flush=True)
     results = json.load(open(res_path)) if (args.probe_only and os.path.exists(res_path)) else dict(
-        model=model_id, key=args.model, small=small, temperature=TEMPERATURE, segments=SEGMENTS if not small else n_seg,
+        model=model_id, key=tag.replace("small_", ""), bits=args.bits, small=small, temperature=TEMPERATURE, segments=SEGMENTS if not small else n_seg,
         segment_tokens=seg_tokens, ban_n=BAN_N, rows=[])
     texts = json.load(open(texts_path)) if (args.probe_only and os.path.exists(texts_path)) else {}
     if not args.probe_only:
@@ -276,7 +342,7 @@ def main():
         lock = open(os.path.join(HERE, "out", "probe.lock"), "w")
         fcntl.flock(lock, fcntl.LOCK_EX)
         try:
-            results["probe"] = probe_fit(model, tok, flat, small)
+            results["probe"] = probe_fit(model, tok, flat, small, world)
         finally:
             fcntl.flock(lock, fcntl.LOCK_UN)
         print("probe", json.dumps(results["probe"]), flush=True)
