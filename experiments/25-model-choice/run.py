@@ -27,6 +27,10 @@ MODELS = {
     "gemma12": dict(id="google/gemma-4-12B", conditions=["bare", "bare_ngram"]),
     "gemma31": dict(id="google/gemma-4-31B", conditions=["bare"]),
     "mistral24": dict(id="mistralai/Mistral-Small-3.1-24B-Base-2503", conditions=["bare"]),
+    "olmohybrid": dict(id="allenai/Olmo-Hybrid-7B", conditions=["bare", "bare_ngram"]),
+    "lfm24": dict(id="LiquidAI/LFM2.5-24B-A2B-Base", conditions=["bare", "bare_ngram"]),
+    "gemma26": dict(id="google/gemma-4-26B-A4B", conditions=["bare", "bare_ngram"]),
+    "nemotron35": dict(id="nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16", conditions=["bare", "bare_ngram"]),
 }
 
 CONDITIONS = {

@@ -670,3 +670,31 @@ What could distort it: the world is the same four encyclopedia paragraphs, so wh
 stock `soul.sleep.train` (it computes the loss over the whole vocabulary in float32; a chunked loss would change the 8-bit and 31B cells and is not tried, the shared code is not changed here).
 Data: `out/results_gemma12_8bit.json`, `out/results_gemma31.json`, `out/results_mistral24.json`, `out/results_gemma12.json` (re-probed), texts in `out/texts_*.json`.
 Conclusion: no better base than the Gemma-4-12B lineage was found in the open releases of this size; Mistral-Small-3.1-24B-Base ties it on every measure and fits the night and a long context with room to spare, which makes the choice between the two a decision, not a result.
+
+### Task 25, third round: the four newer candidates (Nov 15, 2026)
+
+Question: does any of Olmo-Hybrid-7B, LFM2.5-24B-A2B-Base, Gemma-4-26B-A4B and Nemotron-3.5-Lightning-30B-A3B-Base beat Gemma-4-12B as the carrier of the stream? First a reconnaissance run (`recon.py`, `run_recon.sh`): download, load in 4 bits with the same loader, 200 tokens of the stream, the same probe of context and training. Then the round-1 protocol (3 seeds, 1200 own tokens) on whatever loads.
+Recon (all four exist on the Hub, base checkpoints, bf16; transformers 5.23 has all four architectures; `mamba_ssm` and `causal_conv1d` are not installed, `fla` is):
+
+| Model | Hub size | Released | Loads in 4 bits? |
+|---|---|---|---|
+| Olmo-Hybrid-7B (75% Gated DeltaNet, 64K context) | 13.8 GiB | Mar 2026 | yes: weights 4.65 GiB, 24.4 tok/s, context 33K at 9.0 GiB, training 300×2 at 8.0 GiB and 2048×1 at 7.9 GiB |
+| LFM2.5-24B-A2B-Base (30 conv + 10 attention layers, 64 experts, 131K) | 44.7 GiB | Oct 2026 | **no: out of memory while loading** |
+| Gemma-4-26B-A4B (128 experts, 256K) | 48.1 GiB | Apr 2026 | **no: out of memory while loading** |
+| Nemotron-3.5-Lightning-30B-A3B-Base (Mamba-2 + MoE, 1M) | 61.3 GiB | Aug 2026 | **no: out of memory while loading** |
+
+Why the three MoE models do not load: `bitsandbytes` quantises only `nn.Linear`; the experts of these models are single fused 3-D tensors, so they stay in bf16 and the model takes 22–23 GiB of the card before the first token. The installed `bitsandbytes` 0.50.2 has a `nn.parametrize` module for quantising such parameters, but `transformers` does not use it and I did not try it by hand. Also `soul.sleep.add_adapter` adapts only `nn.Linear` layers, so even a loaded MoE would get an adapter on attention and dense layers only, not on the experts. Offload to SSD or RAM was not tried (the 4-bit file of a 24–30B MoE would fit in 24 GiB if the experts were quantised, so it is not the first thing to try).
+Tencent Hy3-preview-Base (suggested by Aleksei) is 295B parameters, 21B active, 557 GiB: it does not fit this machine in any form and was not downloaded.
+
+Round 1 on Olmo-Hybrid-7B (3 seeds per condition, same world and metrics):
+
+| Condition | echo | block | recur | topic / foreign | Cyrillic share | surprise | tok/s |
+|---|---|---|---|---|---|---|---|
+| bare | 0.24 | 13.3 | 0.06 | 0.42 / 0.09 | 1.00 | 1.37 | 24.6 |
+| bare + 8-gram ban | 0.15 | 2.3 | 0.00 | 0.30 / 0.07 | 0.90 | 1.72 | 25.2 |
+
+Gemma-4-12B for comparison (bare): echo 0.22, block 3, recur 0.02, topic 0.28 / 0.07, surprise 2.05. Assistant formulas are 0.00 and nothing speaks in the first person here as well.
+The texts (read, three of six): the bare ones fall into a dictionary-entry rut ("См. Судно-маяк. То же: маяк. То же: Маяк (операция). То же: ...") and have invented place names; with the ban the rut goes, but the Cyrillic share falls to 0.90, because the text drifts into English and Latin words ("Маяки belonging to a certain range", "таiga"). Its Russian is the weakest of all the models tried.
+What could distort it: three seeds, one world of four paragraphs; the 4-bit quantisation; the MoE models were not measured at all, so this says nothing about their quality, only that they do not load by the stock path.
+Data: `out/recon_*.json`, `out/results_olmohybrid.json`, `out/texts_olmohybrid.json`. Command: `experiments/25-model-choice/run_recon.sh`, `run_olmo.sh`.
+Conclusion: Olmo-Hybrid-7B is cheap (4.7 GiB) and fits everything, but it loops and its Russian is poor: it does not beat Gemma-4-12B. The MoE candidates are untested on quality; they need experts quantised by hand (and an adapter on the experts, if that matters) before they can be compared. The choice stays between Gemma-4-12B and Mistral-Small-3.1-24B-Base.
