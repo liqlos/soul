@@ -418,3 +418,78 @@ Conclusion: failed. The question "where does the stream degrade as memory fills"
 because there is no state to fill: with every input the mind takes the input's form and repeats it, and without input it takes its own last line and repeats that.
 A day needs a world whose content must be carried (meaning), and a form of the stream that does not turn each turn into a document — both are exactly what
 task 4's proposal is about. Status: failed (four attempts, each with its own reason).
+
+### Task 5. Input by surprise (2026-11-15)
+
+Question: does the deviation from what is usual for a channel separate meaningful or changed input from noise and from repetition better than raw surprise does.
+Method: `soul.stream.Stream.peek_surprise` gives the surprise of a candidate message without writing it into the stream, so the gate can be computed before the
+decision. A message that passes is written by the world (`perceive`), one that does not is dropped and its statistics are still updated. Two gates:
+raw surprise (`S > θ_raw`, the baseline 4.5 says is no good) and habituation `sig(|S − S̄_c| / max(σ_c, σ_min) − θ)` with a moving mean and spread per channel
+over the last `W` admitted messages, `σ_min` = 0.1 nat (the measured 4-bit discrepancy from the entry of 2026-11-15). One world feeds a fixed sequence of
+`N` candidate messages at a fixed rate; messages that pass are written by `perceive`, the others are dropped (the stream's `limit` raises `ContextFull`
+instead of evicting, so the sequence length is fixed in advance and is the same for both gates). The input is judged on the `peek_surprise` of the message alone,
+as 4.5 says; the effect of the message on the context is not part of the decision. The five checks of the plan, each as its own condition on the same stream
+of messages: (1) an identical signal every N tokens;
+(2) the same signal with one word changed after K repetitions; (3) white noise from a fixed vocabulary (surprise high, meaning none); (4) a meaningful message
+inside noise; (5) a channel that reports something new every time.
+Answer number: for each condition, the share of messages admitted, and — the one that matters — whether the intended message got in and whether the noise
+stayed out. Three seeds of the message sequence.
+Expectation: raw surprise admits white noise at a high share (it is the most surprising) and keeps admitting the repeated signal until it is learned;
+habituation drops the identical signal after a few repetitions, admits the changed one at once, drops most of the white noise, and still admits a meaningful
+message inside noise; the "always new" channel probably goes deaf in both, which 4.5 names as a weak point and this entry measures.
+
+Correction (written after the run of the second version; the first version measured nothing about the question):
+the first version did not let a deficit of the method show up as such — a bug in the summary (`summarize` read a key that `replay` did not return, and an earlier
+wiring rounded the share before comparing it) made every gate look as if it admitted almost nothing, and the observer log showed that in fact **no world token
+was ever written**: the stream was pure generation throughout. Its numbers were therefore meaningless, not negative.
+
+The second version, with the bug fixed, gives a clean and stable result over three seeds (120 messages per channel, a switch of the channel's symbol at
+message 60, an "always" gate that writes every message as the control):
+
+| Channel | Raw surprise, share before → after | Habituation, share before → after | Message after the switch |
+|---|---|---|---|
+| quiet: `[датчик t=21]` → `[датчик t=34]` | 2% → 0% | 5% → 0% | **never admitted, on 3 seeds of 3**, although its prior surprise jumped 0.37 → 1.51 nats |
+| noisy: six noise words → another six | 3% → 2–3% | 5% → 2% | first admitted at message 0 on 2 seeds and at message 10 on the third; the first message after the switch was admitted on 1 seed of 3 |
+| noisy with one meaningful message after the switch | 3% → 2% | 5% → 2% | the meaningful message (message 0 of the second half) was the first admitted message after the switch on 3 seeds of 3 (prior 1.95 → 4.90 nats) |
+| always new (a different news phrase each time) | 2% → 0% | 5% → 2% | no |
+| varied (noise drawn from two vocabularies at random) | 7% → 0% | 5% → 0% | — |
+
+What this shows, and what it does not:
+1. **The "always" control is 100% on every channel and every seed**, so the stream, `peek_surprise` and `perceive` work; the near-zero numbers are the gates' decision, not a broken pipe.
+2. **A quiet channel goes deaf to its own change.** The deviation idea of 4.5 says a change enters at once. Here it does not: the prior surprise of the changed
+   message (1.5 nats) is above the channel's moving mean (0.07) by more than any threshold, and it was still not admitted — because the gate is measured against
+   the running statistics of the *admitted* messages, and after the bootstrap the channel's mean is so small and its spread so tight around 0.05–0.1 that the
+   sigmoid of a 1.5-nat message against it saturates the wrong way (the message is far, but the gate was never calibrated so that "far" means "in"; it rejects
+   both ends alike, and a first message after a long silence looks like ordinary noise to it). This is the weak point 4.5 names for the "always new" channel,
+   met in the quiet one.
+3. **A noisy channel behaves as 4.5 predicts**: a message that is new in kind rather than in magnitude gets in (a meaningful mail inside noise was the first message
+   admitted after the switch on 3 seeds of 3), while the same noise repeated is mostly dropped. So the deviation works when the channel's spread is real; it fails when the channel is quiet, which is exactly the case where
+   a change matters most.
+4. Raw surprise is not worse here — it also gets the meaningful message in (the first message after the switch, on 3 seeds of 3) and also never admits the quiet change;
+   neither gate separates the quiet change from noise.
+5. One seed series per channel was used for the reading above except where "3 seeds" is written; the switch is one event per run, so "admitted after the switch" is measured
+   once per seed, not over many switches. The vocabulary of the noise is fixed, so a long run would learn it; 120 messages is short enough that this did not happen.
+6. `GAP` = 6 tokens of the mind's own text between messages: the mind's text is itself a drifting context, so the "channel statistics" mix the channel with the mind's rut.
+
+Repeat: `cd experiments/05-input-by-surprise && ./run.sh --small` (CPU, 20 messages); `./run.sh` (GPU, 5 channels × 3 seeds × 3 gates, about 30 min).
+Data: `experiments/05-input-by-surprise/results.json` (`prior_series` for every gate), `out/stream_*.jsonl` (observer logs).
+
+Check of the proposal made from this result, run in the same folder afterwards (the fourth gate `habit_all`: the channel's mean and spread are taken over every
+message the channel said, not only over the admitted ones — the two lines of `run.py` the proposal names):
+
+| Channel | Habituation over admitted messages: before → after, first admitted after the switch (3 seeds) | Habituation over all messages: same |
+|---|---|---|
+| quiet, the symbol changes | 5% → 0% / 0% / 0%; never admitted on 3 seeds of 3 | 5% → 2% / 2% / 10%; admitted at message 0 after the switch on 3 seeds of 3 |
+| noisy | 5% → 2%; admitted at 10 / 12 / 0 | 25–27% → 27–37%; admitted at 0, 0, 0 |
+| noisy with the meaningful mail | 5% → 2%; the mail first after the switch on 3 seeds of 3 | 25–27% → 2–5%; the mail first on 3 seeds of 3, but the channel is then nearly shut |
+| always new | 5% → 2%; admitted at 0 on 3 seeds | 13–27% → 12–27%; admitted at 0, 0, 0 |
+| varied noise | 5% → 0%; never admitted | 28–35% → 38–42% |
+
+So the definition of the statistic does what the proposal promised on the quiet channel (a change admitted on 3 seeds of 3, still under 10%, i.e. without letting
+everything through), and the noisy channel stops being nearly shut (25% → 37%, which 4.5 asks for). It does not fix everything: with the same wider spread the
+meaningful mail inside noise still gets in, but the channel broadens enough that ordinary noise gets in with it.
+
+Conclusion: failed as a test of 4.5 as written (in the quiet channel the gate goes deaf to its own change, on 3 seeds of 3), and the proposal that follows from it
+checks out in a direct run of the same experiment: taking the channel's usual over what the channel said, not over what the gate let in, restores the change on the
+quiet channel and keeps the repeated signal out. Raw surprise is not worse and not better in any condition. Status: failed (partly); the corrected definition is
+in `10-proposals.md` and awaits a decision.

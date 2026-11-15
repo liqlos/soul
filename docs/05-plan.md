@@ -57,6 +57,9 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    ($\sigma(|S-\bar S_c|/\max(\sigma_c,\sigma_{\min})-\theta)$, estimated through `peek_surprise`). Check: an identical signal every N tokens
    stops getting in; a changed one gets in immediately; white noise does not clog memory; a meaningful message in a noisy channel gets in;
    a channel that always reports something new does not go deaf. Done when: a plot of the share of admitted inputs over time for a quiet and a noisy channel.
+   Status: failed (2026-11-15; log entry "Task 5"). With the channel's usual taken over admitted messages, the quiet channel goes deaf to its own change
+   (3 seeds of 3); raw surprise is no worse, no better. Taking it over everything the channel said restores the change on 3 seeds and is in `10-proposals.md`,
+   awaiting a decision; the noisy channel then lets ordinary noise in with the meaningful message.
 6. **A world that can be explored** (4.6). The "look" action: it writes an address or a query, the world's answer comes into the stream
    (read-only: files in its own folder, search, pages by address). Compare with passive feeding by repeats and new topics, three seeds.
    This is also a repeat of experiment A2 with a working input.

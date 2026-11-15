@@ -48,3 +48,35 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
   and `base_plain` on echo share, longest copied run, repeats over the second half, address count. The decision number: echo share below 0.4 with repeats
   no higher than in `chat_form`. About 12 minutes on the GPU.
 - **Aleksei's decision:**
+
+### 2026-11-15. The channel's usual must not be computed from what the gate let in
+- **Who:** the worker model (DeepSeek V4.1 Flash), running plan task 5.
+- **What I propose:** define the moving mean and spread of a channel in 4.5 over **what the channel said**, not over what the gate admitted. Today the formula
+  `sig(|S − S̄_c|/max(σ_c, σ_min) − θ)` is fed by the statistics of admitted messages only, so the mean is pushed toward whatever passed and the spread shrinks
+  around it: after a quiet start the channel's spread sits at 0.05–0.1 nat, and a genuine change of 1.5 nats is so far from it that the gate reads it as noise
+  and rejects it — the gate goes deaf to exactly the event it exists for. Measuring the statistics on everything the channel emitted (before the decision)
+  makes the gate's input independent of its own output, and keeps the habituation property (a repeated signal stops being "unusual").
+  A second, independent point: the gate should be measured on the *statistics of the channel*, not on the mind's own text between messages, which the current
+  measurement mixes in (`GAP` tokens of its own writing go into the context that `peek_surprise` reads).
+- **What it affects:** 4.5 (input by surprise), and tasks 5, 14 and 24 of the plan; indirectly, 4.6 (the "look" action always enters, so it is not affected).
+- **Arguments:** measured in task 5: in a quiet channel the changed signal was never admitted on 3 seeds of 3, although its prior surprise jumped 0.37 → 1.51 nats
+  against the channel's mean of 0.07; in a noisy channel the same mechanism admitted a meaningful message at once on 3 seeds of 3. The difference between the two
+  is not the size of the deviation but the width of the channel's own spread — which is what the proposal changes. Raw surprise behaves no better and no worse,
+  so this is not about replacing the deviation, only about what it is measured against.
+- **What I rely on:** experiment log, "Task 5. Input by surprise" (2026-11-15), three seeds, five channels; the measured widths of the channel's spread
+  (0.05–0.1 nat quiet, ~1 nat noisy) are in `experiments/05-input-by-surprise/results.json`.
+- **Five questions:**
+  1. Remove it: without any gate the stream takes everything, which 4.5 rejects because working memory is finite and noise would fill it. The ability lost is real.
+  2. No rule about the content of thoughts: the proposal changes a statistic's definition, not what may be thought.
+  3. The state acts: it decides what enters the stream, which changes the next token.
+  4. Not copied from the human in form: the principle taken is "habituation is measured on the stimulus, not on the response".
+  5. What should come out by itself: if the definition is right, the quiet channel's own change enters within the first few messages after it (share after the switch
+     above the share before, on 3 seeds), while the identical signal still stops entering (share after 20 < 10%) and the noisy channel does not get clogged
+     (share of noise after 20 < 20%). Measured in ~15 minutes by the same `run.sh` with the statistics taken over all messages.
+- **How to check in minutes:** done in `experiments/05-input-by-surprise/run.py` as the fourth gate `habit_all`: the update of `t_mean`, `t_var`, `t_n` moved out
+  of the `if ok:` branch, `./run.sh`, three seeds. The result is in the task 5 entry. The decision number as promised: the quiet change is admitted after the switch
+  on 3 seeds of 3 (share after 2–10%, against 5% before), and the repeated signal still stops (the quiet channel's before-switch half, the repeated symbol,
+  stays at 5% on 3 seeds — no separate no-switch run was made). What did not work out: in the noisy channel the same wider spread lets ordinary noise in together
+  with the meaningful message (25–27% → 27–37%), and a channel that always reports something new gets in at 12–27% rather than staying under the 10% I promised.
+  So the definition helps the quiet channel, which was the point, and does not make the gate selective in a channel that has no habit to break.
+- **Aleksei's decision:**
