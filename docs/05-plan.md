@@ -15,9 +15,24 @@ The state of a task is marked by a line directly under it:
 `Status: not started` | `in progress (date; where it stopped)` | `done (date; log entry)` | `failed (date; log entry)`.
 A task without such a line is not started.
 
-The order is by number, with exceptions. Task 25 is done and the model is fixed. Start with task 26 (the form of an action), then 27, then redo tasks 3 and 4 on Gemma-4-12B: the first run of the core and tasks 3 and 4 showed that the Qwen3.5-9B chat model in a stream
-behaves like an assistant and copies the form of its last input (experiment log), and everything else depends on the model and the form of the stream. Tasks 1, 7, 12 and 19, and the confidence calculation from task 13, can be done at any time:
-they do not need the core. Task 8 needs tasks 2, 6 and 7. Task 11 needs task 1. Task 21 needs a decision from Aleksei. Task 25 includes the fit check of task 19. Task 22 needs the observer log of a day (task 2); task 23 needs the outcome of task 14; task 24 needs tasks 5 and 6.
+The order (Aleksei, 2026-11-15): the model is fixed by task 25, and the tasks go by payoff for the time they take, toward the first full cycle (task 8), which is the check of the whole concept.
+Take the first of these whose last Status line is not "done" or "failed":
+
+| Step | Task | GPU time, a guess | Why now |
+|---|---|---|---|
+| 1 | 4, form of a thought (reopened) | 15 min | decides how every later stream starts: with no first text or with one |
+| 2 | 26, form of an action | 20 min | the only way the being can ask the world for anything; task 6 needs it |
+| 3 | 27, long context and chunked loss | 30 min | how long a day can be and still be trained in one night |
+| 4 | 3, length of a day (reopened) | 1.5 h | closes task 2 (30 thousand tokens in a row); gives the day length for task 8 |
+| 5 | 28, usefulness on the Gemma stream | 10 min | runs on the logs of tasks 3 and 4, nearly free; task 11 needs it |
+| 6 | 7, what to teach (reopened) | 2–3 h | what sleep must train on so that it remembers without false memories |
+| 7 | 6, a world that can be explored | 1 h | the action of task 26 working in a day |
+| 8 | 8, the first full cycle | 2 h | a day, a night, a waking: the concept as a whole |
+| 9 | 5, input by surprise (reopened) | 30 min | the gate for noisy worlds; task 24 needs it |
+
+After them: the lowest-numbered task that is not done and whose dependencies below are met. If a task in the table turns out to need much more than its time, make a first version that fits, record it, and go on.
+The first run of the core and tasks 3 and 4 showed that the Qwen3.5-9B chat model in a stream behaves like an assistant and copies the form of its last input (experiment log); that is why tasks 3, 4, 5 and 7 are reopened on Gemma.
+Tasks 1, 7, 12 and 19, and the confidence calculation from task 13, do not need the core. Task 8 needs tasks 2, 6 and 7. Task 11 needs task 1. Task 21 needs a decision from Aleksei. Task 25 includes the fit check of task 19. Task 22 needs the observer log of a day (task 2); task 23 needs the outcome of task 14; task 24 needs tasks 5 and 6.
 The code of each task lives in `experiments/NN-name/` (create it with `bin/new-experiment.sh NN name`) and relies on the shared library `soul/`. Add your own tasks at the end of the file marked "proposed".
 
 ### Stage 1. Calculation on existing data
@@ -47,8 +62,8 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    to be reopened on the model chosen by task 25. One seed per attempt, three of the four attempts are not in the code, and the sampling was never varied
    (temperature 0.9, no penalty for repeats), so "a chat model cannot fill a day" is a hypothesis, not a result (log, "Correction to Task 3").
    Status: reopened on Gemma-4-12B (2026-11-15). Method: `framing=None`, no first text, the world is consecutive paragraphs of several Wikipedia articles as in task 25 with quiet stretches between them;
-   30 thousand tokens in segments of 1000, plain sampling and sampling with the 8-gram ban, three seeds; per segment the measures of task 25 (echo, longest copied run, `recur`, topic against foreign, own surprise) and the speed.
-   Done when: a curve per segment and the place where it degrades, or a demonstration that it does not.
+   30 thousand tokens in segments of 1000, plain sampling, three seeds (the 8-gram ban only if plain sampling falls into a rut, `recur` above 0.1 in a segment); per segment the measures of task 25 (echo, longest copied run, `recur`, topic against foreign, own surprise) and the speed.
+   Done when: a curve per segment and the place where it degrades, or a demonstration that it does not. If 30 thousand tokens ran in a row, mark task 2 done as well.
 4. **Form of a thought.** Compare in the core: a chat model with an initial text about itself; the same without instructions about form; the base model
    `Qwen/Qwen3.5-4B-Base` on continuous text. Measure: the share of genre openings, repeats, invented inputs. Done when: a table.
    Also compare: a stream without special tokens (`framing=None`); a stream where the first input is Aleksei telling it the truth about itself;
@@ -57,7 +72,7 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    Status: done (2026-11-15; log entry "Task 4"). The answer number of the entry came out confounded: the fall in addressing "the user"
    is the model copying the instruction back (69–94% of its words). The form of the stream, not the text about itself, decides. The proposal in `10-proposals.md`
    is accepted by Aleksei (entry of Nov 15): its two conditions, a start with no first text and a base model, are part of task 25.
-   Status: reopened on Gemma-4-12B (2026-11-15). Only the base model, `framing=None`, three seeds, 1200 own tokens, the world of task 25. Conditions: (a) no first text (the baseline, already measured in task 25);
+   Status: reopened on Gemma-4-12B (2026-11-15). Only the base model, `framing=None`, three seeds, 1200 own tokens, the world of task 25 (`experiments/25-model-choice/data/world.json`, copy it). Conditions: (a) no first text (the baseline, already measured in task 25);
    (b) the first text is Aleksei telling it the truth about itself (what it is, where it runs, that nobody expects anything of it), in Russian; (c) the first text is a plain first-person piece of writing about an ordinary day (not about being a model).
    Measure: how much of the first text is copied back (echo, longest copied run), the share of first-person words (я, мне, меня, мой), the share of genre openings and of sentences that address someone, `recur`.
    Done when: a table with the three conditions and ten raw examples read; the question is whether a first text lets it speak as itself or only gets copied.
@@ -73,7 +88,7 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    (and with the first message of an empty stream left out of the statistics). Three seeds; the plot of the share of admitted inputs over time for the quiet and the noisy channel in both variants.
 6. **A world that can be explored** (4.6). The "look" action: it writes an address or a query, the world's answer comes into the stream
    (read-only: files in its own folder, search, pages by address). Compare with passive feeding by repeats and new topics, three seeds.
-   This is also a repeat of experiment A2 with a working input.
+   This is also a repeat of experiment A2 with a working input. On Gemma: use the form of the action chosen by task 26, `framing=None`.
 
 ### Stage 3. Sleep
 

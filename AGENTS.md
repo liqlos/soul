@@ -64,7 +64,7 @@ The `soul/` library (in an experiment folder it connects itself, through `PYTHON
   `peek_surprise(text, channel)` — the surprise of a candidate input without recording it in the stream (section 4.5);
   `think(n)` — it writes n tokens itself; `mean_surprise(writer, last)`; `save` and `restore`; the `limit` parameter and the `ContextFull` exception —
   the limit of working memory; `log_path` — the observer log, one line per token. It cannot write special tokens itself.
-  `framing="chatml"` wraps the turns of both writers in special tokens (`writer="frame"`), `framing=None` feeds bare text; task 4 showed that chat framing does not stop the assistant form, so the model and the framing are decided by task 25.
+  `framing="chatml"` wraps the turns of both writers in special tokens (`writer="frame"`), `framing=None` feeds bare text; task 4 showed that chat framing does not stop the assistant form; with Gemma-4-12B (task 25) always pass `framing=None`, because the default is chatml and Gemma has no chatml tokens.
 - `soul.sleep` — the adapter: `add_adapter`, `item` and `windows` (text and a long stream into examples with a weight on each token),
   `train`, `get_state` and `set_state` (a snapshot), `scale_adapter` (weaken everything learned), `save_adapter`, `load_adapter`.
 
@@ -122,4 +122,4 @@ New abilities only by Aleksei's decision (`docs/03-architecture.md`, 4.11 and 4.
   - if you yourself work on the served model, you are left without it for the time of the reservation: start the run with a single command `./run.sh`
     and wait for it to finish, do not poll a background job.
 - Do not touch anything else on the machine: other people's processes, containers, services, and folders outside the project; `sudo` is not needed.
-- Keep at least 25 GB of disk free. Delete large weights after an experiment; they are not in Git (see `.gitignore`).
+- Keep at least 25 GB of disk free. Delete large weights after an experiment; they are not in Git (see `.gitignore`). Keep `models--google--gemma-4-12B` in `.hf`: it is the project's model.
