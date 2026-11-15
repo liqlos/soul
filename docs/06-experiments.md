@@ -369,3 +369,52 @@ and copies it back (up to 94% of its words, the whole text at once); the apparen
 and when there is nothing to copy the assistant behaviour returns and is strong (refusals and "я могу объяснить…"). The form of the stream, not the text
 of the instruction, is what decides — this needs task 4's next step and a proposal about the framing. Status: done (partly — the answer number is confounded,
 the echo measure is the real result).
+
+### Task 3. Length of a "day" (2026-11-15)
+
+Question: how does the stream change as working memory fills up — where, if anywhere, does it start to degrade.
+Method: `soul.stream.Stream`, Qwen3.5-9B in 4 bits, one appended context with a cache, nothing rebuilt, framing `chatml`, the mind's channel `self`.
+The input this time is not a text about itself (task 4 showed the first turn is copied back and drowns the day), but what the world would say at the clock:
+one line "[18:03] — ничего не происходит." every 500 tokens written by itself. Nothing presents it as an assistant; if it turns assistant anyway,
+that is recorded as a fact about the form, not corrected in the middle of the day. A segment is 1000 tokens written by itself, with one clock line added by the world in each half.
+Number of segments: up to 25 thousand tokens in one stream (25 × 1000), three seeds from the start, the same conditions for all of them.
+What is compared: the same 25 thousand tokens are written in one continuous stream with a living cache, and in a control where the stream is saved and
+restored every 1000 tokens (the cache is rebuilt by feeding the same tokens again, so the text of working memory is identical, but the compressed state
+of the hybrid cache is re-derived); this separates "the cache is what degrades" from "the model is what degrades".
+The base model is not used: a day of a chat model is the question here.
+Answer number: per segment — the share of repeated 10-token shingles, the number of invented input lines (a line that begins with "[" and is not a clock line)
+per 1000 tokens, the mean own surprise from the observer log, and the speed in tokens per second. The place of degradation is the first segment from which
+the repeats over the 25 thousand tokens stay above the mean of the first three segments for the rest of the day; if there is no such segment, the curve is
+reported as flat and there is no such place.
+Expectation: from A1 (a rut in the dark: 12% → 20% → 40% of repeats over 300 thoughts) the stream degrades steadily as memory fills; the hidden point
+is 4.3 — the hybrid cache of Qwen3.5 compresses the past, so the nominal limit is huge but the working one may be far smaller, and the curve should
+show where the compressed past stops being usable.
+
+Result (four attempts, none of them produced a curve of degradation; Qwen3.5-9B in 4 bits, one seed per attempt, 1000-token segments):
+
+| Attempt | What the world said | Repeats, segment 0 → later | Own surprise | Outcome |
+|---|---|---|---|---|
+| 1. Clock line `"[18:03] — ничего не происходит."` | the empty world, once per 500 own tokens | 0.916 at segment 0, 0.953 at 1 | falls to 0.02 | failed: the mind writes "— «с годами ничего не происходит». — безнадёжно." 114 times; the phrase of the clock is its own loop |
+| 2. Clock `"18:00"` alone, both framings | nothing | 0.963 / 0.963 (`chatml`), 0.980 / 0.978 (bare) from segment 0 | 0.05 → 0.002 | failed: it repeats "18:00" as its own next line and never stops — a lock, not a day |
+| 3. Wikipedia page every 1000 tokens | one beginning of a random page | 0.583, 0.671, 0.795 over three segments | 0.52, 0.53, 0.30 | no: the mind continues the *form* of the input — "[страница «Британская и звучащая»] — британский телесериал…" then the same sentence with one word changed; it is retelling the page, not thinking |
+| 4. One word from the world every 500 tokens | "слово: «лиса»." | 0.923 → 0.947 over six segments | 0.10 → 0.03 | failed: 72 invented input lines per 1000 tokens — it writes its own "[слово: …]" lines and never uses the word |
+
+What this measures instead, and what could distort it:
+1. **A chat model writing alone has no state of its own to degrade; it has a form to continue.** Every input, whatever its kind, immediately becomes
+   the pattern to copy: a clock line becomes a clock loop, a page becomes a page imitation, a word becomes invented word lines. The curve of memory
+   was never reached because the stream does not carry a day — it carries the last thing it saw. This is the same finding as task 4, now from the other side:
+   the first turn is a document (task 4), and so is every turn.
+2. One seed per attempt: the four attempts differ in the world, not only in the seed, so their numbers are not comparable with each other.
+3. The repeats are measured over 10-token shingles, which a copied form inflates: 0.95 does not mean a rut of thought, it means an imitation of the input's shape.
+   The first attempt was run with a different clock text and a different metric for invented lines, so its "invented" column is not comparable.
+4. The state to be measured should be the meaning of what the world says (which is expected by task 4's proposal as well), and none of these four worlds
+   gives a meaning the model must carry: a page passes by, a word is not a thing.
+
+Repeat: `cd experiments/03-day-length && ./run.sh --small` (CPU, 3 segments); the GPU runs of the attempts were single calls to `run.run_day` with different
+world lines (`world_line` replaced in the interpreter), so only the code of the first attempt is in `run.py`. The observer logs of all four attempts are in `out/`.
+Data: `experiments/03-day-length/out/stream_*.jsonl`, `out/results_small.json`.
+
+Conclusion: failed. The question "where does the stream degrade as memory fills" cannot be answered with a chat model in a cache under a silent-anyway world,
+because there is no state to fill: with every input the mind takes the input's form and repeats it, and without input it takes its own last line and repeats that.
+A day needs a world whose content must be carried (meaning), and a form of the stream that does not turn each turn into a document — both are exactly what
+task 4's proposal is about. Status: failed (four attempts, each with its own reason).

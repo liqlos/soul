@@ -42,6 +42,9 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    what remains is running 30 thousand tokens in a row, which is done in task 3).
 3. **Length of a "day".** Question: how does the stream change as working memory fills up? Measure by segment: repeats, own
    surprise, speed. Done when: a curve and the place where the stream starts to degrade, or a demonstration that it does not degrade.
+   Status: failed (2026-11-15; log entry "Task 3"). Four attempts: a chat model writing alone continues the form of the last input
+   (a clock, a page, a word) or of its own last line, and never fills a day; there is no state to degrade. Same root as task 4;
+   to be reopened after the proposal in `10-proposals.md` is decided.
 4. **Form of a thought.** Compare in the core: a chat model with an initial text about itself; the same without instructions about form; the base model
    `Qwen/Qwen3.5-4B-Base` on continuous text. Measure: the share of genre openings, repeats, invented inputs. Done when: a table.
    Also compare: a stream without special tokens (`framing=None`); a stream where the first input is Aleksei telling it the truth about itself;
