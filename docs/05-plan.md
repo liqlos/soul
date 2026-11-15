@@ -6,7 +6,7 @@ Part of the soul project log. Table of contents: [NOTES.md](../NOTES.md). Sectio
 
 Version 2026-11-15. Written so that simpler models can continue it. Tasks are numbered consecutively; stages are headings.
 
-General rules: one task, one question answered by a number; first on the model chosen by task 25 (until it is done, Qwen3.5-9B) through transformers
+General rules: one task, one question answered by a number; on the model chosen by task 25, Gemma-4-12B base in 4 bits (`lm.DEFAULT_MODEL`, decided by Aleksei on 2026-11-15; do not change it), through transformers
 (`.venv`, `export HF_HOME=$PWD/.hf`; before working on the GPU run `bin/gpu.sh take`, afterwards `bin/gpu.sh give`); three seeds if the conclusion matters;
 the result and its flaws go to `06-experiments.md`; newly established facts go to `04-established.md`.
 Before adding something of your own, see the five questions at the end of `08-directions.md`. Do not add bodies, goals or rules about thoughts.
@@ -15,7 +15,7 @@ The state of a task is marked by a line directly under it:
 `Status: not started` | `in progress (date; where it stopped)` | `done (date; log entry)` | `failed (date; log entry)`.
 A task without such a line is not started.
 
-The order is by number, with exceptions. Do task 25 first, then redo tasks 3 and 4 on its winner: the first run of the core and tasks 3 and 4 showed that the Qwen3.5-9B chat model in a stream
+The order is by number, with exceptions. Task 25 is done and the model is fixed. Start with task 26 (the form of an action), then 27, then redo tasks 3 and 4 on Gemma-4-12B: the first run of the core and tasks 3 and 4 showed that the Qwen3.5-9B chat model in a stream
 behaves like an assistant and copies the form of its last input (experiment log), and everything else depends on the model and the form of the stream. Tasks 1, 7, 12 and 19, and the confidence calculation from task 13, can be done at any time:
 they do not need the core. Task 8 needs tasks 2, 6 and 7. Task 11 needs task 1. Task 21 needs a decision from Aleksei. Task 25 includes the fit check of task 19. Task 22 needs the observer log of a day (task 2); task 23 needs the outcome of task 14; task 24 needs tasks 5 and 6.
 The code of each task lives in `experiments/NN-name/` (create it with `bin/new-experiment.sh NN name`) and relies on the shared library `soul/`. Add your own tasks at the end of the file marked "proposed".
@@ -145,4 +145,22 @@ Not experiments but reasoning: the hard questions in 4.17 and the open questions
     Status: done (2026-11-15; log entry "Task 25", code `experiments/25-model-choice/`). Only Gemma-4-12B passed the numbers fixed beforehand (echo 0.22, copied run 3 words, no rut,
     probe 9.9 GiB); Qwen3.5-9B-Base copies and loops; Qwen3.8-27B recites from memory and loops, in chatml too. In this world none of them writes in the first person.
     Second round (log): Mistral-Small-3.1-24B-Base ties Gemma-12B and fits a night and a 35K-token context; Gemma-31B does not fit training; Gemma-12B in 8 bits does not train 2048-token pieces.
-    Next for the winner: the usefulness of a thought (task 1) on this stream, a silent world and a world with first-person text, then tasks 3 and 4 again.
+    Third round (log): the MoE bases (LFM2.5-24B-A2B, Gemma-4-26B-A4B, Nemotron-3.5-Lightning) do not load in 4 bits (fused experts stay in bf16, no trainable 4-bit copies exist); Olmo-Hybrid-7B loops and writes poor Russian.
+    Decision (Aleksei, 2026-11-15): Gemma-4-12B base in 4 bits is the model of the project, `lm.DEFAULT_MODEL` changed. Memory at 4 bits: weights 7.2 GiB, a stream of 262K tokens peaks at 12.8 GiB,
+    training 300×2 at 9.9 GiB and 2048×1 at 14.2 GiB. Not for now: 8 bits (2048-token pieces run out of memory), 6 bits (needs another quantiser), MoE models, Mistral-24B.
+    Next for the winner: tasks 26 and 27, the usefulness of a thought (task 1) on this stream, a silent world and a world with first-person text, then tasks 3 and 4 again.
+
+### Stage 6. On the chosen model (proposed, 2026-11-15)
+
+26. **The form of an action** (4.6) — proposed. Question: can the base model write an action in a fixed text form, so that the service layer can find it in the stream and answer, and does it choose actions with sense.
+    The being has no tool calls: an action is its own tokens (a look at an address or a query, a file in its own folder, falling asleep), and the service layer reads them out of the stream and writes the answer as perception.
+    Method: take two or three forms of the marker (for example a line `@look <address>` and a line in brackets), put 2–3 examples of the form into the stream as lived text in the world's channel (not as a rule), let it think
+    1200 tokens, three seeds, on a world with a Wikipedia article in it. Measure: the share of runs in which a well-formed action appears, how many per 1000 tokens, how many are valid (an existing address or file), how many repeat the example
+    word for word, and what the answer does to the next 200 tokens (echo, `recur`). Read ten examples. Do not write a rule about what to look at.
+    Done when: a table by form of the marker with the numbers above, the best form named, the raw examples read.
+    Status: not started.
+27. **Long context and chunked loss on Gemma-4-12B** — proposed. Question: what is the longest stream at 4 bits that still trains in one night, and does a loss computed in chunks (not over the whole 262K vocabulary in float32)
+    let 8 bits or longer training pieces fit. Method: in `experiments/27-...`, a copy of `soul.sleep.train` with the loss computed per chunk of 256 positions (the shared code is not changed); training pieces of 2048 and 4096 tokens at 4 bits;
+    a stream of 128K tokens followed by training on its last 8K. Start from `experiments/25-model-choice/ctxquant.py` (measured: 4 bits 262K tokens peak 12.8 GiB, 8 bits 17.7 GiB).
+    Done when: a table of peak memory and seconds by (bits, piece length, chunked or not), and the longest working-memory limit for a night.
+    Status: not started.

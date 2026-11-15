@@ -59,7 +59,7 @@ The `soul/` library (in an experiment folder it connects itself, through `PYTHON
 
 - `soul.lm` — `load(model_id)` returns the model and the tokenizer (on the GPU in 4 bits); `surprise(model, tok, text, context)` —
   the surprise of each token of the text in nats; `usefulness(model, tok, before, thought, after)` — the usefulness of a thought (section 4.8).
-  `DEFAULT_MODEL` is Qwen3.5-9B, `SMALL_MODEL` is Qwen3.5-0.8B for checks.
+  `DEFAULT_MODEL` is Gemma-4-12B base (4 bits), `SMALL_MODEL` is Qwen3.5-0.8B for checks.
 - `soul.stream.Stream` — the stream (section 4.3): `perceive(text, channel)` — writes the world, tokens are recorded exactly;
   `peek_surprise(text, channel)` — the surprise of a candidate input without recording it in the stream (section 4.5);
   `think(n)` — it writes n tokens itself; `mean_surprise(writer, last)`; `save` and `restore`; the `limit` parameter and the `ContextFull` exception —
@@ -86,7 +86,7 @@ Do not write your own versions of model loading, surprise measurement, the strea
 - **Form drowns out meaning.** Surprise drops on any text of a familiar form; measure on retellings and on new material.
 - **"Question — answer" cards** teach it to always answer: the model stops saying "I don't know" and makes things up.
 - **A chat model stays an assistant.** In the stream it takes the input for a user's request and starts to analyse it.
-- **Memory during training.** `soul.sleep.train` on the GPU turns on memory saving itself; without it the 9B model does not fit in 14 GB.
+- **Memory during training.** `soul.sleep.train` on the GPU turns on memory saving itself; without it a 12B model does not fit in 14 GB.
 - **Precision on the GPU.** With 4-bit weights, the stream with a cache and a full pass diverge by up to 0.1 nat on a single token. This is not an error.
 - **The network.** Wikipedia limits frequent requests (error 429): fetch pages in a batch and keep a margin.
 - **Long commands.** A session may be cut off together with the task: anything longer than a few minutes, run in tmux

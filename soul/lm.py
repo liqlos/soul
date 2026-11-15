@@ -8,7 +8,7 @@ import sys
 
 import torch
 
-DEFAULT_MODEL = "Qwen/Qwen3.5-9B"
+DEFAULT_MODEL = "google/gemma-4-12B"
 SMALL_MODEL = "Qwen/Qwen3.5-0.8B"      # for checks on the CPU
 
 
@@ -34,7 +34,11 @@ def load(model_id=DEFAULT_MODEL, device=None, four_bit=None):
                 bnb_4bit_compute_dtype=torch.bfloat16)
     else:
         kw["dtype"] = torch.float32
-    model = AutoModelForCausalLM.from_pretrained(model_id, **kw).eval()
+    try:
+        model = AutoModelForCausalLM.from_pretrained(model_id, **kw).eval()
+    except ValueError:
+        from transformers import AutoModelForImageTextToText
+        model = AutoModelForImageTextToText.from_pretrained(model_id, **kw).eval()
     for p in model.parameters():
         p.requires_grad_(False)
     return model, tok
