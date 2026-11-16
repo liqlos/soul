@@ -16,7 +16,7 @@ The state of a task is marked by a line directly under it:
 `Status: not started` | `in progress (date; where it stopped)` | `done (date; log entry)` | `failed (date; log entry)`.
 A task without such a line is not started.
 
-The order (review of 2026-11-16, on Aleksei's instruction; the order of Nov 15 is in Git, commit `02de601`, and its steps 1–6 are finished: tasks 4, 26, 27, 3, 28 done, task 7 failed).
+The order (review of 2026-11-16, on Aleksei's instruction; the order of Nov 15 is in Git, commit `8f078c0`, and its steps 1–6 are finished: tasks 4, 26, 27, 3, 28 done, task 7 failed).
 What the six finished tasks say together: Gemma-4-12B base in bare text continues web pages. Before any night it has no voice of its own (task 4), writes no actions (task 26),
 does not answer questions (task 7), its own text does not help it predict the world (task 28), and it stays intact for 3–14 thousand own tokens (task 3). The concept never claimed that the
 original model is a mind: it claims that nights on the lived stream change what the stream does. That has not been tested on this model once. So the order now goes straight to the night:
