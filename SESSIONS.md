@@ -41,3 +41,9 @@ answer by continuation (half a paraphrase, then the gold word), replacing the qu
 
 **Where to start next time.** Task 6 (a world that can be explored), and better after a decision on the service layer; the alternative that
 needs no new ability is task 5 (the input-by-surprise gate, reopened on Gemma).
+
+## 2026-11-16. Research only: sight and inner imagery
+
+No experiments, no GPU. On Aleksei's request the direction "an inner picture in the same weights as the inner voice" was searched and read, and written into
+`docs/08-directions.md` (the section of Nov 16 on sight and imagery) with the sources in `docs/07-reference.md`. No such model exists; the closest work (Mirage, Latent Sketchpad, LatentUM) fails the removal test
+in two independent papers of 2026. Gemma-4-12B takes raw picture patches and sound into the same space as its tokens, so four cheap checks without training are listed; none is run, none is in the plan yet.

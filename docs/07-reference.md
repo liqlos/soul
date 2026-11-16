@@ -139,3 +139,43 @@ Added after the second round of task 25 (checked on Nov 15, 2026): `mistralai/Mi
 
 Checked on Nov 15, 2026 (task 25, third round): Olmo-Hybrid-7B (allenai, Mar 2026, 13.8 GiB, 3:1 Gated DeltaNet to attention, needs transformers 5.3+); LFM2.5-24B-A2B-Base (LiquidAI, Oct 13 2026, 44.7 GiB, 131K); Gemma-4-26B-A4B (Apr 2026, 48.1 GiB); Nemotron-3.5-Lightning-30B-A3B-Base-BF16 (NVIDIA, Aug 2026, 61.3 GiB, initialised from Nemotron-3 Nano Base; the older Nemotron-3-Nano-30B-A3B-Base is 58.8 GiB, Dec 2025); Tencent Hy3-preview-Base (Apr 2026, 295B, 557 GiB: too large). The three MoE models do not load in 4 bits through `bitsandbytes` because their experts are fused tensors, not `nn.Linear` (see the log entry of task 25, third round).
 Searched the Hub on Nov 15, 2026 for ready 4-bit copies of the MoE bases: none in a form we can train. Gemma-4-26B-A4B has AWQ, GGUF, MLX and NVFP4 copies, but of the instruction-tuned model (NVFP4 needs a newer card than the RTX 3090); Nemotron-3.5-Lightning Base has GGUF and community NVFP4 copies; LFM2.5-24B-A2B-Base has none. GGUF and NVFP4 are for inference, not for our `transformers` + LoRA training. Decision of Aleksei: no hand quantising of experts; the experiments go on with Gemma-4-12B.
+
+## Sight, inner imagery, latent thought (searched and read on Nov 16, 2026)
+
+For the direction of the same date in `08-directions.md`. Read: the papers marked (read) in full or in their method and limits sections; the rest by abstract.
+- Vectors as thoughts, mixed with text:
+  - Yang et al. Machine Mental Imagery (Mirage), CVPR 2026. https://arxiv.org/abs/2506.17218 , code https://github.com/UMass-Embodied-AGI/Mirage — the hidden state is put back as the next input; two stages: first pulled toward real picture embeddings, then only the text is supervised.
+  - Zhang et al. Latent Sketchpad, 2025 (read). https://arxiv.org/abs/2510.24514 — a vision head trained by regression while the whole model stays frozen; a separate decoder to sketches; tried on Gemma 3 and Qwen2.5-VL.
+  - Latent Visual Reasoning (LVR), ICLR 2026. https://proceedings.iclr.cc/paper_files/paper/2026/file/efa0939caa8a906fd0a61a9c60e46e8b-Paper-Conference.pdf
+  - A list of the whole line: https://github.com/xandery-geek/Awesome-Latent-Visual-Reasoning
+  - Hao et al. 2024. Coconut: reasoning in a continuous latent space. https://arxiv.org/abs/2412.06769
+- The negative results:
+  - Mental Imagery That Matters: Curing Latent Collapse in Multimodal Reasoning, Nov 2026 (read). https://arxiv.org/abs/2611.10423 — Mirage-7B, SkiLa-7B, CoVT-7B, Monet-7B: dropping, swapping or shuffling the visual latents costs little, the same on text costs much ("Mental Simulation Collapse");
+    AnchorSim: a latent-aware pass against a latent-blind pass, pushed apart, plus distillation from an averaged teacher; base Qwen2.5-VL-7B, no cost at inference.
+  - Zhu et al. Leveraging Latent Visual Reasoning in Silence, NeurIPS 2026. https://arxiv.org/abs/2605.18641 — latents replaced with noise or removed: little loss; reinforcement learning makes the model use them even less.
+  - Soft Thinking, NeurIPS 2025. https://arxiv.org/abs/2505.15778 ; LLMs are Single-threaded Reasoners, ICLR 2026. https://arxiv.org/abs/2508.03440 ; The Illusion of Superposition, ICLR 2026. https://arxiv.org/abs/2604.06374 —
+    the mix of token embeddings is read as its top token within the first layers (cosine above 0.99 to the discrete run); Gumbel noise on the mix helps.
+- One model for text and picture:
+  - LatentUM, NeurIPS 2026 oral (read). https://arxiv.org/abs/2604.02097 , code and weights https://github.com/SJTU-DENG-Lab/LatentUM — base InternVL3.5-4B; a picture is 256 discrete tokens of meaning (8 parts × 2048 codes), a separate branch of weights writes them, attention is shared;
+    32M text–picture pairs, 4 days on 64 H100; variants for maze planning and for an action-conditioned world model; a diffusion decoder only for showing.
+  - A survey of unified models with a table of open ones (Chameleon, Emu3, Emu3.5, Janus-Pro, Show-o2, BAGEL, Cosmos 3, Lance), Nov 2026. https://www.preprints.org/manuscript/202611.0138
+- Prediction of continuous vectors and their likelihood:
+  - Tschannen et al. GIVT, ECCV 2024. https://arxiv.org/abs/2312.02116 — a Gaussian-mixture head in place of the softmax, trained by likelihood: a surprise in nats for a vector.
+  - Li et al. Autoregressive image generation without vector quantization (MAR), 2024. https://arxiv.org/abs/2406.11838 — a small diffusion head per position; more expressive, no likelihood, slow to sample.
+  - JetFormer, ICLR 2025. https://arxiv.org/abs/2411.19722 — one decoder trained by likelihood on raw pictures and text.
+  - Continuous Autoregressive Language Models, 2025. https://arxiv.org/abs/2510.27688 — next-vector prediction for text with an energy head and sampling with a temperature.
+  - NextLat, NeurIPS 2026. https://arxiv.org/abs/2511.05963 — an added loss: the hidden state predicts the next hidden state.
+  - LLM-JEPA, ICLR 2026. https://proceedings.iclr.cc/paper_files/paper/2026/hash/ac818ec2da1c976b267de32f59709c69-Abstract-Conference.html — the model's own weights as the predictor, through added predictor tokens.
+- World models that fit one GPU: V-JEPA 2 https://arxiv.org/abs/2506.09985 and 2.1 https://arxiv.org/abs/2603.14482 (80M to 2B, MIT, https://github.com/facebookresearch/vjepa2); LeWorldModel https://arxiv.org/abs/2603.19312 (15M, hours on one GPU);
+  VL-JEPA https://arxiv.org/abs/2512.10942 (no weights). A map of the open ones: https://github.com/GuoCheng24/world-model-map . Streams of video into a language model: VideoLLM-online, StreamingVLM, OneStreamer (in the survey https://arxiv.org/abs/2610.31668).
+- What text-only training already holds of vision: Huh et al. 2024, The Platonic Representation Hypothesis. https://arxiv.org/abs/2405.07987 ; Proving and Improving the Platonic Representation Hypothesis with JEPAs, Oct 2026. https://arxiv.org/abs/2610.39302 ;
+  Demystifying LLM Visual Priors from Language Pre-training, 2025. https://arxiv.org/abs/2509.26625 ; Merullo et al. 2022 (one linear map joins a vision model to a language model), cited there.
+- Gemma-4-12B Unified, how pictures and sound enter: https://huggingface.co/docs/transformers/model_doc/gemma4_unified ; the technical report https://arxiv.org/abs/2607.02770 ; https://developers.googleblog.com/gemma-4-12b-the-developer-guide/ .
+  Checked in our copy's `config.json`: 280 soft tokens by default, patch 16 pooled 3×3, `mm_embed_dim` 3840, attention inside a picture is two-way, 640 audio samples per token.
+- Cognitive science:
+  - Phillips 2026. Aphantasia reimagined. Noûs. https://onlinelibrary.wiley.com/doi/full/10.1111/nous.12551 — object imagery is absent, spatial imagery is kept; that explains normal task results.
+  - Kay, Keogh, Pearson 2024. Slower but more accurate mental rotation in aphantasia. Consciousness and Cognition 121:103694.
+  - The impact of mental images on reasoning: a study on aphantasia. https://pubmed.ncbi.nlm.nih.gov/41643887/ (the visual imagery impedance effect of Knauff and Johnson-Laird 2002 holds in typical imagers).
+  - Cognitive and brain mechanisms underlying aphantasia, review. https://pmc.ncbi.nlm.nih.gov/articles/PMC11910157/ ; Dawes, Keogh, Pearson 2024, imagery as supramodal perception in reverse. https://doi.org/10.1016/j.neures.2023.11.009
+  - van de Ven, Siegelmann, Tolias 2020. Brain-inspired replay for continual learning. https://www.nature.com/articles/s41467-020-17866-2 — replay of hidden representations generated by the network's own feedback, no stored data.
+  - Dijkstra, Fleming 2023 and Schacter, Addis 2007 are in section 12 above.
