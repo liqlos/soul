@@ -47,3 +47,13 @@ needs no new ability is task 5 (the input-by-surprise gate, reopened on Gemma).
 No experiments, no GPU. On Aleksei's request the direction "an inner picture in the same weights as the inner voice" was searched and read, and written into
 `docs/08-directions.md` (the section of Nov 16 on sight and imagery) with the sources in `docs/07-reference.md`. No such model exists; the closest work (Mirage, Latent Sketchpad, LatentUM) fails the removal test
 in two independent papers of 2026. Gemma-4-12B takes raw picture patches and sound into the same space as its tokens, so four cheap checks without training are listed; none is run, none is in the plan yet.
+
+## 2026-11-16. Second review: sources checked, plan tightened, task 36 added
+
+No experiments, no GPU. Strong model, on Aleksei's instruction.
+- **Correction to the entry above.** It said the imagery of existing models fails the removal test "in two independent papers"; the checked count is five papers of 2026 (`docs/07-reference.md`, "The negative results").
+  The imagery section of `docs/08-directions.md` was rewritten from checked sources only; two arXiv numbers that had been written from memory were confirmed, several statements were narrowed or removed.
+- **Rule added on Aleksei's instruction:** nothing goes into the documents from memory (`AGENTS.md`, `prompts/worker.md`). Old "from memory" citations were checked where possible (Pezdek 1997 in 4.4; three sources in `07-reference.md`).
+- **Plan.** Task 31: the recall column now uses wrong words of the same lived day, so it reads binding and not familiarity. Task 32: how to name its result. Task 34: the usefulness of an own look by 4.8 and whether a look follows from the text.
+  New paragraph in the plan head: what any night gives trivially and what counts as evidence. New task 36 (does sight enter the stream), step 5 of the order. Details: `docs/10-proposals.md`, second entry of Nov 16.
+- **Next:** the worker starts with task 31. Needed from Aleksei: the three items listed at the end of the proposals entry.

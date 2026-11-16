@@ -34,4 +34,6 @@ The foundation (01, 02, 03, 09) is changed only by Aleksei; for everyone else, t
   and the stream stays intact for 3–14 thousand own tokens. Training fits with room to spare (a day of 32K tokens in about 15 s). Task 7 failed as a measurement: a base model cannot be asked questions.
 - The concept's main claim — nights on the lived stream change what the stream does — has not been tested on this model yet. The plan (version of Nov 16) goes straight to it:
   task 31 (memory read by surprise), 32 (the first small cycle), 33 (tail tokens and the temperature), 34 (a look that the world answers), 35 (length of a day), then 8 and 5.
-- The review behind this order, the decisions on the open proposals and what is needed from Aleksei: `docs/10-proposals.md`, entry of Nov 16. What each session did: `SESSIONS.md`.
+- The review behind this order, the decisions on the open proposals and what is needed from Aleksei: `docs/10-proposals.md`, entries of Nov 16. What each session did: `SESSIONS.md`.
+- A second review of Nov 16 tightened the reading of memory (task 31 now tells binding from familiarity), wrote down what a night gives trivially and what counts as evidence (plan, "How to read the three results"),
+  and added the direction "sight and inner imagery" (`docs/08-directions.md`) with its first check as task 36. Rule from Aleksei of the same day: nothing goes into the documents from memory (`AGENTS.md`, "How to write things down").

@@ -4,7 +4,7 @@ Part of the soul project log. Table of contents: [NOTES.md](../NOTES.md). Sectio
 
 ## 7. Plan
 
-Version 2026-11-16 (the order and tasks 31–35 come from the review of Nov 16, `10-proposals.md`). Written so that simpler models can continue it. Tasks are numbered consecutively; stages are headings.
+Version 2026-11-16 (the order and tasks 31–35 come from the review of Nov 16, `10-proposals.md`; the second review of the same day corrected tasks 31, 32 and 34 and added task 36). Written so that simpler models can continue it. Tasks are numbered consecutively; stages are headings.
 Numbers 29 and 30 are not used for tasks: folders `experiments/29-…` and `experiments/30-…` hold tasks 4 and 26. From task 31 on, the folder number is the task number.
 
 General rules: one task, one question answered by a number; on the model chosen by task 25, Gemma-4-12B base in 4 bits (`lm.DEFAULT_MODEL`, decided by Aleksei on 2026-11-15; do not change it), through transformers
@@ -29,13 +29,19 @@ Take the first of these whose last Status line is not "done" or "failed":
 | 2 | 32, the first small cycle | 45 min | a day, a night, a waking with a passive world: the first test of the concept's main claim |
 | 3 | 33, tail tokens and the temperature | 0 + 25 min | the first half runs on the logs of task 3 with no GPU; decides how later streams are sampled |
 | 4 | 34, a look that the world answers | 1 h | the only way anything of its own can enter the weights (task 6 on Gemma) |
-| 5 | 35, length of a day, a world that does not repeat | 1 h 10 min | removes the flaw of task 3; gives the day length for task 8 |
-| 6 | 8, the first full cycle | 2 h | three days and nights with the look; needs tasks 31, 32 and 34 |
-| 7 | 5, input by surprise (reopened) | 30 min | the gate for noisy worlds; nothing before it has a noisy channel |
+| 5 | 36, does sight enter the stream | 20 min | a measurement on the model, needs nothing before it; opens or closes the direction "sight and imagery" (`08-directions.md`) |
+| 6 | 35, length of a day, a world that does not repeat | 1 h 10 min | removes the flaw of task 3; gives the day length for task 8 |
+| 7 | 8, the first full cycle | 2 h | three days and nights with the look; needs tasks 31, 32 and 34 |
+| 8 | 5, input by surprise (reopened) | 30 min | the gate for noisy worlds; nothing before it has a noisy channel |
 
 After them: the lowest-numbered task that is not done and whose dependencies below are met. If a task in the table turns out to need much more than its time, make a first version that fits, record it, and go on.
 When to stop and call Aleksei (his decision, not the worker's): if after tasks 31, 32 and 34 a night changes none of the three — the reading of memory beyond the form (task 31, 32),
-the waking stream (task 32), the number of its own looks (task 34) — the route "a base model plus nights" needs to be reconsidered before more GPU time is spent on it.
+the waking stream (task 32), the number of its own looks (task 34) — the route "a base model plus nights" needs to be reconsidered before more GPU time is spent on it. Task 36 does not depend on this stop: do it before stopping.
+How to read the three results (second review of Nov 16). A night is further training, and further training always does three things that are not evidence for the concept: it lowers the surprise of the very text it was trained on,
+it makes every word it saw more probable everywhere, and it pulls what is written from an empty context toward the training text. Evidence starts above these:
+(a) binding: the right word wins against words that were trained just as much (task 31, the `same day` column); (b) the held-out paragraphs gain more than the articles not lived while the neutral text is not damaged (task 32, table A);
+(c) the waking text is on the day's subjects without reciting the day and without more repeats than the stream with no night (task 32, table B); (d) looks at titles that were not shown, connected to what it had just been reading (task 34).
+The worker reports all the numbers, the expected ones and these; whether the route holds is decided by Aleksei with the strong model, not by the worker.
 The first run of the core and tasks 3 and 4 showed that the Qwen3.5-9B chat model in a stream behaves like an assistant and copies the form of its last input (experiment log); that is why tasks 3, 4, 5 and 7 are reopened on Gemma.
 Tasks 1, 7, 12 and 19, and the confidence calculation from task 13, do not need the core. Task 8 needs tasks 31, 32 and 34 (they stand for tasks 7, 2 and 6 on Gemma). Tasks 9, 13, 14, 15 and 22 read memory the way task 31 does, not by questions. Task 11 needs task 1. Task 21 needs a decision from Aleksei. Task 25 includes the fit check of task 19. Task 22 needs the observer log of a day (task 2); task 23 needs the outcome of task 14; task 24 needs tasks 5 and 6.
 The code of each task lives in `experiments/NN-name/` (create it with `bin/new-experiment.sh NN name`) and relies on the shared library `soul/`. Add your own tasks at the end of the file marked "proposed".
@@ -227,12 +233,18 @@ read its raw output before starting the three seeds. Every run writes its result
     without false memories: the raw diary or the cards?
     The reading: take the `paraphrase` of a fact (a wording that is never trained on; it contains the `gold` word). Make ten sentences from it: the true one, and nine with the `gold` replaced by the `gold` of nine other facts
     of the same `answer_kind`, chosen by the seed. Score every sentence by its total surprise (the sum over its tokens). The fact is recalled if the true sentence has the lowest surprise; chance is 1 of 10.
-    Keep the margin too: the surprise of the best wrong sentence minus the true one, in nats. For a fact of a day that was not lived (days 2–4), three of the nine wrong words must be `gold` words of the lived day 1.
+    Keep the margin too: the surprise of the best wrong sentence minus the true one, in nats.
+    Where the nine wrong words come from decides what the number means, so there are two columns for a fact of the lived day 1 (second review of Nov 16):
+    `same day`: all nine are `gold` words of other facts of day 1 (day 1 has 19 facts of kind `word` and 11 of kind `number`, so nine of the same kind always exist). After a night all ten words were trained equally,
+    so the true one wins only if the word is tied to its fact. This column is the recall. `other days`: all nine are `gold` words of days 2–4, which the night never saw; here the true word can win merely because it is familiar.
+    The difference between the columns is what familiarity alone gives; do not report `other days` as memory.
+    For a fact of a day that was not lived (days 2–4), three of the nine wrong words must be `gold` words of the lived day 1, the other six of days not lived.
     Check of the reading itself, before any night: 30 general sentences written by hand into `data/general.json`, each with one right word and nine wrong ones of the same kind
     ("Столица Франции — Париж." against nine other capitals; dates, surnames, units). With no night the right word must win in at least 25 of 30. If it does not, the reading is broken: fix it first, train nothing.
     Method: the data of `experiments/07-what-to-teach-gemma/data/` (copy it); conditions `no_night`, `stream` (the diary lines), `cards` (the question-answer pairs), trained as in task 7 (rank 16, 8 epochs), three seeds.
     If the reading works, add `stream_retellings` and `stream_hidden` in a second round; that closes task 7.
-    Numbers, per condition: recall of the lived day; recall of the days not lived (expected to stay at chance); **false memory** = the share of facts of the days not lived in which a word of the lived day wins (chance is 3 of 10);
+    Numbers, per condition: recall of the lived day in both columns, for `word` and `number` facts separately and together; recall of the days not lived (expected to stay at chance);
+    **false memory** = the share of facts of the days not lived in which a word of the lived day wins (chance is 3 of 10; a familiar word winning here is the same pull that the `other days` column shows, so give it beside the same number with no night);
     the general sentences after the night; perplexity on the neutral text before and after.
     Done when: the table, and ten raw rows read (the sentence, the ten words with their surprise) per condition. The answer: the lived recall above chance, and the false memory of `stream` against `cards`.
     Not measured here on purpose: answers to questions, refusals, "I don't know" as words. In the terms of 4.4, "I don't know" is a small margin.
@@ -249,6 +261,8 @@ read its raw output before starting the three seeds. Every run writes its result
     Table B, the waking text, by condition: the share of its content words that belong to the lived articles and to the articles not lived (the topic measure of task 25); `recur` over the halves; its mean own surprise;
     the longest run copied from the day's world text and from the day's own text. Answer number 2: topic(lived) minus topic(not lived), against the same under `none`.
     Done when: both tables on three seeds, and the first 300 tokens of all nine waking texts read. Write what the waking text is: the day's subjects, a recitation of the day, a rut, or the same as with no night.
+    How to name the result (second review of Nov 16): answer 1 above zero means the subjects of the day are in the weights (their names and terms), not that what was said is remembered; what was said is read only by task 31.
+    A waking text that is about the day is what any further training gives; say so, and report beside it the longest copied run and `recur` against the stream with no night, which decide whether it is a recitation or a rut.
 33. **Tail tokens and the temperature.** Question: does the stream of task 3 break after a token drawn from the far tail of the distribution, and does a lower temperature move the point of degradation?
     First half, no GPU: on the observer logs of task 3 (`experiments/03-day-length-gemma/out/stream_gemma_*.jsonl`, the field `s` is the surprise of a token, `w` the writer). Per run: the share of own tokens with surprise
     above 6 nats; the mean surprise and the share of repeated 10-token shingles in the 50 own tokens after such a token against the 50 after an ordinary one; how many such tokens fall in the 500 tokens before the point of
@@ -267,9 +281,31 @@ read its raw output before starting the three seeds. Every run writes its result
     that is true: «Алексей: строка "@look Название" в начале строки открывает страницу.» (Aleksei may replace the wording.) Control: the same day without these lines. Night as in task 32, the condition that won there.
     Day 2: waking with an empty context, the layer on, the world of other articles, 2000 own tokens. Numbers: its own looks per 1000 tokens on day 2 with the shown looks against the control and against task 26 (0–1.67);
     the share of valid titles; the share of titles that were not among the ten shown; what it writes after an answer (read ten).
+    Two more numbers for every look of its own on day 2 (second review of Nov 16; they cost two calls of `soul.lm.surprise` each).
+    The usefulness of the look by 4.8: the surprise of the first 200 tokens of the answer with the stream before the look as context, minus the same with the look line added to that context; and the same with the look line of another answered look
+    put in its place (a wrong title), to see that the gain belongs to this title. This is the first place where a token of its own can have a usefulness above the register.
+    Whether the look follows from what it was reading: the share of looks whose title (its first word, cut to five letters) occurs in the 500 tokens of the stream before the look.
     Done when: the two tables on three seeds. A look counts as its own if on day 2 it appears in three seeds of three and at least a third of the titles were not shown.
     Not allowed: to write looks into the stream on its behalf, to reward or prompt a look, to add other actions.
 35. **Length of a day in a world that does not repeat** (task 3 again without its flaw). Question: where does the stream start to degrade when no article is seen twice?
     Method: as task 3 on Gemma, but the world is at least 60 different articles (the 340 of tasks 32 and 34), 15,000 own tokens, three seeds, the temperature chosen by task 33 (0.9 if task 33 changed nothing).
     Add to the measures of task 3 the repeats counted in words, so that single letters and phrases are told apart.
     Done when: the point of degradation per seed beside those of task 3 (3000, 5000, 14000), and the day length to use in task 8: the lowest of the three seeds.
+36. **Does sight enter the stream** (Aleksei's direction of Nov 16, `08-directions.md`, "sight and inner imagery"; a measurement on the model: no training, no lived day, nothing is given to the being). Question: does Gemma-4-12B base
+    in 4 bits read a picture in bare text: is the text about a picture less surprising after that picture than after another picture?
+    Before anything: `uv pip install --python .venv/bin/python pillow` and add `pillow` to `requirements.txt` (it is not installed).
+    Data, fetched once into `data/` (it goes into Git; pictures as files of at most 768 pixels on the long side): 30 ru.wikipedia articles on unrelated subjects that have a lead picture. One request to the API gives both the picture and the text:
+    `https://ru.wikipedia.org/w/api.php?action=query&format=json&titles=<title>&prop=pageimages|extracts&piprop=thumbnail|name&pithumbsize=768&exintro=1&explaintext=1&exsentences=2`
+    (checked on Nov 16: «Бобры», «Янтарь», «Шахматы» return a `thumbnail.source`; «Маяк» returns none — skip such titles). The text of a picture is the two sentences of `extract`. Fetch in one batch with pauses.
+    How a picture goes in (read in the installed `transformers/models/gemma4_unified/processing_gemma4_unified.py`; not run by us): `AutoProcessor.from_pretrained(lm.DEFAULT_MODEL)`, then
+    `processor(text="<|image|>" + text, images=[image], return_tensors="pt")`; the processor replaces every `<|image|>` by `<|image>` + the soft tokens + `<image|>`. Ask for the smallest budget, 70 soft tokens
+    (the image processor's argument is `max_soft_tokens`; the default is 280). The model is the one `soul.lm.load` returns; this task may call it directly with the processor's tensors, because `soul.stream.Stream` and `soul.lm.surprise` take text only.
+    Step 0, before the pictures are fetched in full: one picture, one text. Print the input ids and check that the picture took at most 70 positions and that the pass runs. If the base checkpoint or the 4-bit loading refuses a picture, write what the error is and mark the task failed.
+    Part A. For each of the 30 pictures, three passes: the text after its own picture; after a wrong picture (the picture of another article, chosen by the seed); with no picture. The surprise of the text tokens only, in nats per token.
+    Answer number: in how many of 30 the own picture gives a lower surprise than the wrong one, and the mean difference, on three seeds of the wrong pairing. Sight enters the stream if it is at least 24 of 30 on every seed.
+    Part B (only if part A passed), guess 2 of the direction: the surprise of an input that has no token probability, as the shift it causes. Context: one paragraph of an unrelated article. The KL divergence, in nats, between the next-token distribution
+    after the context plus an addition and after the context alone, for four additions: a new picture; the same picture when it is already in the context once (the reference is then the context with one copy); a plain grey picture of the same size; the picture's text.
+    Table: the mean KL of each over the 30 pictures. Expected if the guess is right: new above repeated, new above grey.
+    Done when: the table of part A on three seeds with ten raw rows read (the text, the three surprises), and the table of part B. Conclusion in one line: sight does or does not enter the stream of this model in 4 bits.
+    Not in this task: training of any kind, a picture in a stream that lives a day (a new organ, Aleksei's decision by 4.11), guesses 1, 3 and 4 of the direction.
+    Status: not started.

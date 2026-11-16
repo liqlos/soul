@@ -78,7 +78,7 @@ We went wrong here twice, in different directions (the history is in `09-history
 - **Plausibility** (Aleksei's wording): the probability of an event given accumulated experience. This is the same measure as everywhere,
   the probability its weights give to the content. An implausible memory was more likely dreamt; a plausible one did not necessarily happen.
   In people errors are arranged the same way: a bizarre dream is easily rejected, while a plausible invention is taken for a memory
-  (Pezdek et al. 1997; cited from memory). Plausibility is an initial estimate, not a verdict: the real is often unexpected,
+  (Pezdek, Finger, Hodge 1997: of two false childhood events read to relatives, the three that were falsely remembered were all the more plausible one). Plausibility is an initial estimate, not a verdict: the real is often unexpected,
   so rechecking decides in the end.
 - **"I don't know"** in these terms is when no answer is noticeably more probable than the others. A healthy memory is not a memory without errors
   but confidence that matches reality: where it is sure it is usually right, and where it is wrong it is not sure.

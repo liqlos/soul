@@ -198,3 +198,24 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
 - **What is needed from Aleksei.** (1) A yes or no on Decision 3 if he reads the limits differently. (2) The first-launch text in his own words (4.1): the five variants tried in task 4 were written by the worker;
   task 8's main check needs his. (3) Whether to add a cut of the tail (top-p or min-p) to the shared stream, after task 33 shows whether the tail is what breaks it.
 - **Aleksei's decision:**
+
+### 2026-11-16. Second review before the night tasks: what a night gives trivially, corrections to tasks 31, 32 and 34, the rule "nothing from memory", sight as task 36
+- **Who:** Aleksei's assistant (the strong model), on Aleksei's instruction of Nov 16 to check everything, think the strategy through and leave the documents in a state from which a simpler model continues by `prompts/worker.md`.
+- **The order of the first review stands.** Tasks 31, 32, 34 are the test of the claim that carries the project, and nothing found today argues for another order. One task is added (36) and the stop rule is unchanged.
+- **What was wrong in the tasks as written, and is now changed in the plan (none of the three had started).**
+  1. *Task 31 measured familiarity together with memory.* For a lived fact the nine wrong words could be words of days the night never saw. After a night the true word had been trained and the wrong ones had not, so it could win
+     with no link between the word and its fact. Now the recall is the `same day` column: the nine wrong words are `gold` words of the same lived day (checked in `experiments/07-what-to-teach-gemma/data/facts.json`: day 1 has 19 facts of kind `word` and 11 of kind `number`).
+     The old pairing is kept as a second column, and the gap between them is what familiarity gives. The false-memory number is the same pull seen from the other side and is reported beside the no-night value.
+  2. *Task 32 would have passed for any further training.* A lower surprise on text of the day's subjects and a waking text about the day follow from training on the day; they do not separate a memory from a recitation.
+     The plan now says how to name the result and which numbers decide (the copied run, `recur` against no night, the neutral text).
+  3. *Task 34 did not measure the one thing the first review said it was for.* The first review's point 1: by 4.8 nothing of its own is fixed, and the look is the only loop through which its own tokens can matter.
+     Task 34 now computes the usefulness of each own look by the formula of 4.8 (with a wrong-title control) and whether the look follows from what was being read. If the usefulness of a look is clearly above zero,
+     4.8 has its first own token worth fixing, and the question "what of its own enters the weights" has a measured answer to reason from.
+- **How the three results are to be read** is now in the plan head ("How to read the three results"): what any further training does, and the four things above it that count as evidence. The verdict on the route is Aleksei's, with the strong model.
+- **The rule "nothing from memory"** (Aleksei, in conversation, Nov 16): everything that goes into the documents is checked against the source at the moment of writing. It is now in `AGENTS.md` and in the worker's assignment.
+  Applied the same day: all arXiv numbers of the imagery direction were opened and their titles compared; statements that could not be traced to a page were removed or marked;
+  the citation in 4.4 that said "cited from memory" (Pezdek et al. 1997) and three of the seven sources listed in `07-reference.md` as "from memory" were checked and given their full references; the four philosophical pointers remain marked as not checked.
+- **Sight and inner imagery** (Aleksei's direction of Nov 16): written in `08-directions.md` with sources in `07-reference.md`. The finding that shapes it: five papers of 2026 show that the "visual thoughts" of existing models are not used by them.
+  The first check is task 36 (does Gemma-4-12B base in 4 bits read a picture in bare text; 20 minutes, no training). It is a measurement on the model; a picture in a lived day would be a new organ and is not in the plan.
+- **Still needed from Aleksei** (unchanged from the first review): a yes or no on the answering layer of task 34 if he reads the limits differently; the first-launch text in his own words (needed by task 8); the decision on a cut of the tail after task 33.
+- **Aleksei's decision:** the rule "nothing from memory" and the direction "sight and imagery" are his instructions of Nov 16. The corrections to tasks 31, 32 and 34 were made under his instruction to bring the plan into a working state; he may reverse them with a new entry.

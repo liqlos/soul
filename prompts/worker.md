@@ -54,8 +54,8 @@ This is the expected starting point, not a failure to report again. Work with it
 - Its own text does not help it predict the world (task 28), so in a night its own tokens get weight 0 unless the task compares otherwise.
 - Training: pieces of 2048 tokens fit with the shared `soul.sleep.train` (14.2 GiB). For longer pieces copy `experiments/27-long-context/chunked.py` (the same loss computed in chunks; 8192 tokens at 19.0 GiB). Close the stream before training.
 
-**Which task next.** The order is the table at the start of `docs/05-plan.md` (version of 2026-11-16: tasks 31, 32, 33, 34, 35, then 8, then 5); take the first task in it that is not done, and after the table the lowest-numbered task whose dependencies are met.
-The method of tasks 31–35 is written in the plan under "Stage 7"; follow it as written, and write your own expectation in the log before the run.
+**Which task next.** The order is the table at the start of `docs/05-plan.md` (version of 2026-11-16: tasks 31, 32, 33, 34, 36, 35, then 8, then 5); take the first task in it that is not done, and after the table the lowest-numbered task whose dependencies are met.
+The method of tasks 31–36 is written in the plan under "Stage 7"; follow it as written, and write your own expectation in the log before the run. The plan also says how to read the results of a night ("How to read the three results"): report the numbers it names beside the expected ones, and leave the verdict on the route to Aleksei.
 The last Status line of a task is the one that counts: a task whose last line is "reopened" is not done. Do not delete or edit the old status lines; when you finish, add a new line under it
 (`Status: done (date; log entry ...)` or `failed`). Tasks marked "proposed" are yours to run too. From task 31 on, the experiment folder has the number of its task (`bin/new-experiment.sh 31 memory-by-surprise`).
 If a task needs something the plan does not say (a new ability, another model, a change of the shared code), stop and write it in `docs/10-proposals.md`.
@@ -86,6 +86,9 @@ write it in the proposals, and in your own folder work around it with a copy of 
 Do not write rules about what it should or should not think. Do not add anything that gives only a resemblance to a human.
 Do not put inside a second model that evaluates it. Before any mechanism of your own, go through the five questions at the end of `docs/08-directions.md`.
 
+**Nothing from memory.** Aleksei's rule of Nov 16: every number, name, path, identifier and claim you write into a document is checked against the thing itself at the moment of writing: a number against the results file,
+a quote against the raw text, a path with `ls`, a source against its own page. If you did not check it, do not write it, or write "not checked". The documents are what the next session builds on, and it cannot see your memory.
+
 **Honesty of results.** Report only what was measured, without rounding in favour of the expected. One run is a hint; for a conclusion
 you need three seeds. Keep measurements for the observer separate from what the being itself sees. Its words about itself are not evidence.
 The known traps are listed in `AGENTS.md`; check against them before every conclusion.
@@ -101,7 +104,7 @@ If this assignment and `AGENTS.md` disagree, the stricter rule applies.
 
 **When to stop and ask Aleksei.** A decision about principles or architecture is needed. A new ability for the being
 or new access is needed. An action cannot be undone: deleting data, other people's files. Task 21 of the plan. The rules contradict each other.
-All available tasks are done. And the stop written in the plan: after tasks 31, 32 and 34, if a night changed none of the three numbers named there, do not go on to task 35 and task 8; write the summary and stop.
+All available tasks are done. And the stop written in the plan: after tasks 31, 32 and 34, if a night changed none of the three numbers named there, do task 36 (it does not depend on the night), do not go on to task 35 and task 8; write the summary and stop.
 
 **How to end a session.** Run `bin/check.sh`: it must answer "All good." (the GPU is returned, there are no background jobs,
 everything is committed). Append one entry to `SESSIONS.md` (the only status file; follow the entry that is there): which tasks are done and with which numbers; what failed and why;

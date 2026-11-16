@@ -113,6 +113,9 @@ New abilities only by Aleksei's decision (`docs/03-architecture.md`, 4.11 and 4.
 - Mark the status of tasks in `docs/05-plan.md`. Do not create separate files for status, handover, or lists of what was done;
   the one exception is `SESSIONS.md`, a digest of each session that Aleksei asked for.
 - Raw thoughts and new sources go in `docs/08-directions.md` and `docs/07-reference.md`.
+- Nothing from memory (Aleksei, Nov 16, 2026). Every source, identifier, number and claim that goes into the documents is checked at the moment of writing against the thing itself:
+  the page of the paper, the file, the log, the output of the command. A summary by a search engine or by a model is not a source. What could not be checked is left out,
+  or written with the words "not checked" and how far the check went (for a paper: read, abstract only, or known from a list). Errors in the documents are built upon by everyone after, so one wrong line costs more than a slow entry.
 - Documents are in English; plain language, no jargon where an ordinary word exists.
 - A commit after every finished task; do not rewrite history.
 
