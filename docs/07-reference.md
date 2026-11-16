@@ -238,3 +238,15 @@ For the entry of the same date in `08-directions.md` on the first-launch text. A
   - Laine et al. 2024. Me, myself, and AI: the Situational Awareness Dataset (SAD) for LLMs. https://arxiv.org/abs/2407.04694
   - Achille, Rovere, Soatto 2017. Critical learning periods in deep neural networks. https://arxiv.org/abs/1711.08856
   - Nikishin et al. The primacy bias in deep reinforcement learning. ICML 2022. https://arxiv.org/abs/2205.07802
+
+## Sleep as variation, and learning facts by fine-tuning (checked on Nov 16, 2026)
+
+For the third review of Nov 16 (`10-proposals.md`) and task 40. Abstracts read on the papers' own pages or in Europe PMC.
+- Hoel 2021. The overfitted brain: dreams evolved to assist generalization. Patterns. https://doi.org/10.1016/j.patter.2021.100244 (already in section 12 by its PMC link; the abstract was read again: overfitting in networks is countered by noisy or corrupted inputs, and dreams are proposed to do this).
+- Deperrois, Petrovici, Senn, Jordan 2022. Learning cortical representations through perturbed and adversarial dreaming. eLife. https://doi.org/10.7554/elife.76384 (abstract).
+- Lewis, Knoblich, Poe 2018. How memory replay in sleep boosts creative problem-solving. Trends in Cognitive Sciences. https://doi.org/10.1016/j.tics.2018.03.009 (abstract: replay in non-REM can abstract rules, replay in REM may promote novel associations).
+- Fosse, Fosse, Hobson, Stickgold 2003. Dreaming and episodic memory: a functional dissociation? Journal of Cognitive Neuroscience. https://doi.org/10.1162/089892903321107774 (abstract: 65% of 299 reports reflect recent waking life, episodic replay in no more than 1–2%).
+- Allen-Zhu, Li 2023. Physics of language models: part 3.1, knowledge storage and extraction. https://arxiv.org/abs/2309.14316 (abstract).
+- Ovadia, Brief, Mishaeli, Elisha 2023. Fine-tuning or retrieval? Comparing knowledge injection in LLMs. https://arxiv.org/abs/2312.05934 (abstract).
+- Huang et al. 2024. Mitigating catastrophic forgetting in large language models with self-synthesized rehearsal. https://arxiv.org/abs/2403.01244 (abstract: the model itself generates the instances it rehearses on).
+- Zhang et al. 2024. Self-Tuning: instructing LLMs to effectively acquire new knowledge through self-teaching. https://arxiv.org/abs/2406.06326 (abstract).

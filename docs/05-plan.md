@@ -28,6 +28,7 @@ Take the first of these whose last Status line is not "done" or "failed":
 | 1 | 31, memory read by surprise | 20 min | every question about sleep needs a reading of memory that a base model can give; closes task 7 |
 | 2 | 32, the first small cycle | 45 min | a day, a night, a waking with a passive world: the first test of the concept's main claim |
 | 2a | 39, the material in English | 40 min | Aleksei's decision of Nov 16; the later tasks use English material, so it comes before the next task starts |
+| 2b | 40, which night gives the gist | 1 h 30 min | tasks 31, 32 and 39 show that a plain night learns the letter; the variations the foundation asks for (fork 3.18, 4.7) were never run; tasks 34 and 8 rest on the night |
 | 3 | 33, tail tokens and the temperature | 0 + 25 min | the first half runs on the logs of task 3 with no GPU; decides how later streams are sampled |
 | 4 | 34, a look that the world answers | 1 h | the only way anything of its own can enter the weights (task 6 on Gemma) |
 | 5 | 36, does sight enter the stream | 20 min | a measurement on the model, needs nothing before it; opens or closes the direction "sight and imagery" (`08-directions.md`) |
@@ -341,3 +342,21 @@ read its raw output before starting the three seeds. Every run writes its result
     After this task the experiments use English material unless a task says otherwise. The pages may come from a local copy of Wikipedia with the network off, if Aleksei provides one.
     Status: in progress (2026-11-16; log entry "Task 39. The material in English", code `experiments/39-world-in-english/`).
     Status: done (2026-11-16; log entry "Task 39. The material in English" and the correction entry before its result, code `experiments/39-world-in-english/`). The reading holds in English (the check 29 of 30; the lived recall 0.467 after the stream night and 0.589 after the cards, against a floor of 0.167, above it on three seeds of three; false memory 0.715 and 0.852 against 0.233); the cycle is negative by a wider margin than in Russian (answer 1 −0.050 to −0.061) and the waking text is the same English page debris. Nothing in the conclusions differs beyond noise.
+40. **Which night gives the gist** (third review of Nov 16; the design is the foundation's own, fork 3.18 and 4.7: "train on the lived as it was and on its own retellings-variations"; it was planned as task 7 and as the second round of task 31 and never run).
+    Question: does a night with variations bind the lived facts better than the plain replay, without more false memory, and is the variation that the being makes itself enough?
+    What is known: a plain night gives binding 0.47 against a floor of 0.17 and false memory 0.72 against 0.23 (task 39, English, `stream`); the held-out text gains nothing (tasks 32, 39).
+    Material: the English day of task 39 (`experiments/39-world-in-english/data/facts.json`, the 30 diary lines of day 1) and its reading as it is (the `same day` column, `other days`, the false memory, the general sentences, the neutral perplexity). Copy the code of task 39.
+    Add one reading: the surprise, in nats per token, of a second rewording of each lived fact that no condition trains on (write the 30 by hand into `data/reworded.json`, sharing no content word with the diary line except the `gold`), before and after the night.
+    Conditions, all on the same day, rank 16, the learning rate of task 39; except `plain_long`, every condition makes the same number of optimiser steps as `plain` (say how many):
+    - `no_night`; `plain`: the diary lines as in task 39;
+    - `plain_long`: `plain` with three times the passes (tells the dose from the form);
+    - `shuffled`: no generation. In every pass the lines come in a new order and each line is also trained alone, with nothing before it;
+    - `hidden`: no generation. Each line is trained with a random half of the other lines before it and with the words of its own first half dropped at random with probability 0.3 (4.7, "hide part of the context");
+    - `own`: the being's own variations. For each line: the line in the context, then 40 own tokens at temperature 1.0, eight times. Score each continuation by 4.8: the surprise of the line with nothing before it minus its surprise with the continuation before it.
+      Keep the continuations with a positive score and train on `plain` plus them, each with a weight equal to its score divided by the largest score of that line. Report how many of the eight were kept and read ten kept and ten dropped;
+    - `outside`: an upper bound, not a mechanism. Five rewordings of each line made beforehand by the served model and saved into `data/`; train on `plain` plus them. A model outside the being may not write its nights (principle 6); this condition only shows how far variation can go.
+    Three seeds; pilot on one seed first, read its rows.
+    Numbers per condition: binding (`same day`) and false memory, each beside the floor; the fall of surprise on the reworded sentences; general sentences; neutral perplexity.
+    Done when: the table and ten raw rows per condition. A form is better than `plain` if binding is higher on three seeds of three and false memory is not higher than under `plain`. Say whether `own` reaches `shuffled`, `hidden` or `outside`.
+    If `own` keeps almost nothing, that is a result about 4.8, not a failure of the task: write it.
+    Status: not started.
