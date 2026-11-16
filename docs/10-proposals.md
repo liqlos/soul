@@ -272,3 +272,10 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
 ### 2026-11-16. Decision on "not hidden" against "told" (Aleksei, in conversation)
 - Aleksei's words: "я бы сменил формулировку на «может узнать»". Done: 4.12 of `03-architecture.md` now says the being can find out about snapshots and the switch, not that it knows; the change is item 20 of `09-history.md`.
 - Not decided: the first-launch text itself (its form and wording); the questions and the reasoning are in `08-directions.md`, "the first-launch text".
+
+### 2026-11-16. Decisions on the language of the world and on what may be given to it (Aleksei, in conversation)
+- **English.** Aleksei: the project is kept in English, so the Wikipedia is not the Russian one. From task 39 on the being's world is English: the texts it is given, the pages a look opens, the lines of the service layer, the first-launch text, the experiment data.
+  Tasks 31 and 32 ran or are running in Russian; task 39 repeats them in English so that later results have something to be compared with. Results before this date stay as measured, in a Russian world.
+- **Any input.** Aleksei: the being must not be limited to the Russian Wikipedia; any file, any web page. Written into `AGENTS.md` as two ways: what the world is given to write (any source that Aleksei or the task chooses, saved beforehand) and what its own look brings
+  (the list of sites in the experiment code, by default `en.wikipedia.org`, extended by Aleksei). The second stays a list on purpose: a look is the being's own request to the network, and 4.12 keeps the limits of actions in the service layer. Aleksei may widen it with a new entry.
+- **The header «Алексей:»** is dropped from the draft of the first-launch text; the text says at its end who wrote it (`08-directions.md`, draft 2).

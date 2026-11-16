@@ -102,8 +102,12 @@ Do not write your own versions of model loading, surprise measurement, the strea
 
 ## Limits of the being under experiment
 
-When you start a stream, only reading is available to it: files from the allotted folder and GET requests to sites from the list in the experiment code
-(by default only `ru.wikipedia.org`). No shell commands, keys, accounts, or writing outside its own folder.
+When you start a stream, only reading is available to it. Text reaches it in two ways (Aleksei, Nov 16, 2026):
+- what the world is given to write: any file or page that Aleksei or the task chooses. The source is not limited to Wikipedia; it is fetched beforehand and saved in the experiment's `data/`;
+- what its own look brings: files from the allotted folder and GET requests to the sites on the list in the experiment code (by default only `en.wikipedia.org`). Aleksei extends the list.
+The being's world is in English from Nov 16, 2026: the texts it is given, the pages a look opens, the lines of the service layer, the first-launch text, the data of the experiments.
+Everything measured before that date was measured in a Russian world; say so when comparing.
+No shell commands, keys, accounts, or writing outside its own folder.
 New abilities only by Aleksei's decision (`docs/03-architecture.md`, 4.11 and 4.12).
 
 ## How to write things down

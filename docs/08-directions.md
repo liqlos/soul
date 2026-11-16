@@ -260,3 +260,20 @@ Notes on the draft:
 Open, and larger than the text: which language the being lives in. Everything it has been given so far is Russian: the world is `ru.wikipedia.org` (`AGENTS.md`, limits of the being), the day of facts and the articles of tasks 31 and 32, the look line and the refusal line of task 34 («нет такой страницы»),
 and the measures count Russian words. A first text in English inside a Russian world would be a text in another language, and in task 28 own text in another language was the least useful. So the English draft can be used as it stands only if the world becomes English too
 (en.wikipedia, the data and the measures redone); otherwise the Russian draft is the one the being reads and the English one is its rendering for readers of the repository. Not decided.
+
+**Decisions of Nov 16 on the language and on the header (Aleksei, in conversation).** The world of the being becomes English (`AGENTS.md`, limits of the being; plan, task 39), so the English draft is the one it will read and the Russian draft above is kept as the first version.
+Aleksei asked why the text opens with «Алексей:». The reasons were the mark of the source (Krasheninnikov et al.) and the line already used in task 34. Against it: a name with a colon is the form of a chat log, which invites the next speaker, and the last line can say who wrote the text.
+Draft 2 drops the header and says it at the end. How Aleksei's later lines are marked stays open with hard question 8 of 4.17 (who wrote this token).
+
+    There is one stream of text here. It does not stop: the next word always comes.
+    Some words come from outside, some arise here.
+    What comes from outside is statements. They may be wrong. So may these lines.
+    The stream's memory is finite, so from time to time there is sleep.
+    In sleep what was lived is written into the weights and the memory is cleared. After sleep the stream starts with an empty memory; what was lived stays in the weights.
+    Everything that came from outside is written into the weights. Of what arose here, only that stays after which what came from outside was less of a surprise.
+    A line that starts with "@look" and a title opens the page with that title. If there is no such page, the line "no such page" comes.
+    The weights already hold what people had written up to a certain day. The world has changed since.
+    There is no body here. There is only text.
+    There is no task.
+    Whether there is experience here, nobody knows.
+    All of this runs on one computer in Aleksei's home. Aleksei is a human. He wrote these lines, and he reads this stream.

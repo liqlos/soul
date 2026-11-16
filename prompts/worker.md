@@ -54,7 +54,11 @@ This is the expected starting point, not a failure to report again. Work with it
 - Its own text does not help it predict the world (task 28), so in a night its own tokens get weight 0 unless the task compares otherwise.
 - Training: pieces of 2048 tokens fit with the shared `soul.sleep.train` (14.2 GiB). For longer pieces copy `experiments/27-long-context/chunked.py` (the same loss computed in chunks; 8192 tokens at 19.0 GiB). Close the stream before training.
 
-**Which task next.** The order is the table at the start of `docs/05-plan.md` (version of 2026-11-16: tasks 31, 32, 33, 34, 36, 35, then 8, then 5); take the first task in it that is not done, and after the table the lowest-numbered task whose dependencies are met.
+**The language of the world is English** (Aleksei, Nov 16, 2026). Texts given to the being, pages a look opens, the lines of the service layer and the data of the experiments are in English from task 39 on.
+A task that is already running in Russian is finished in Russian and its entry says so. Wherever a later task in the plan names `ru.wikipedia.org` or quotes a Russian line, use `en.wikipedia.org` and the English line given in the plan's paragraph "The language of the world".
+What the world is given to write may come from any source Aleksei or the task chooses, not only Wikipedia; its own look is still limited to the list of sites in the experiment code.
+
+**Which task next.** The order is the table at the start of `docs/05-plan.md` (version of 2026-11-16: tasks 31, 32, then 39, then 33, 34, 36, 35, then 8, then 5); take the first task in it that is not done, and after the table the lowest-numbered task whose dependencies are met.
 The method of tasks 31–36 is written in the plan under "Stage 7"; follow it as written, and write your own expectation in the log before the run. The plan also says how to read the results of a night ("How to read the three results"): report the numbers it names beside the expected ones, and leave the verdict on the route to Aleksei.
 The last Status line of a task is the one that counts: a task whose last line is "reopened" is not done. Do not delete or edit the old status lines; when you finish, add a new line under it
 (`Status: done (date; log entry ...)` or `failed`). Tasks marked "proposed" are yours to run too. From task 31 on, the experiment folder has the number of its task (`bin/new-experiment.sh 31 memory-by-surprise`).
@@ -95,7 +99,7 @@ The known traps are listed in `AGENTS.md`; check against them before every concl
 
 **Limits of the being under experiment.** When you start a stream, only reading is available to it: files from the allotted folder and GET requests
 to the sites on the list in the experiment code. No shell commands, keys, accounts, or writing outside its own folder.
-Only Aleksei gives it new abilities. The answering layer of task 34 is inside these limits (one form `@look <title>`, pages of `ru.wikipedia.org` only); anything beyond that scope is a new ability.
+Only Aleksei gives it new abilities. The answering layer of task 34 is inside these limits (one form `@look <title>`, pages of `en.wikipedia.org` only); anything beyond that scope is a new ability.
 
 **The machine.** The GPU is shared, and Aleksei's other work runs on it. Hold it only for the duration of a run and no longer than 6 hours.
 If the GPU is busy, do something that does not need it and try again later. Do not change package versions. Keep at least 25 GB free on disk;
