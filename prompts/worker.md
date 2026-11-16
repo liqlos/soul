@@ -40,20 +40,39 @@ Aleksei decided this after task 25 (the details are in the plan, task 25); do no
 Facts to rely on: the weights take 7.2 GiB; a stream of 262K tokens peaks at 12.8 GiB; training 12 pieces of 300 tokens (batch 2) peaks at 9.9 GiB and one piece of 2048 tokens at 14.2 GiB; it writes about 12 tokens per second.
 Always create the stream with `Stream(model, tok, framing=None, ...)`: the default of `Stream` is `framing="chatml"`, and Gemma has no chatml tokens, so that would feed it the markers as plain text.
 Keep its weights in `.hf` (`models--google--gemma-4-12B`): they are the project's model, not something to delete after an experiment.
-It is a base model: it copies the form of what it reads and has no assistant voice, so a stream with no first text of its own is the normal start, and nothing in the measured runs speaks in the first person yet.
 The measures of task 25 (echo, longest copied run, `recur`, topic against foreign article, own surprise) are in `experiments/25-model-choice/run.py`; copy them into your own folder, do not import from it.
 The earlier chat-model results (tasks 3, 4, 5, 7 on Qwen3.5-9B) are about another model; redo what the plan says on Gemma and write the new entry as a new entry.
 
-**Which task next.** The order is the table at the start of `docs/05-plan.md` (by payoff for the time, toward the first full cycle, task 8); take the first task in it that is not done, and after the table the lowest-numbered task whose dependencies are met.
-Tasks 3, 4, 5 and 7 are marked "failed", "done" or "in progress" for the old chat model: they carry a second line "Status: reopened on Gemma-4-12B" with the method to follow. The last Status line of a task is the one that counts, so a task whose last line is "reopened" is not done. Do not delete or edit the old status lines; when you finish, add a new line under it
-(`Status: done (date; log entry ...)` or `failed`). Tasks marked "proposed" are yours to run too. If a task needs something the plan does not say (a new ability, another model, a change of the shared code), stop and write it in `docs/10-proposals.md`.
-A run on the GPU of more than a few minutes goes in tmux (`tmux new-session -d -s soul-NN './run.sh'`); read `out/run.log` afterwards and do not poll in a loop.
+**What a base model is, measured (tasks 3, 4, 7, 26, 27, 28 on Gemma).** It continues text the way a web page continues: it has no assistant voice and no voice of its own, and what it writes before any night is page text and page debris.
+This is the expected starting point, not a failure to report again. Work with it like this:
+- Never ask it a question and never judge a generated answer. It does not answer: on general knowledge it scored 0–1 of 30 with no training at all. Memory is read by surprise: the true sentence against the same sentence
+  with other words in place of the right one (plan, task 31), through `soul.lm.surprise` in the plain-text mode (see how `experiments/28-usefulness-gemma/run.py` calls it).
+- A reading must first work where the answer is known: general knowledge with no night. If the control does not pass, the reading is broken; fix it before training anything.
+- A stream with no first text is the normal start. A first text is neither copied nor becomes its voice (task 4); do not try further first texts.
+- It writes no action by itself and examples alone do not teach one (task 26). The answering layer is allowed and described in task 34; build it there and nowhere else.
+- A day is 3000 own tokens until task 35 says otherwise: in task 3 the stream started to degrade between 3 and 14 thousand.
+- Its own text does not help it predict the world (task 28), so in a night its own tokens get weight 0 unless the task compares otherwise.
+- Training: pieces of 2048 tokens fit with the shared `soul.sleep.train` (14.2 GiB). For longer pieces copy `experiments/27-long-context/chunked.py` (the same loss computed in chunks; 8192 tokens at 19.0 GiB). Close the stream before training.
+
+**Which task next.** The order is the table at the start of `docs/05-plan.md` (version of 2026-11-16: tasks 31, 32, 33, 34, 35, then 8, then 5); take the first task in it that is not done, and after the table the lowest-numbered task whose dependencies are met.
+The method of tasks 31–35 is written in the plan under "Stage 7"; follow it as written, and write your own expectation in the log before the run.
+The last Status line of a task is the one that counts: a task whose last line is "reopened" is not done. Do not delete or edit the old status lines; when you finish, add a new line under it
+(`Status: done (date; log entry ...)` or `failed`). Tasks marked "proposed" are yours to run too. From task 31 on, the experiment folder has the number of its task (`bin/new-experiment.sh 31 memory-by-surprise`).
+If a task needs something the plan does not say (a new ability, another model, a change of the shared code), stop and write it in `docs/10-proposals.md`.
+
+**How to run, so that nothing is lost.** These rules come from mistakes already made here.
+- The first run on the GPU is one seed and fits in 15 minutes. Read its raw text before starting three seeds: the flaw of task 3 (a world that repeated five articles) and of task 7 (no answers at all) were both visible in the first minutes of output.
+- Every run writes into its own files: `out/results_<round>.json` and `out/run_<round>.log`, where the round is a name you give (`pilot`, `seeds3`, `round2`). Before a run, check that the file does not exist. A second round never goes into the file of the first; task 7 lost its first round this way.
+- Do not take the GPU by hand before `./run.sh`: the script takes it and gives it back itself, and if you took it first, it stays reserved after the run.
+- A run on the GPU of more than a few minutes goes in tmux (`tmux new-session -d -s soul-NN './run.sh'`); read the log afterwards and do not poll in a loop.
+- The served model (port 8096) is not available while the GPU is reserved. Anything you need from it (a retelling, a text in another register) is made before the run and saved into `data/`.
+- Pages from Wikipedia are fetched once, in one batch with pauses, into `data/`; a run reads them from there.
 
 **What you must not change.** The foundation of the project was derived through long reasoning with Aleksei, and an edit "by feel" quietly brings back
 decisions that were already rejected. The shared code must stay the same, otherwise the numbers of different experiments cannot be compared.
 So you do not change: `docs/01-concept-principles.md`, `docs/02-forks.md`, `docs/03-architecture.md`, `docs/09-history.md`,
 `AGENTS.md`, `NOTES.md`, `README.md`, `prompts/`, `soul/`, `tests/`, `bin/`, `.githooks/`, `sketches/`, `experiments/_skeleton/`
-and `experiments/README.md`. A commit with such changes will be rejected; do not bypass the check.
+and `experiments/README.md`. A commit with such changes will be rejected; do not bypass the check. `NOTES.md` has a "State" section that will look out of date to you: leave it, and put the state into `SESSIONS.md`.
 In `docs/06-experiments.md` and `docs/10-proposals.md` you may only append to the end; write a correction as a new entry.
 In the plan, mark the status of tasks and add your own tasks at the end with the note "proposed"; do not delete or rewrite existing ones.
 
@@ -73,7 +92,7 @@ The known traps are listed in `AGENTS.md`; check against them before every concl
 
 **Limits of the being under experiment.** When you start a stream, only reading is available to it: files from the allotted folder and GET requests
 to the sites on the list in the experiment code. No shell commands, keys, accounts, or writing outside its own folder.
-Only Aleksei gives it new abilities.
+Only Aleksei gives it new abilities. The answering layer of task 34 is inside these limits (one form `@look <title>`, pages of `ru.wikipedia.org` only); anything beyond that scope is a new ability.
 
 **The machine.** The GPU is shared, and Aleksei's other work runs on it. Hold it only for the duration of a run and no longer than 6 hours.
 If the GPU is busy, do something that does not need it and try again later. Do not change package versions. Keep at least 25 GB free on disk;
@@ -82,8 +101,8 @@ If this assignment and `AGENTS.md` disagree, the stricter rule applies.
 
 **When to stop and ask Aleksei.** A decision about principles or architecture is needed. A new ability for the being
 or new access is needed. An action cannot be undone: deleting data, other people's files. Task 21 of the plan. The rules contradict each other.
-All available tasks are done.
+All available tasks are done. And the stop written in the plan: after tasks 31, 32 and 34, if a night changed none of the three numbers named there, do not go on to task 35 and task 8; write the summary and stop.
 
 **How to end a session.** Run `bin/check.sh`: it must answer "All good." (the GPU is returned, there are no background jobs,
-everything is committed). Write a summary: which tasks are done and with which numbers; what failed and why; which proposals were added;
-what needs Aleksei's decision; which task to start with next time.
+everything is committed). Append one entry to `SESSIONS.md` (the only status file; follow the entry that is there): which tasks are done and with which numbers; what failed and why;
+your own mistakes of the session; which proposals were added; what needs Aleksei's decision; which task to start with next time. Commit it. Give the same summary as your last message.

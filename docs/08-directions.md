@@ -66,3 +66,11 @@ into "Architecture" (`03-architecture.md`) or into the experiment log (`06-exper
   but the open checkpoints are 1.3B or smaller. Watch them; do not build on them before a larger one appears.
 - **A base model with no mid-training:** the OLMo-3 `stage1` checkpoints show whether the assistant form comes from mid-training or from post-training. English only; a far drawer.
 - **Who wrote this token without chat tokens:** if the stream goes to a base model, the mark of the writer has to be given another way (4.17); not decided.
+
+## Added on Nov 16 after the first six tasks on Gemma
+- **Nothing of its own is fixed.** Usefulness came out as the register twice (tasks 1 and 28), so by 4.8 its own tokens get no weight in sleep. What then, besides the look, lets anything of its own reach the weights?
+  Candidates to think through, none tested: usefulness measured at a distance (the next time the same subject comes), usefulness of an action instead of a thought, a retelling scored against the held-out half of the page.
+- **A trigger for sleep on a measured state.** The stream degrades long before the memory limit (task 3). Own surprise falling under a floor, or the share of repeats in the last thousand tokens, is measurable;
+  whether a hard rule on such a number is a rule of the service layer or a ban on repeating (4.13) has to be decided.
+- **An action form the model does not have.** A base model writes no addresses or links by itself (the count in `10-proposals.md`, Nov 16). If a night on shown looks does not make the look its own (task 34),
+  the other route is a world that answers whatever it wrote, with no marker: the last own lines are the query. Then "when to look" is no longer its decision, which A2 found to matter.

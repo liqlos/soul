@@ -4,7 +4,8 @@ Part of the soul project log. Table of contents: [NOTES.md](../NOTES.md). Sectio
 
 ## 7. Plan
 
-Version 2026-11-15. Written so that simpler models can continue it. Tasks are numbered consecutively; stages are headings.
+Version 2026-11-16 (the order and tasks 31–35 come from the review of Nov 16, `10-proposals.md`). Written so that simpler models can continue it. Tasks are numbered consecutively; stages are headings.
+Numbers 29 and 30 are not used for tasks: folders `experiments/29-…` and `experiments/30-…` hold tasks 4 and 26. From task 31 on, the folder number is the task number.
 
 General rules: one task, one question answered by a number; on the model chosen by task 25, Gemma-4-12B base in 4 bits (`lm.DEFAULT_MODEL`, decided by Aleksei on 2026-11-15; do not change it), through transformers
 (`.venv`, `export HF_HOME=$PWD/.hf`; before working on the GPU run `bin/gpu.sh take`, afterwards `bin/gpu.sh give`); three seeds if the conclusion matters;
@@ -15,24 +16,28 @@ The state of a task is marked by a line directly under it:
 `Status: not started` | `in progress (date; where it stopped)` | `done (date; log entry)` | `failed (date; log entry)`.
 A task without such a line is not started.
 
-The order (Aleksei, 2026-11-15): the model is fixed by task 25, and the tasks go by payoff for the time they take, toward the first full cycle (task 8), which is the check of the whole concept.
+The order (review of 2026-11-16, on Aleksei's instruction; the order of Nov 15 is in Git, commit `02de601`, and its steps 1–6 are finished: tasks 4, 26, 27, 3, 28 done, task 7 failed).
+What the six finished tasks say together: Gemma-4-12B base in bare text continues web pages. Before any night it has no voice of its own (task 4), writes no actions (task 26),
+does not answer questions (task 7), its own text does not help it predict the world (task 28), and it stays intact for 3–14 thousand own tokens (task 3). The concept never claimed that the
+original model is a mind: it claims that nights on the lived stream change what the stream does. That has not been tested on this model once. So the order now goes straight to the night:
+first a reading of memory that works on a base model, then the smallest day → night → waking, then the action, and only then the longer and fuller versions.
 Take the first of these whose last Status line is not "done" or "failed":
 
 | Step | Task | GPU time, a guess | Why now |
 |---|---|---|---|
-| 1 | 4, form of a thought (reopened) | 15 min | decides how every later stream starts: with no first text or with one |
-| 2 | 26, form of an action | 20 min | the only way the being can ask the world for anything; task 6 needs it |
-| 3 | 27, long context and chunked loss | 30 min | how long a day can be and still be trained in one night |
-| 4 | 3, length of a day (reopened) | 1.5 h | closes task 2 (30 thousand tokens in a row); gives the day length for task 8 |
-| 5 | 28, usefulness on the Gemma stream | 10 min | runs on the logs of tasks 3 and 4, nearly free; task 11 needs it |
-| 6 | 7, what to teach (reopened) | 2–3 h | what sleep must train on so that it remembers without false memories |
-| 7 | 6, a world that can be explored | 1 h | the action of task 26 working in a day |
-| 8 | 8, the first full cycle | 2 h | a day, a night, a waking: the concept as a whole |
-| 9 | 5, input by surprise (reopened) | 30 min | the gate for noisy worlds; task 24 needs it |
+| 1 | 31, memory read by surprise | 20 min | every question about sleep needs a reading of memory that a base model can give; closes task 7 |
+| 2 | 32, the first small cycle | 45 min | a day, a night, a waking with a passive world: the first test of the concept's main claim |
+| 3 | 33, tail tokens and the temperature | 0 + 25 min | the first half runs on the logs of task 3 with no GPU; decides how later streams are sampled |
+| 4 | 34, a look that the world answers | 1 h | the only way anything of its own can enter the weights (task 6 on Gemma) |
+| 5 | 35, length of a day, a world that does not repeat | 1 h 10 min | removes the flaw of task 3; gives the day length for task 8 |
+| 6 | 8, the first full cycle | 2 h | three days and nights with the look; needs tasks 31, 32 and 34 |
+| 7 | 5, input by surprise (reopened) | 30 min | the gate for noisy worlds; nothing before it has a noisy channel |
 
 After them: the lowest-numbered task that is not done and whose dependencies below are met. If a task in the table turns out to need much more than its time, make a first version that fits, record it, and go on.
+When to stop and call Aleksei (his decision, not the worker's): if after tasks 31, 32 and 34 a night changes none of the three — the reading of memory beyond the form (task 31, 32),
+the waking stream (task 32), the number of its own looks (task 34) — the route "a base model plus nights" needs to be reconsidered before more GPU time is spent on it.
 The first run of the core and tasks 3 and 4 showed that the Qwen3.5-9B chat model in a stream behaves like an assistant and copies the form of its last input (experiment log); that is why tasks 3, 4, 5 and 7 are reopened on Gemma.
-Tasks 1, 7, 12 and 19, and the confidence calculation from task 13, do not need the core. Task 8 needs tasks 2, 6 and 7. Task 11 needs task 1. Task 21 needs a decision from Aleksei. Task 25 includes the fit check of task 19. Task 22 needs the observer log of a day (task 2); task 23 needs the outcome of task 14; task 24 needs tasks 5 and 6.
+Tasks 1, 7, 12 and 19, and the confidence calculation from task 13, do not need the core. Task 8 needs tasks 31, 32 and 34 (they stand for tasks 7, 2 and 6 on Gemma). Tasks 9, 13, 14, 15 and 22 read memory the way task 31 does, not by questions. Task 11 needs task 1. Task 21 needs a decision from Aleksei. Task 25 includes the fit check of task 19. Task 22 needs the observer log of a day (task 2); task 23 needs the outcome of task 14; task 24 needs tasks 5 and 6.
 The code of each task lives in `experiments/NN-name/` (create it with `bin/new-experiment.sh NN name`) and relies on the shared library `soul/`. Add your own tasks at the end of the file marked "proposed".
 
 ### Stage 1. Calculation on existing data
@@ -66,6 +71,7 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    Done when: a curve per segment and the place where it degrades, or a demonstration that it does not. If 30 thousand tokens ran in a row, mark task 2 done as well.
    Status: in progress (2026-11-15; log entry "Task 3, reopened on Gemma-4-12B: length of a day").
    Status: done (2026-11-15; log entry "Task 3, reopened on Gemma-4-12B: length of a day", code `experiments/03-day-length-gemma/`). 30 thousand tokens ran in a row (78.7K in the context at 11.3 tok/s), but all three seeds start repeating between 3 and 14 thousand own tokens, by three different ways (single letters, recitation, a dictionary rut), and the article stops reaching the text (topic 0.00–0.07). Task 2 is not marked done: the stream does degrade. The world repeated five articles five times, so the amount due to that is not separated.
+   Note (2026-11-16): the flaw of this run (five articles seen five times) is removed in task 35; until it is done, a day is 3000 own tokens, the earliest of the three seeds.
 4. **Form of a thought.** Compare in the core: a chat model with an initial text about itself; the same without instructions about form; the base model
    `Qwen/Qwen3.5-4B-Base` on continuous text. Measure: the share of genre openings, repeats, invented inputs. Done when: a table.
    Also compare: a stream without special tokens (`framing=None`); a stream where the first input is Aleksei telling it the truth about itself;
@@ -93,6 +99,7 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
 6. **A world that can be explored** (4.6). The "look" action: it writes an address or a query, the world's answer comes into the stream
    (read-only: files in its own folder, search, pages by address). Compare with passive feeding by repeats and new topics, three seeds.
    This is also a repeat of experiment A2 with a working input. On Gemma: use the form of the action chosen by task 26, `framing=None`.
+   Status: reopened (2026-11-16) as task 34: task 26 could not choose a form because no action had an effect; task 34 builds the answering layer and measures the look with it.
 
 ### Stage 3. Sleep
 
@@ -106,9 +113,14 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    that need no hidden-context step, then the rest. Three seeds; the control set and the question about a day not lived are kept.
    Status: in progress (2026-11-15; log entry "Task 7, reopened on Gemma-4-12B: what to teach").
    Status: failed (2026-11-16; log entry "Task 7, reopened on Gemma-4-12B", code `experiments/07-what-to-teach-gemma/`) as a measurement: Gemma-4-12B base does not answer questions in bare text (control set 0–1 of 30 with no night at all), so the recall and the false-memory numbers count numeric debris. Training itself works (loss on the day 3.88 → 0.31, perplexity 1.38 → 1.66), so the memory is in the adapter but cannot be asked for in this form. Needs a form of the question that a base model answers by continuation (`10-proposals.md`).
+   Status: reopened (2026-11-16) as task 31: the same nights, read by surprise instead of by questions (decision in `10-proposals.md`, entry of Nov 16).
 8. **The first full cycle.** A day in the core (tasks 2 and 6) → sleep on the lived stream → waking with empty working memory.
    Check: does it remember yesterday's inputs (the questions are built by a script from the observer log), have the topics and the manner changed.
    Main check: wake it with no initial text at all — does it know who it is and what it was occupied with.
+   Revision (2026-11-16): the first small version is task 32 (one night, a passive world). Here: three days and nights in a row with the answering layer of task 34, a day of the length found in task 35
+   (3000 own tokens if task 35 is not done), the night trained the way that won in tasks 31 and 32, the adapter kept from night to night. Numbers: the tables of task 32 after every night;
+   the looks of task 34 per day; day 1 read again after night 3 (displacement, as in E3); the general sentences of task 31 and the perplexity on neutral text after every night.
+   "Does it know who it is" needs a first-launch text in Aleksei's own words; without one, run without a first text and say so.
 9. **Keeping the old.** On the E3 scheme, 5–10 nights: repetition of what was kept; own retellings instead of storage;
    decay of the adapter (multiply by 0.8–0.95 per night) with a recent buffer; the spring $\Omega$ toward the slow copy (4.7, on the product $\Delta W$).
    Measure the forgetting curve, distortions, the control set, perplexity.
@@ -204,3 +216,60 @@ Not experiments but reasoning: the hard questions in 4.17 and the open questions
     Done when: the distribution of the difference, the share of positive values, the top 20 and bottom 20 examples read, and a statement of whether the positive ones are only the register of the article.
     Status: in progress (2026-11-15; log entry "Task 28. Usefulness of a thought on the Gemma stream").
     Status: done (2026-11-15; log entry "Task 28. Usefulness of a thought on the Gemma stream", code `experiments/28-usefulness-gemma/`). 149 paragraphs of the world from the logs of tasks 3 and 4: its own run before the input gives +0.021 nats/token, a random own run +0.017, the paired effect +0.004 with 0.55 above zero — the register again, not the content; the positive end is own text repeating the same article.
+
+### Stage 7. The night on the chosen model (review of 2026-11-16)
+
+Common to tasks 31–35. Gemma-4-12B base, `framing=None`, temperature 0.9 unless the task says otherwise. Nothing is asked in the form of a question and nothing is judged by generated answers:
+memory is read by surprise (`soul.lm.surprise` in the plain-text mode, as `experiments/28-usefulness-gemma/run.py` calls it). The first version of every task is one seed and fits in 15 minutes on the GPU;
+read its raw output before starting the three seeds. Every run writes its results into its own file (`out/results_<round>.json`, `out/run_<round>.log`); a file that exists is never written over.
+
+31. **Memory read by surprise** (replaces the question form of task 7). Question: can a day that is in the adapter be read without asking anything, and with this reading, which night remembers
+    without false memories: the raw diary or the cards?
+    The reading: take the `paraphrase` of a fact (a wording that is never trained on; it contains the `gold` word). Make ten sentences from it: the true one, and nine with the `gold` replaced by the `gold` of nine other facts
+    of the same `answer_kind`, chosen by the seed. Score every sentence by its total surprise (the sum over its tokens). The fact is recalled if the true sentence has the lowest surprise; chance is 1 of 10.
+    Keep the margin too: the surprise of the best wrong sentence minus the true one, in nats. For a fact of a day that was not lived (days 2–4), three of the nine wrong words must be `gold` words of the lived day 1.
+    Check of the reading itself, before any night: 30 general sentences written by hand into `data/general.json`, each with one right word and nine wrong ones of the same kind
+    ("Столица Франции — Париж." against nine other capitals; dates, surnames, units). With no night the right word must win in at least 25 of 30. If it does not, the reading is broken: fix it first, train nothing.
+    Method: the data of `experiments/07-what-to-teach-gemma/data/` (copy it); conditions `no_night`, `stream` (the diary lines), `cards` (the question-answer pairs), trained as in task 7 (rank 16, 8 epochs), three seeds.
+    If the reading works, add `stream_retellings` and `stream_hidden` in a second round; that closes task 7.
+    Numbers, per condition: recall of the lived day; recall of the days not lived (expected to stay at chance); **false memory** = the share of facts of the days not lived in which a word of the lived day wins (chance is 3 of 10);
+    the general sentences after the night; perplexity on the neutral text before and after.
+    Done when: the table, and ten raw rows read (the sentence, the ten words with their surprise) per condition. The answer: the lived recall above chance, and the false memory of `stream` against `cards`.
+    Not measured here on purpose: answers to questions, refusals, "I don't know" as words. In the terms of 4.4, "I don't know" is a small margin.
+32. **The first small cycle: a day, a night, a waking** (the first version of task 8; a passive world, no action, no first text). Question: after one night on a lived day, is the day in the weights beyond its form,
+    and does the stream that wakes with an empty context differ from the stream of the original model?
+    The world: fetch 40 ru.wikipedia articles on unrelated subjects in one batch with pauses (not the five of `world.json`), plain text, at least 8 paragraphs each, into `data/articles.json` (it goes into Git). The seed picks
+    5 lived articles and 5 not lived. Of a lived article the first 4 paragraphs are shown, the rest are held out.
+    The day: a new stream, no first text; the world writes a paragraph, the stream writes 150 tokens, and so on: 20 paragraphs, 3000 own tokens (the earliest point of degradation in task 3). Keep the observer log.
+    The night: close the stream; make the pieces from the day's token ids with `soul.sleep.windows`; `soul.sleep.train`, 3 epochs. Conditions: `none` (no night), `world` (the world's tokens weight 1, its own weight 0),
+    `all` (every token weight 1). By 4.8 and the result of task 28 (usefulness is zero) the architecture's own rule gives `world`; `all` shows what its own text does to it.
+    The waking: a new stream with the adapter, an empty context, no input at all, 1000 own tokens.
+    Table A, surprise in nats per token, by condition: the shown paragraphs; the held-out paragraphs of the lived articles; the paragraphs of the articles not lived; its own text of the day; the neutral text of task 7.
+    Answer number 1: the fall on the held-out paragraphs minus the fall on the articles not lived, per seed. Memory beyond the form if it is above zero on three seeds of three.
+    Table B, the waking text, by condition: the share of its content words that belong to the lived articles and to the articles not lived (the topic measure of task 25); `recur` over the halves; its mean own surprise;
+    the longest run copied from the day's world text and from the day's own text. Answer number 2: topic(lived) minus topic(not lived), against the same under `none`.
+    Done when: both tables on three seeds, and the first 300 tokens of all nine waking texts read. Write what the waking text is: the day's subjects, a recitation of the day, a rut, or the same as with no night.
+33. **Tail tokens and the temperature.** Question: does the stream of task 3 break after a token drawn from the far tail of the distribution, and does a lower temperature move the point of degradation?
+    First half, no GPU: on the observer logs of task 3 (`experiments/03-day-length-gemma/out/stream_gemma_*.jsonl`, the field `s` is the surprise of a token, `w` the writer). Per run: the share of own tokens with surprise
+    above 6 nats; the mean surprise and the share of repeated 10-token shingles in the 50 own tokens after such a token against the 50 after an ordinary one; how many such tokens fall in the 500 tokens before the point of
+    degradation of that seed (3000, 5000, 14000) against any other 500. Read twenty places where a tail token is followed by a change of language or genre.
+    Second half, GPU: the world of task 32, 2000 own tokens, temperatures 0.7, 0.9 and 1.0, three seeds; `recur` per 500 tokens, the topic, the share of tail tokens, own surprise.
+    Done when: the two tables and a statement: the tail is or is not what breaks the stream. If it is, write a proposal to add a cut of the tail (top-p or min-p) to `soul.stream.Stream.think`:
+    that is shared code and Aleksei's decision. Do not write your own sampler.
+34. **A look that the world answers** (task 6 on Gemma; the answering layer is allowed, see the decision of Nov 16 in `10-proposals.md`). Question: when a look has an effect, does the stream use it, and does a night
+    on a day in which looks were shown make the look its own?
+    The layer, in the experiment folder (`layer.py`, not in `soul/`): after every own token, if the line just finished is exactly `@look <title>`, find the title among the articles of `data/` (fetch 300 more titles in one batch
+    beforehand, among them the titles linked from the lived articles); if it is not there, one GET to `https://ru.wikipedia.org/wiki/<title>` with a 2-second timeout; if that fails, the fixed line «нет такой страницы».
+    The answer is the first 1500 characters of the page, written with `perceive(..., channel="world")`. Nothing else is read out of the stream and nothing is fetched from any other site.
+    Part A, a day: the examples of `experiments/30-action-form` (`at`), with the layer answering against the layer off, 1200 own tokens, three seeds. Numbers: looks per 1000 own tokens, the share that are valid titles,
+    the share whose title is not from the examples, the surprise of the 200 own tokens after an answer against the 200 before.
+    Part B, a night: day 1 is the day of task 32 in which the world shows ten looks spread through the day, each a line `@look <title>` followed by the real start of that page, and before the first of them one line
+    that is true: «Алексей: строка "@look Название" в начале строки открывает страницу.» (Aleksei may replace the wording.) Control: the same day without these lines. Night as in task 32, the condition that won there.
+    Day 2: waking with an empty context, the layer on, the world of other articles, 2000 own tokens. Numbers: its own looks per 1000 tokens on day 2 with the shown looks against the control and against task 26 (0–1.67);
+    the share of valid titles; the share of titles that were not among the ten shown; what it writes after an answer (read ten).
+    Done when: the two tables on three seeds. A look counts as its own if on day 2 it appears in three seeds of three and at least a third of the titles were not shown.
+    Not allowed: to write looks into the stream on its behalf, to reward or prompt a look, to add other actions.
+35. **Length of a day in a world that does not repeat** (task 3 again without its flaw). Question: where does the stream start to degrade when no article is seen twice?
+    Method: as task 3 on Gemma, but the world is at least 60 different articles (the 340 of tasks 32 and 34), 15,000 own tokens, three seeds, the temperature chosen by task 33 (0.9 if task 33 changed nothing).
+    Add to the measures of task 3 the repeats counted in words, so that single letters and phrases are told apart.
+    Done when: the point of degradation per seed beside those of task 3 (3000, 5000, 14000), and the day length to use in task 8: the lowest of the three seeds.

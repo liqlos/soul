@@ -20,6 +20,7 @@ into the model's weights during sleep. It is not an assistant, not an agent with
 | `docs/04-established.md` | everyone | only what was measured, with a link to the experiment entry |
 | `docs/05-plan.md` | everyone | mark the status of tasks; new tasks go at the end marked "proposed"; do not delete or rewrite existing ones |
 | `docs/07-reference.md`, `docs/08-directions.md` | everyone | may be extended |
+| `SESSIONS.md` | everyone | one short entry at the end of a working session, appended; the only status file |
 | `experiments/NN-name/` | everyone | all new work lives here |
 
 The ban is checked at commit time (`.githooks/pre-commit`). Bypassing the check (`--no-verify`, the variables `SOUL_ALLOW_CORE` for the foundation and `SOUL_ALLOW_REWRITE` for the append-only logs)
@@ -92,6 +93,11 @@ Do not write your own versions of model loading, surprise measurement, the strea
 - **Long commands.** A session may be cut off together with the task: anything longer than a few minutes, run in tmux
   (`tmux new-session -d -s soul-NN './run.sh'`) and read `out/run.log`.
 - **The served model** on port 8096 handles one request at a time; a second one gets error 409.
+- **A base model does not answer.** Gemma-4-12B base continues a question as text: 0–1 of 30 on general knowledge with no training (task 7). Read memory by surprise
+  (the true sentence against the same sentence with other words, plan task 31), and first check the reading where the answer is known.
+- **A results file written twice.** A second round into the same `out/` file erased the first round of task 7. Every run gets its own file name.
+- **The GPU taken by hand.** If you take it before `./run.sh`, the script leaves it reserved after the run. Let the script take it.
+- **A world that repeats.** Five articles fed five times made the long run of task 3 unreadable as a measure of memory filling. Fetch enough different pages first.
 - **The being's words about itself** are a genre, not data.
 
 ## Limits of the being under experiment
@@ -104,7 +110,8 @@ New abilities only by Aleksei's decision (`docs/03-architecture.md`, 4.11 and 4.
 
 - Every experiment gets an entry in `docs/06-experiments.md` following the sample in `experiments/README.md`.
 - Change `docs/04-established.md` only on measured facts, with a link to the experiment entry.
-- Mark the status of tasks in `docs/05-plan.md`. Do not create separate files for status, handover, or lists of what was done.
+- Mark the status of tasks in `docs/05-plan.md`. Do not create separate files for status, handover, or lists of what was done;
+  the one exception is `SESSIONS.md`, a digest of each session that Aleksei asked for.
 - Raw thoughts and new sources go in `docs/08-directions.md` and `docs/07-reference.md`.
 - Documents are in English; plain language, no jargon where an ordinary word exists.
 - A commit after every finished task; do not rewrite history.

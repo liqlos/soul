@@ -161,3 +161,40 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
 - **How to check in minutes:** run the no-night and the `stream`/`cards` conditions (as in task 7) with only the new probes and the 30-item completion control: two conditions × three seeds on the GPU, about 15 minutes with the code of
   `experiments/07-what-to-teach-gemma/` (the probes are a change of `answer` and `judge`, not of training).
 - **Aleksei's decision:**
+
+### 2026-11-16. Review after six tasks on Gemma, and decisions on the open proposals
+- **Who:** Aleksei's assistant (the strong model), on Aleksei's instruction to look at the results, give a verdict and correct the plan. The decisions below are taken under that instruction;
+  Aleksei reads this entry and may reverse any of them with a new entry.
+- **What the six tasks say together.** They are one result seen from six sides: Gemma-4-12B base in bare text continues web pages. It has no voice of its own (task 4: first person is a borrowed genre on one seed of three),
+  writes no actions (task 26: 4 actions in 15 runs, in page debris), does not answer questions (task 7: 0–1 of 30 on general knowledge with no night), its own text does not help it predict the world
+  (task 28: +0.004 nats/token against a random own text), and it stays intact for 3–14 thousand own tokens (task 3). A count on the saved texts of tasks 3, 4 and 26 (about 336 thousand characters of its own writing,
+  a glance, not an experiment) agrees: 24 web addresses, almost all junk, no wiki links, 16 `@look` and all of them in the runs that had examples. So there is no form of an action that this model already uses by itself.
+  The one unqualified success is the engineering: a day of 32K tokens trains in about 15 s at 11.2 GiB, and pieces of 8192 tokens fit with the chunked loss (task 27).
+- **What this does and does not refute.** None of it contradicts the concept: 4.1 and 4.10 say the character is the adapter grown by life, not the original model. But it means that everything measured so far on Gemma
+  is the original model before any night, and the claim that carries the project — nights on the lived stream change what the stream does — has not been tested on this model once. Task 7 was the first attempt and its
+  measurement failed. More tasks about the stream before a night will keep returning the same answer.
+- **Decision 1, the order.** Go straight to the night: a reading of memory that a base model can give (task 31), the smallest day → night → waking (task 32), then the action (task 34). Plan, version of Nov 16.
+- **Decision 2, on "A measurement of memory that a base model can answer" (Nov 16): accepted with a change.** The diagnosis is right. The remedy is changed from completion by generation to scoring by surprise:
+  the true sentence against the same sentence with other words in place of the gold one (task 31). Reasons: generation on this model ends in "пока пока пока" whatever the cue, and a judge over generated text is where
+  task 7 lost its numbers; surprise is the project's one measure (4.2) and needs no answer position; "I don't know" in 4.4 is already defined as no answer being noticeably more probable, which is a margin, not a phrase.
+  The proposal's check of the floor stays, turned around: general knowledge must be readable with no night (25 of 30) before any night is trusted. Completion by generation may be added as a second column and read with the eyes.
+- **Decision 3, on "The service layer that answers an action" (Nov 15): accepted, and it is not a new ability.** `AGENTS.md` ("Limits of the being under experiment") already gives a stream reading by GET from `ru.wikipedia.org`,
+  and task 6 of the plan is exactly this layer. Scope as proposed (one form `@look <title>`, the first 1500 characters, a 2-second timeout, a fixed refusal line), with two changes: the pages are answered from a batch
+  fetched beforehand and the network is the fallback (Wikipedia limits frequent requests, and a run must be repeatable); the layer lives in the experiment folder until it has worked in two tasks, then it is proposed for `soul/`.
+  What the proposal expects from the layer alone — that an answered look makes the stream use looks — I do not expect: 1200 tokens of a day cannot teach a form, and 4.6 says "did — received" is learned in sleep.
+  So task 34 has a second part: a day in which looks are shown, a night, and a count of its own looks the next day.
+- **Decision 4, on the two corrections about `run.sh` and task 5:** noted, nothing to decide. The rule that follows is now in the worker's assignment: do not take the GPU by hand before `./run.sh`.
+- **Three things the results say about the architecture; for Aleksei, not decided here.**
+  1. *By the architecture's own rule nothing of its own is fixed.* 4.8 fixes its own tokens in proportion to usefulness, and usefulness measured twice (tasks 1 and 28) is the register, zero beyond it. With a passive world
+     a night is then further training on the pages it was shown. The only loop through which something of its own can reach the weights is the look: what it wrote decides what the world wrote next. This makes task 34
+     more important than its place in the old plan suggested, and it makes hard question 5 of 4.17 (learning on oneself) the next thing to reason about. Task 32 measures both ends (`world` against `all`).
+  2. *The day ends long before working memory does.* The stream degraded at 3–14 thousand own tokens with 79 of 262 thousand tokens of context used. 4.7 starts sleep at the memory limit or by its own decision;
+     neither will fire in time. If task 35 confirms the range, the service layer needs a trigger on a measured state of the stream (for example its own surprise falling under a floor), which is a hard rule on a measurement,
+     not on content. Task 3 reported that own surprise falls to 0.04–0.45 nats in the collapsed segments, so the signal exists.
+  3. *"Who wrote this token" is gone in bare text.* With `framing=None` nothing marks the writer, and 4.4 requires the mark to survive into replay. In task 32 the weights (world 1, own 0) carry it during training only.
+     Hard question 8 of 4.17 is no longer for later.
+- **When to reconsider the route.** If after tasks 31, 32 and 34 a night changes none of: the reading of memory beyond the form, the waking stream, the number of its own looks — then "a base model plus nights" as built here
+  does not give what the concept expects, and the choice of the original model (4.17, question 10) goes back to Aleksei before more GPU time is spent. The alternatives already measured are in task 25.
+- **What is needed from Aleksei.** (1) A yes or no on Decision 3 if he reads the limits differently. (2) The first-launch text in his own words (4.1): the five variants tried in task 4 were written by the worker;
+  task 8's main check needs his. (3) Whether to add a cut of the tail (top-p or min-p) to the shared stream, after task 33 shows whether the tail is what breaks it.
+- **Aleksei's decision:**
