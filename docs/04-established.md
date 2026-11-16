@@ -99,3 +99,11 @@ Each item is one run unless stated otherwise.
 - A step toward the original model during a free run from an empty start blurs the ruts and keeps "I don't know", without erasing what was lived (4.7; task 10).
 - A spring to the slow copy holds what has settled better than decay does (4.7; task 9).
 - Deviation from the habitual for a channel selects input better than raw surprise (4.5; task 5).
+- **A night at this dose changes only what it was trained on.** One night on a day of 3000 own tokens and 20 paragraphs of 5 lived articles
+  (Gemma-4-12B base, 3 epochs, 4 pieces of 2048 tokens, 12 window-passes, three seeds): the surprise of the shown paragraphs falls 0.36–0.54
+  nats per token, the held-out paragraphs of the same articles fall 0.004–0.043 and the articles never lived −0.019 to +0.062. Answer 1 (the fall
+  on the held-out minus the fall on the articles not lived) is +0.0044, −0.0151, +0.0289 for `world` and +0.0058, −0.0190, +0.0251 for `all` —
+  above zero on two seeds of three, so the day is not in the weights beyond its form at this dose (task 32).
+- **A stream that wakes from an empty context writes page debris, not its day.** The nine waking texts of 1000 tokens after those nights are English
+  or German web templates (a Parkinson's grant application, a football club press release, a generator catalogue, an estate description of a Miami
+  neighbourhood), zero Cyrillic letters, no stem of any lived article's title in any of them, and no copied run longer than one word (task 32).

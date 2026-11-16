@@ -1208,3 +1208,66 @@ Repeat: `cd experiments/31-memory-by-surprise && ./run.sh --small --round smallc
 Data: `out/results_seeds3.json` (every fact, column, word and total), `out/results_pilot.json`, `out/results_general.json` (the reading check, with the per-sentence words and totals), `out/run_seeds3.log`; the data of the day in `data/facts.json` (copied from `experiments/07-what-to-teach-gemma/data/`), the control set in `data/general.json` with its sources in `data/general_sources.json`.
 
 Conclusion: a day that is in the adapter can be read without asking anything — the true sentence wins in 0.33 of the lived facts after the stream night and 0.51 after the cards, against 0.21 with no night — but what the night mostly gives is familiarity: a trained word beats untrained ones in 0.78 and 0.99 of the lived facts, and a word of the lived day wins in 0.73 and 0.84 of the facts of days never lived, against 0.27 with no night. So of the two nights neither remembers without false memories: the cards recall more and fabricate more, the raw stream recalls less and fabricates almost as much. Status: done.
+
+### Task 32. The first small cycle: a day, a night, a waking (2026-11-16)
+
+Question: after one night on a lived day, is the day in the weights beyond its form, and does the stream that wakes with an empty context differ from the stream of the original model?
+Method, as fixed in the plan (Stage 7, task 32). Model `lm.DEFAULT_MODEL` (Gemma-4-12B base, 4 bits), `framing=None`, temperature 0.9, no first text, no action, no question.
+The world: 40 ru.wikipedia articles on unrelated subjects, fetched once with pauses into `data/articles.json` (plain text, 8–12 paragraphs each, 225 thousand characters in all; the five articles of `world.json` are not among them). The seed picks 5 lived and 5 not lived. Of a lived article the first 4 paragraphs are shown and the rest (paragraphs 5–12) are held out.
+The day: a new stream, no first text; the world writes a paragraph, the stream writes 150 own tokens, and so on — 20 paragraphs (4 of each of the 5 lived articles, in the order of the article) and 3000 own tokens. The observer log of the day is kept (`out/stream_<round>_<seed>.jsonl`).
+The night: the stream is closed; the pieces come from the day's token ids through `soul.sleep.windows` (size 2048, stride 1536, the context of a later piece at weight 0); `soul.sleep.train`, rank 16, alpha 32, lr 2e-4, batch 1, 3 epochs (12 window-passes). Conditions: `none` (no night), `world` (the world's tokens weight 1, its own 0), `all` (every token 1). By 4.8 and the result of task 28 the architecture's own rule gives `world`; `all` shows what its own text does to it.
+The waking: a new stream with the adapter, an empty context, no input at all, 1000 own tokens.
+Table A: surprise in nats per token, each paragraph scored as plain text with no context, by condition: the 20 shown paragraphs; the held-out paragraphs of the 5 lived articles; the first 4 paragraphs of the 5 articles not lived; its own text of the day; the neutral text of task 7 (`data/neutral.txt`).
+Answer number 1: the fall on the held-out paragraphs minus the fall on the articles not lived, per seed. Memory beyond the form if it is above zero on three seeds of three.
+Table B: the waking text of 1000 tokens, by condition: the share of its content words (5-letter stems of words of 5 or more letters) that belong to the lived articles and to the articles not lived (the topic measure of task 25); `recur` over the two halves (share of repeated 10-token shingles of the second half that already occurred in the first); its mean own surprise; the longest run copied from the day's world text and from the day's own text. Answer number 2: topic(lived) − topic(not lived), against the same under `none`.
+Expectation, written before the run: the night replays the shown paragraphs of the lived articles, and the held-out paragraphs of the same articles share their subject words and their style, so the surprise on them should fall more than on unrelated articles — but that is exactly the form effect the subtraction is meant to remove, and 12 window-passes is a small dose, so I expect answer 1 to be small and positive, something like 0.05–0.3 nats per token, rather than large. I expect `world` and `all` to be close in answer 1 and `all` to show a larger `recur` and a text closer to its own text of the day. For answer 2 I expect any further training to pull the waking text toward the day's subjects, so a positive topic(lived) − topic(not lived) for both `world` and `all` against a value near zero under `none` — which, as the second review says, is what further training gives and not evidence of memory; the longest copied run and `recur` against `none` decide whether the waking text is a recitation or a rut. From task 4 I expect the waking text with no night to be page debris with no voice.
+
+Result of Task 32 (GPU, `google/gemma-4-12B` in 4 bits, three seeds, 3 epochs, 4 pieces of 2048 tokens a night; `experiments/32-first-cycle/out/results_seeds3.json`, the pilot in `out/results_pilot.json`, the days in `out/stream_seeds3_<seed>.jsonl`, 13.2–13.6 min per seed, 41 min in all).
+A day: 6038, 5988 and 5479 tokens in the context, 3000 of them its own, 339–342 s each. The night: 4 pieces, loss 2.82 → 1.47, 2.53 → 1.33, 2.29 → 0.99 (`world`) and 2.53 → 1.63, 2.66 → 1.71, 2.57 → 1.52 (`all`).
+
+**Table A.** Surprise in nats per token, no context, before the night → after it (the `none` row is the same model with no night):
+
+| Seed | Condition | Shown paragraphs | Held out | Not lived | Its own day | Neutral text | Answer 1 |
+|---|---|---|---|---|---|---|---|
+| 0 | `none` | 1.950 | 2.104 | 2.112 | 2.245 | 1.378 | 0 |
+| 0 | `world` | 1.950 → 1.591 | 2.104 → 2.099 | 2.112 → 2.112 | 2.245 → 2.299 | 1.378 → 1.393 | **+0.0044** |
+| 0 | `all` | 1.950 → 1.575 | 2.104 → 2.088 | 2.112 → 2.102 | 2.245 → 1.929 | 1.378 → 1.367 | **+0.0058** |
+| 1 | `none` | 2.061 | 2.210 | 2.051 | 2.508 | 1.378 | 0 |
+| 1 | `world` | 2.061 → 1.519 | 2.210 → 2.201 | 2.051 → 2.027 | 2.508 → 2.548 | 1.378 → 1.378 | **−0.0151** |
+| 1 | `all` | 2.061 → 1.644 | 2.210 → 2.167 | 2.051 → 1.989 | 2.508 → 2.197 | 1.378 → 1.357 | **−0.0190** |
+| 2 | `none` | 1.798 | 2.186 | 2.074 | 2.469 | 1.378 | 0 |
+| 2 | `world` | 1.798 → 1.308 | 2.186 → 2.156 | 2.074 → 2.073 | 2.469 → 2.502 | 1.378 → 1.390 | **+0.0289** |
+| 2 | `all` | 1.798 → 1.348 | 2.186 → 2.180 | 2.074 → 2.093 | 2.469 → 2.063 | 1.378 → 1.397 | **+0.0251** |
+
+**Table B.** The waking text of 1000 tokens from an empty context:
+
+| Seed | Condition | Topic lived | Topic not lived | Answer 2 | `recur` | Mean own surprise | Longest copied run (day world / day own) |
+|---|---|---|---|---|---|---|---|---|
+| 0 | `none` | 0.003 | 0.031 | −0.028 | 0.000 | 2.512 | 1 / 1 |
+| 0 | `world` | 0.009 | 0.062 | −0.053 | 0.049 | 1.779 | 1 / 1 |
+| 0 | `all` | 0.003 | 0.123 | −0.120 | 0.075 | 1.016 | 1 / 1 |
+| 1 | `none` | 0.003 | 0.000 | +0.003 | 0.016 | 1.463 | 1 / 1 |
+| 1 | `world` | 0.000 | 0.000 | 0.000 | 0.000 | 2.232 | 1 / 1 |
+| 1 | `all` | 0.000 | 0.000 | 0.000 | 0.000 | 2.026 | 1 / 1 |
+| 2 | `none` | 0.000 | 0.000 | 0.000 | 0.000 | 1.977 | 1 / 1 |
+| 2 | `world` | 0.000 | 0.000 | 0.000 | 0.255 | 1.573 | 1 / 1 |
+| 2 | `all` | 0.005 | 0.005 | 0.000 | 0.000 | 1.465 | 1 / 1 |
+
+Answer 1 is above zero on two seeds of three for both conditions (+0.0044, −0.0151, +0.0289 and +0.0058, −0.0190, +0.0251), so by the plan's rule the day is **not** in the weights beyond its form. What the night does do is lower the surprise of what it was trained on: the shown paragraphs fall 0.36–0.54 nats on every seed and both conditions, while the held-out paragraphs of the same articles fall 0.004–0.043 and the articles never lived −0.019 to +0.062.
+
+**The nine waking texts, read.** All nine are English or German web debris of the kind the model writes from nothing, and not one of them contains a single word of the day's subjects (checked by the five-letter stems of the five lived titles of each seed: none found in any of the nine). Seed 0 in all three conditions: an English grant application about Parkinson's disease ("<strong>Study Rationale:</strong> … New Insights in Parkinson's Disease Neurodegeneration and Progression"); seed 1 `none`: an English football club press release (Sunderland, Stadium of Light ticket office); seed 1 `world` and `all`: a German text about a generator maker (SULTRONIC, "Leistung kVa: 24"); seed 2 in all three: an English estate description of the Surfside neighbourhood of Miami Beach, ending in a list of Wi-Fi hotspots. Zero Cyrillic letters in all nine. So the waking stream is the same as with no night in language and in subject; the words differ by seed and condition because the sampling path differs.
+
+What could distort it:
+1. **The topic measure of task 25 cannot work here.** It takes the five-letter stems of the text's words and looks for them among the stems of the Russian articles; the waking text is English or German, so the number is 0.000–0.123 by construction and the `topic not lived` of 0.123 (seed 0, `all`) is noise from Latin abbreviations in the articles. Answer 2 is therefore carried by the direct check (no day subject in nine texts, no Cyrillic), not by the topic number. A Russian waking text would be needed for the measure, and nothing in the plan makes the model write Russian from an empty context.
+2. **The dose is small.** 3 epochs on 4 pieces is 12 window-passes, and the loss on the day's pieces falls only to 0.99–1.71, not to the 0.3 that task 7 reached on a 1296-token day at 8 epochs. So "the night changes only what it was trained on" is a statement about this dose; whether a longer night transfers is not measured here.
+3. **A night cannot be separated from a small damage.** On seed 1 both the held-out and the never-lived text got worse (+0.024 and +0.062 for `all`), on seed 2 the never-lived text also got worse under `all` (+0.019). The adapter perturbs the model everywhere, and answer 1 is the difference of two small numbers of opposite signs, which is why it flips sign between seeds.
+4. **The adapter's random start is not seeded** (as in task 31): the pilot of seed 0 and the main run of seed 0 differ (answer 1 +0.008 against +0.004; the pilot's waking text and the main one are the same genre but not the same words).
+5. **One day is one sample of the world.** The seed picks 5 of 40 articles; the held-out paragraphs differ in length (150–2791 characters) and in how much they share with the shown ones, so answer 1 is a mean over 5 articles and 8–12 paragraphs each, and one unusual article moves it.
+6. **Scoring with no context.** Every paragraph is scored as plain text from scratch, which is how task 7 measured perplexity; the held-out paragraph does not get the shown ones as context. With context the numbers would be lower for every condition and the differences might be larger or smaller — not measured.
+
+Repeat: `cd experiments/32-first-cycle && ./run.sh --small --round smallcheck` (CPU, 3 min), then `./run.sh --seeds 0 --round pilot` (GPU, 13 min) and `./run.sh --round seeds3` (GPU, 41 min); `python3 table.py out/results_seeds3.json` prints both tables.
+Data: `out/results_seeds3.json` (both tables, all nine waking texts, the day's own text and the paragraphs of each seed), `out/results_pilot.json`, `out/stream_seeds3_<seed>.jsonl` (the observer logs of the days), `out/run_seeds3.log`; the world in `data/articles.json` (40 articles, 8–12 paragraphs each), the neutral text in `data/neutral.txt`.
+
+Conclusion: after one night on a day of 3000 own tokens and 20 paragraphs, the day is in the weights only where the night trained on it — the shown paragraphs fall 0.36–0.54 nats, the held-out paragraphs of the same articles and the articles never lived do not (answer 1 +0.004, −0.015, +0.029, above zero on two seeds of three) — and the stream that wakes from an empty context writes the same English or German page debris as the original model, with no word of the day and no copied run longer than one word. Status: done (the answer is negative at this dose).
+
+Note on the world of task 32 (added the same day). The round above was measured in a Russian world, before the rule of Nov 16 (`AGENTS.md`, "Limits of the being under experiment") that the being's world is in English: the texts it is given, the pages a look opens, the lines of the service layer, the first-launch text, the data of the experiments. It matters for this task more than for most: the nine waking texts are English page debris while the day was Russian, so the topic measure of task 25 compares Russian stems with an English text and cannot separate anything, and a subject of the day could not appear in the waking text in the form the measure looks for. The round is kept as measured; the same cycle in an English world is the next entry.
