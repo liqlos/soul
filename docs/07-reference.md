@@ -250,3 +250,6 @@ For the third review of Nov 16 (`10-proposals.md`) and task 40. Abstracts read o
 - Ovadia, Brief, Mishaeli, Elisha 2023. Fine-tuning or retrieval? Comparing knowledge injection in LLMs. https://arxiv.org/abs/2312.05934 (abstract).
 - Huang et al. 2024. Mitigating catastrophic forgetting in large language models with self-synthesized rehearsal. https://arxiv.org/abs/2403.01244 (abstract: the model itself generates the instances it rehearses on).
 - Zhang et al. 2024. Self-Tuning: instructing LLMs to effectively acquire new knowledge through self-teaching. https://arxiv.org/abs/2406.06326 (abstract).
+- Added the same day, on nonsense in dreams: Hobson, McCarley 1977. The brain as a dream state generator: an activation-synthesis hypothesis of the dream process. American Journal of Psychiatry. https://doi.org/10.1176/ajp.134.12.1335 (abstract);
+  Crick, Mitchison 1983. The function of dream sleep. Nature. https://doi.org/10.1038/304111a0 (abstract); Tobin et al. 2017. Domain randomization for transferring deep neural networks from simulation to the real world. https://arxiv.org/abs/1703.06907 (abstract);
+  Shumailov et al. 2024. AI models collapse when trained on recursively generated data. Nature. https://doi.org/10.1038/s41586-024-07566-y (title and the opening of the abstract only).

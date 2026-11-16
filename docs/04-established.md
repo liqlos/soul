@@ -85,7 +85,7 @@ Each item is one run unless stated otherwise.
   to fix thoughts, to build trust in sources and to choose the best night.
 - The stream degrades as working memory fills; this is what sets the length of a "day".
 - A continuous, appended context gives a more coherent stream than a window of the last entries.
-- Training on the raw stream does not produce false memories the way cards do.
+- Training on the raw stream does not produce false memories the way cards do. (Not supported by tasks 31 and 39: a word of the lived day wins sentences about days never lived in 0.72–0.73 after the diary night against 0.84–0.85 after the cards and 0.23–0.27 with no night.)
 - Its own retellings during sleep hold the old without storing it.
 - Fixing thoughts by usefulness removes ruts and shifts interest to what can be understood.
 - Continuing progress on the new separates what is worthwhile from noise and from what is already known (the first sign is E6).

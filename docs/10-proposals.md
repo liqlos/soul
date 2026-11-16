@@ -301,3 +301,30 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
 - **For Aleksei, not decided here.** The main check of task 8, "wake it with no initial text at all — does it know who it is", looks too strong for one night: what was measured is memory that answers to a cue and does not surface from nothing. Whether to keep it as the check or as a long-run aim is his.
 - **Not proposed:** another model, a larger adapter, a stop of the route.
 - **Aleksei's decision:**
+
+### 2026-11-16. Audit of the plan against the foundation: what is on paper only, what was closed too early, what is out of date
+- **Who:** Aleksei's assistant (the strong model), on Aleksei's request after the gap with variations in sleep was found: look at the whole plan for other gaps and for a wrong direction.
+- **The direction.** After today's corrections the order is right: a night that gives the gist (40), then the look (34), then several nights (8), with the tail (33) and the day length (35) as the hygiene of the stream and sight (36) as a side check. Nothing found argues for another route.
+  What was wrong is not the direction but that the experiments tested less than the foundation says.
+- **Mechanisms of the architecture that exist on paper only** (none had been built when this was written):
+
+  | Mechanism | Where | State | What was done about it today |
+  |---|---|---|---|
+  | Variations in sleep | 3.18, 4.7 | never run | task 40 |
+  | The recent buffer: replay over several nights while it still surprises | 4.7 | never built; every night so far is one night on one day | written into task 8 |
+  | The check after sleep, snapshots, rollback of a bad night | 4.7, 4.13 | the numbers are measured, no rule acts on them | written into task 8 |
+  | The mark of who wrote a token, kept during replay | 4.3, 4.4, 4.17 q. 8 | gone with `framing=None`; only the loss weights carry it | nothing; needs reasoning first, then shared code |
+  | Doubt: confidence that matches correctness | 4.4, 4.17 q. 3, task 13 | never computed, though every reading stores the margins | added to task 40 as a number |
+  | "Thinking better": after a night the new is learned faster | 4.8, tasks 15, 16 | never measured; it is the concept's own definition of a good night | added to task 40 as a number |
+  | A word to Aleksei | 4.1, 4.6 | never built | task 38 (proposed) |
+  | Its own folder, read and written | 4.6, 4.12 | never built | task 41 (proposed) |
+  | A trigger for sleep before the memory limit | 4.7, 4.13; first review | the day is a fixed 3000 tokens | nothing; Aleksei's decision after task 35 |
+  | The window for watching the stream live | task 20 | plays a recording only | nothing; no GPU needed, could be done at any time |
+- **Closed too early.** Task 31 was marked done after its first round; the second round (the nights with variations) was the part that mattered. A rule is added to the worker's assignment: a task with rounds left is "in progress".
+- **A weakness of every three-seed result so far.** The worker noted twice (tasks 31, 32) that the adapter's random start is not seeded, so the seeds vary the order of the data and not the adapter. Proposed for the shared code: seed the adapter's start in `soul.sleep.add_adapter`. Aleksei's decision.
+- **Out of date in the foundation, not changed here** (they describe the Qwen chat model and need Aleksei's yes and a check against Gemma's files): 4.3, the paragraph on the hybrid cache of Qwen3.5; 4.10, "the original chat model was brought up as an assistant";
+  4.17 question 1, "born with an assistant's character"; 4.17 question 10, which task 25 has answered for now.
+- **A hypothesis that no longer stands as written:** "training on the raw stream does not produce false memories the way cards do" (`04-established.md`, section 6) is annotated with the numbers of tasks 31 and 39.
+- **What the foundation says should come out by itself (4.16), and where it stands:** forgetting as displacement, sleep deprivation, a change of manner — measured in the first sketches on another model, not on Gemma. Ruts are not fixed — nothing of its own is fixed at all (tasks 1, 28).
+  Habituation, a shift of interest, trust in a source, insight after sleep, what was thought through is remembered better, concerns of its own, the signs of open-ended learning — not tested. None has yet been shown on the current model.
+- **Aleksei's decision:**

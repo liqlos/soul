@@ -32,6 +32,9 @@ they record what has already been tried and why it was dropped.
    Make a commit.
 7. Move on to the next task.
 
+A task is done when every round its text names has been run. If you close it earlier, the status is "in progress" with the rounds that are left, not "done":
+the second round of task 31 (the nights with variations) was dropped this way, and the plan went on for a day as if variations had been tried.
+
 If an experiment does not work out, simplify it. After three different attempts, write "failed" in the log: what you tried and where it breaks.
 Mark this in the plan and move on to the next task. A failure is also a result; do not hide it and do not get stuck on it.
 

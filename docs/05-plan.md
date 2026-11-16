@@ -131,6 +131,9 @@ The code of each task lives in `experiments/NN-name/` (create it with `bin/new-e
    Revision (2026-11-16): the first small version is task 32 (one night, a passive world). Here: three days and nights in a row with the answering layer of task 34, a day of the length found in task 35
    (3000 own tokens if task 35 is not done), the night trained the way that won in tasks 31 and 32, the adapter kept from night to night. Numbers: the tables of task 32 after every night;
    the looks of task 34 per day; day 1 read again after night 3 (displacement, as in E3); the general sentences of task 31 and the perplexity on neutral text after every night.
+   Audit of Nov 16, three things the architecture has and this task lacked. The recent buffer (4.7): every night also replays the earlier days whose text still surprises (mean surprise above that of the neutral text);
+   without it day 1 is displaced by design (E3: 3% against 97%) and the task would measure a known failure. A snapshot of the adapter after every night, and the check after sleep as numbers (general sentences, neutral perplexity), with the night rolled back if the general sentences fall under 25 of 30.
+   The night is the form that won in task 40, not plain replay.
    "Does it know who it is" needs a first-launch text in Aleksei's own words; without one, run without a first text and say so.
 9. **Keeping the old.** On the E3 scheme, 5–10 nights: repetition of what was kept; own retellings instead of storage;
    decay of the adapter (multiply by 0.8–0.95 per night) with a recent buffer; the spring $\Omega$ toward the slow copy (4.7, on the product $\Delta W$).
@@ -357,6 +360,12 @@ read its raw output before starting the three seeds. Every run writes its result
     - `outside`: an upper bound, not a mechanism. Five rewordings of each line made beforehand by the served model and saved into `data/`; train on `plain` plus them. A model outside the being may not write its nights (principle 6); this condition only shows how far variation can go.
     Three seeds; pilot on one seed first, read its rows.
     Numbers per condition: binding (`same day`) and false memory, each beside the floor; the fall of surprise on the reworded sentences; general sentences; neutral perplexity.
+    Two numbers that cost nothing more (audit of Nov 16). Doubt, by 4.4: over the lived facts, the mean margin where the true word won against the mean margin where it lost, and the same over the facts of days not lived;
+    a night keeps doubt if it is surer where it is right. Learning faster, by 4.8: after the night, one pass of `plain` on the 30 lines of day 2 (never lived), and the fall of their surprise, against the same pass with no night before it.
     Done when: the table and ten raw rows per condition. A form is better than `plain` if binding is higher on three seeds of three and false memory is not higher than under `plain`. Say whether `own` reaches `shuffled`, `hidden` or `outside`.
     If `own` keeps almost nothing, that is a result about 4.8, not a failure of the task: write it.
+    Status: not started.
+41. **Its own folder** (4.6, 4.12; proposed, audit of Nov 16; needs task 34 done; not in the order table). The architecture gives the being a folder it can read and write, and since Nov 16 the things not told at birth are to lie there. Nothing builds it.
+    Question: does it open a file of its own folder by a look, and does it write anything there? Build it as the look was built: a second form for a file of the folder, in the experiment folder, the folder holding one file with the facts left out of the first-launch text.
+    Done when: a count of looks into the folder and of lines written there over three days, and what was written, read.
     Status: not started.

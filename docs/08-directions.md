@@ -280,3 +280,15 @@ Draft 2 drops the header and says it at the end. How Aleksei's later lines are m
 
 **Correction of the same day (Aleksei).** "The world of the being becomes English" above was the wrong way to say it. No language is assigned to the being; what became English is the material the experiments use (`AGENTS.md`; 4.1).
 The first-launch text is in English because the material is, not because the being is. Aleksei may also give the world as a local copy of Wikipedia with the network off, for safety and so that a run can be repeated exactly.
+
+## Added on Nov 16: nonsense in dreams (Aleksei's question)
+
+Aleksei: people dream plain nonsense; are we to generate nonsense and train on it? Maybe nonsense tied to something sound works. What was read (`07-reference.md`, "Sleep as variation"):
+- **Two opposite answers exist, both old.** Hoel (2021): yes, in a sense. Dreams are "corrupted sensory inputs from stochastic activity", the brain's version of the noisy inputs with which networks are kept from overfitting; a brain without dreams "can still memorize and learn but fails to generalize".
+  Crick and Mitchison (1983): the opposite sign. Dream sleep removes unwanted modes of the network "by a reverse learning mechanism", so the trace of the dream "is weakened, rather than strengthened". This is hard question 2 of 4.17 (learn on free run or unlearn on it), still open.
+- **How the nonsense is made in the brain** is not a special algorithm in the oldest account: Hobson and McCarley (1977) describe dreaming as the forebrain making what sense it can of periodic, automatic activation from the brain stem. Noise below, the usual machinery above.
+- **In machine learning both signs are measured.** Variation that keeps the content helps: randomising everything that does not matter makes the real case "just another variation" (Tobin et al. 2017), and facts need rewordings to become extractable (Allen-Zhu, Li 2023).
+  Training on a model's own output with no check harms: Shumailov et al. (2024) is the paper on models collapsing when trained on recursively generated data (only its title and opening were read).
+- **What this means for us.** Not "train on nonsense" and not "never": the dividing line is whether a variation still carries what was lived. That is what task 40 measures. Its `shuffled` and `hidden` nights are corrupted versions of the day with no generation at all, the nearest thing to Hoel's noise.
+  Its `own` night keeps a generated continuation only if the lived line became less surprising after it (4.8), which is a check against the world, the thing missing in the collapse setting. Continuations that fail the check are the candidates for the other sign (weaken, task 10), not for the bin.
+  Aleksei's guess — nonsense that has parts of the sound in it works — is Hoel's hypothesis in other words, and task 40 is its first test here.
