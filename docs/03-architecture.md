@@ -49,8 +49,8 @@ There is no goal in words and no target state among these things. What sleep kee
 - Who wrote a token is a physical fact; there is no need to hide it. It should be given to the processing itself, not as a word in the text (principle 12);
   exactly how is open (4.17). In the first version the lines of both writers are wrapped in channel special tokens; this is temporary scaffolding.
 - Observer log (not visible to it): for each token, who wrote it, the probability, the surprise.
-- Qwen3.5 has a hybrid cache: 24 `linear_attention` layers compress the past with loss, only 8 have full attention.
-  The nominal context is 262,144 tokens: there may be no "natural" limit for a day, and the working limit is set by the service layer.
+- The current model (Gemma-4-12B base, task 25) has 48 layers: 40 attend only to the last 1024 tokens and 8 (every sixth) to the whole context (its `config.json`).
+  The nominal context is 262,144 tokens and a stream of that length fits the card (task 25), but the stream stops being intact after 3–14 thousand of its own tokens (task 3): the limit of a day is set by the stream, not by the memory.
 - Measured on sketches with a window, not with a stream: without input the tape of 300 thoughts falls into a rut (A1);
   Qwen3.8-27B on a 3090 gives about 83 tokens per second (through the served model, not through transformers).
 - Measured in the core on the Qwen3.5-9B chat model (tasks 3 and 4): the stream takes its first text and every later input as a document to continue,
@@ -243,7 +243,7 @@ Ibn Sina (a mind without sensations is still aware that it exists); Metzinger (i
 
 - On average it predicts its own better than what comes in. This is what its own is distinguished by (hypothesis).
 - Character is the adapter accumulated by life. It cannot be set by text. In sleep the manner already changes (E4).
-- The original chat model was brought up as an assistant; this is an innate character that has to be lived with or left behind (fork 3.16).
+- The original model is a base one, not brought up as an assistant (task 25). Measured: it has no voice of its own before any night; it continues the kind of text it reads (tasks 4, 25). The chat models tried first stayed assistants (fork 3.16).
 - What it sees in itself. A human sees the content of their thoughts but not the mechanism, and confidently invents the causes of their decisions.
   A model without instruments sees no more: it does not notice interventions in its activations, and narrow training gives a reflex, not a sense (experiment C).
   The difference is that for it exact instruments are possible: every number in the weights is readable. But the instrument has to be built and given to it as an organ.
@@ -340,8 +340,9 @@ Not experiments but reasoning; worth returning to with a strong model. In decrea
 
 1. **Waking up is removed as a hard question.** Aleksei's objection: a child too is born with an empty memory. And a human every morning
    wakes up with an empty working memory: "who one is" lives in the long-term one. What remains is a check, not a riddle: wake it without any
-   initial text and see whether it continues as itself (plan, task 8). The difference from a child: it is born already with knowledge
-   and with an assistant's character, more an adult without a life of its own than a blank page.
+   initial text and see whether it continues as itself (plan, task 8). The difference from a child: it is born already with knowledge,
+   more an adult without a life of its own than a blank page. Measured so far (tasks 32, 39): after one plain night the stream that wakes with an empty context is the same as with no night;
+   what a night leaves answers to a cue (task 31). Whether this check stays the main one of task 8 or becomes a long-run aim is open (plan, waiting list).
 2. **The sign of learning on free run.** In sleep it generates text itself. Two opposite things can be done with this text.
    *Learn on it* (make it more probable): this way the old is repeated and not displaced by the new; but most often it generates its own ruts
    and inventions, and they will be fixed. *Unlearn on it* (make it a bit less probable): this way the ruts it falls into by itself get shallower
@@ -364,7 +365,7 @@ Not experiments but reasoning; worth returning to with a strong model. In decrea
 9. **A two-speed memory in the weights.** Options: the day is first compressed into a few hundred learnable vectors at the start of the context,
    and is poured into the adapter slowly, over many nights; a separate small adapter for each segment of the day, transferred into the shared one in sleep
    (Pan et al. 2026; task 22); a slow copy with stiffness $\Omega$ (task 9).
-10. **The original model.** A chat model or a base one, not brought up as an assistant; what size.
+10. **The original model.** Answered for now by task 25: a base model, Gemma-4-12B in 4 bits; chat models stay assistants in a stream and the larger models either recite or do not fit a night. Open again if the route "a base model plus nights" fails (plan, the stop rule).
 11. **What serves as the variability of thoughts,** besides random sampling.
 12. **Whether it can read its own log and code.** They lie in its world; the observer log then turns into a cue.
 13. **The other.** What a conversation with Aleksei gives that reading does not; Aleksei's role in the first days; the twin.

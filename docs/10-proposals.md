@@ -328,3 +328,10 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
 - **What the foundation says should come out by itself (4.16), and where it stands:** forgetting as displacement, sleep deprivation, a change of manner — measured in the first sketches on another model, not on Gemma. Ruts are not fixed — nothing of its own is fixed at all (tasks 1, 28).
   Habituation, a shift of interest, trust in a source, insight after sleep, what was thought through is remembered better, concerns of its own, the signs of open-ended learning — not tested. None has yet been shown on the current model.
 - **Aleksei's decision:**
+
+### 2026-11-16. Decisions on the audit (Aleksei, in conversation), and what was done
+- Aleksei: do what needs doing; what cannot be decided yet must be written where it cannot be passed by; add process rules so that this does not happen again; bring the architecture up to date; decide the time for the mark of the writer and the seeding of the adapter yourself.
+- **Done.** The start of the adapter is seeded in the shared code (`soul.sleep.add_adapter(model, r, alpha, seed=0)`; the 11 checks pass). The architecture no longer describes the Qwen chat model in 4.3, 4.10 and questions 1 and 10 of 4.17.
+  The plan has two new tables at its start: the waiting list (what to do or decide when a result arrives) and the table of mechanisms (built or on paper, tested or not). `AGENTS.md`, the worker's and the thinker's assignments now require both to be kept.
+- **The mark of the writer** is task 42, placed after the look (task 34) and before sight and the full cycle: only after the look are there three kinds of text in a day, and the cycle of several nights is the first place where confusing them costs something.
+  Its first part needs no building: it measures whether the model already tells its own text from the world's.

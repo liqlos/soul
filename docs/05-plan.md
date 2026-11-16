@@ -31,6 +31,7 @@ Take the first of these whose last Status line is not "done" or "failed":
 | 2b | 40, which night gives the gist | 1 h 30 min | tasks 31, 32 and 39 show that a plain night learns the letter; the variations the foundation asks for (fork 3.18, 4.7) were never run; tasks 34 and 8 rest on the night |
 | 3 | 33, tail tokens and the temperature | 0 + 25 min | the first half runs on the logs of task 3 with no GPU; decides how later streams are sampled |
 | 4 | 34, a look that the world answers | 1 h | the only way anything of its own can enter the weights (task 6 on Gemma) |
+| 4a | 42, the mark of the writer | 30 min + building | after the look there are three kinds of text in a day (the world's, its own, answers to its looks); the night and every later task on source memory and trust need to tell them apart |
 | 5 | 36, does sight enter the stream | 20 min | a measurement on the model, needs nothing before it; opens or closes the direction "sight and imagery" (`08-directions.md`) |
 | 6 | 35, length of a day, a world that does not repeat | 1 h 10 min | removes the flaw of task 3; gives the day length for task 8 |
 | 7 | 8, the first full cycle | 2 h | three days and nights with the look; needs tasks 31, 32 and 34 |
@@ -50,6 +51,51 @@ The worker reports all the numbers, the expected ones and these; whether the rou
 The first run of the core and tasks 3 and 4 showed that the Qwen3.5-9B chat model in a stream behaves like an assistant and copies the form of its last input (experiment log); that is why tasks 3, 4, 5 and 7 are reopened on Gemma.
 Tasks 1, 7, 12 and 19, and the confidence calculation from task 13, do not need the core. Task 8 needs tasks 31, 32 and 34 (they stand for tasks 7, 2 and 6 on Gemma). Tasks 9, 13, 14, 15 and 22 read memory the way task 31 does, not by questions. Task 11 needs task 1. Task 21 needs a decision from Aleksei. Task 25 includes the fit check of task 19. Task 22 needs the observer log of a day (task 2); task 23 needs the outcome of task 14; task 24 needs tasks 5 and 6.
 The code of each task lives in `experiments/NN-name/` (create it with `bin/new-experiment.sh NN name`) and relies on the shared library `soul/`. Add your own tasks at the end of the file marked "proposed".
+
+### Waiting list: what must not be forgotten
+
+Read this list at the end of every task and at the start of every session. When the left column has happened, do the right column, or put it before Aleksei in the session digest. Whoever adds a decision that waits for a result adds a row here; a row is removed only by the entry that settles it.
+
+| When this has happened | Do this | Whose |
+|---|---|---|
+| task 40 is done | write the form of night that won into 4.7 (it replaces "replay as it was"); task 8 and task 34 part B use it; if `own` kept almost nothing, 4.8 goes to the strong model | strong model, Aleksei |
+| task 33 is done | decide on a cut of the tail of the distribution in the shared stream | Aleksei |
+| task 34 is done | tasks 38 (a word to Aleksei), 41 (its own folder) and 42 (the mark of the writer) can start; if the usefulness of a look is zero, the candidates for a second drive in `08-directions.md` go to Aleksei | worker; Aleksei |
+| task 35 is done | decide on a trigger for sleep on a measured state of the stream (the day ends long before the memory does) | Aleksei |
+| task 36 passed | guesses 1 and 4 of "sight and inner imagery" (`08-directions.md`) become tasks | strong model |
+| task 32 exists (it does) and Aleksei approves a first-launch text (draft 2 in `08-directions.md`) | task 37 can start | Aleksei, then worker |
+| before task 8 starts | decide whether "wake with no text and know who it is" stays its main check or becomes a long-run aim (tasks 32 and 39: memory answers to a cue, it does not surface from nothing) | Aleksei |
+| any time, no GPU | task 20: the window that shows the stream live; Aleksei has no way to watch a running stream yet | worker |
+| the route is questioned (the stop rule above) | the choice of the original model, 4.17 question 10 | Aleksei |
+
+### Mechanisms of the architecture: built or on paper
+
+Every mechanism the architecture names has a row. "Built" means code that runs; "tested" means a log entry on the current model. Whoever finishes a task updates its row; whoever adds a mechanism to the architecture adds a row the same day.
+
+| Mechanism | Section | Built | Tested on Gemma | Task |
+|---|---|---|---|---|
+| The stream: one context, two writers, observer log | 4.3 | yes (`soul/stream.py`) | yes: runs 30 thousand tokens, degrades after 3–14 thousand | 3, 35 |
+| Reading memory by surprise | 4.2, 4.4 | yes (experiment code) | yes: 29 of 30 with no night | 31, 39 |
+| Sleep as plain replay into an adapter | 4.7 | yes (`soul/sleep.py`) | yes: learns the wording, binds a third to a half of the facts, false memory 0.72–0.85 | 31, 32, 39 |
+| Variations in sleep (shuffled, hidden, own retellings) | 3.18, 4.7 | no | no | 40 |
+| The recent buffer: replay over several nights | 4.7 | no | no | 8 |
+| The check after sleep, snapshots, rollback | 4.7, 4.13 | snapshots only (`get_state`, `set_state`) | no | 8 |
+| Usefulness of its own tokens as the weight in sleep | 4.8 | the measure, yes (`lm.usefulness`) | measured twice as zero beyond the register; never used as a weight | 34, 40, 11 |
+| The look and the layer that answers it | 4.6 | no | no (examples alone do not teach it, task 26) | 34 |
+| A word to Aleksei | 4.1, 4.6 | no | no | 38 |
+| Its own folder | 4.6, 4.12 | no | no | 41 |
+| The mark of who wrote a token | 4.3, 4.4 | chatml only, which Gemma has not | no | 42 |
+| Input by deviation from the channel's usual | 4.5 | experiment code on Qwen | no | 5 |
+| Doubt: confidence that matches correctness | 4.4 | no | no | 40, 13 |
+| "Thinking better": the new is learned faster after a night | 4.8 | no | no | 40, 16 |
+| Protection of the old: decay or the spring | 4.7 | `scale_adapter` only | no | 9 |
+| Free run in sleep, learning or unlearning | 4.7, 4.17 q. 2 | no | no | 40 (`own`), 10 |
+| A trigger for sleep | 4.7, 4.13 | no (a fixed day of 3000 tokens) | no | 35, 24 |
+| Source memory, trust in a source | 4.4 | no | no | 13, 14 |
+| Night selection | 4.8 | no | no | 15 |
+| The first-launch text | 4.1 | a draft | before any night only (task 4) | 37 |
+| Sight | `08-directions.md` | the model has it | no | 36 |
+| The observer's window, live | task 20 | a recording player (`sketches/window`, not in Git) | no | 20 |
 
 ### Stage 1. Calculation on existing data
 
@@ -368,4 +414,12 @@ read its raw output before starting the three seeds. Every run writes its result
 41. **Its own folder** (4.6, 4.12; proposed, audit of Nov 16; needs task 34 done; not in the order table). The architecture gives the being a folder it can read and write, and since Nov 16 the things not told at birth are to lie there. Nothing builds it.
     Question: does it open a file of its own folder by a look, and does it write anything there? Build it as the look was built: a second form for a file of the folder, in the experiment folder, the folder holding one file with the facts left out of the first-launch text.
     Done when: a count of looks into the folder and of lines written there over three days, and what was written, read.
+    Status: not started.
+42. **The mark of the writer** (4.3, 4.4, hard question 8 of 4.17; audit of Nov 16; needs task 34 done). With bare text nothing in the stream says who wrote a token; in a night only the loss weights know. Question: does the model tell its own text from the world's without a mark, and if not, what is the least mark that lets it?
+    Part A, no building: on the observer logs of the days of tasks 34 and 39, take the hidden state of the last layer at 2000 positions written by the world and 2000 written by itself, matched by position in the day; fit a logistic regression on half, test on the other half, three seeds.
+    If the writer is read at 0.9 or better, the model already carries the distinction and the mark may not be needed; say so and stop.
+    Part B, only if part A is under 0.9: in the experiment folder, a copy of the stream that adds one learnable vector to the input embedding of every position written by the world (the model's weights stay frozen; the vector is trained in the night with the adapter).
+    Compare a night with and without it on the reading of task 31: false memory, and the surprise of a lived line placed as the world's against the same line placed as its own.
+    Done when: the number of part A, and for part B the table. A mark in words («Алексей:», "world:") is not a candidate: principle 12.
+    If part B helps, the change belongs in `soul/stream.py` and `soul/sleep.py`: write it as a proposal for Aleksei.
     Status: not started.

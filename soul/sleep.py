@@ -16,8 +16,9 @@ TARGET_SUFFIXES = ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj
                    "in_proj_qkv", "in_proj_z", "in_proj_b", "in_proj_a", "out_proj")
 
 
-def add_adapter(model, r=16, alpha=32):
-    """Wrap the model with a fresh add-on. A fresh add-on changes nothing until it is trained."""
+def add_adapter(model, r=16, alpha=32, seed=0):
+    """Wrap the model with a fresh add-on. A fresh add-on changes nothing until it is trained.
+    The random start of the add-on is fixed by seed, so that a seed of an experiment varies the add-on too."""
     from peft import LoraConfig, get_peft_model
     names = [n for n, mod in model.named_modules()
              if isinstance(mod, torch.nn.Linear) and n.rsplit(".", 1)[-1] in TARGET_SUFFIXES
@@ -25,7 +26,15 @@ def add_adapter(model, r=16, alpha=32):
     if not names:
         raise ValueError("no layers to adapt were found in this model")
     cfg = LoraConfig(r=r, lora_alpha=alpha, lora_dropout=0.0, bias="none", target_modules=names, task_type="CAUSAL_LM")
-    model = get_peft_model(model, cfg)
+    state = torch.random.get_rng_state()
+    cuda_state = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
+    torch.manual_seed(int(seed))
+    try:
+        model = get_peft_model(model, cfg)
+    finally:
+        torch.random.set_rng_state(state)
+        if cuda_state is not None:
+            torch.cuda.set_rng_state_all(cuda_state)
     model.eval()
     return model
 

@@ -20,6 +20,8 @@ the new entries in `docs/06-experiments.md` and everything in `docs/10-proposals
 3. Think about the hard questions in section 4.17 and the open questions in `docs/08-directions.md`.
 4. After every major change to the architecture, run the simulation check (principle 13, section 4.15).
 5. Update the plan: new tasks for the worker should be one question with a numeric answer and a sign of completion.
+6. Every review ends with the two tables at the start of the plan: the waiting list (which rows have come due, which are new) and the table of mechanisms (is anything in the architecture without a row or a task; was anything marked tested on less than the architecture says).
+   The gap found on Nov 16 was of this kind: variations in sleep had been in the foundation from the start and no experiment had run them.
 
 **How to change the foundation.** Only after Aleksei agrees in conversation; commit with `SOUL_ALLOW_CORE=1`; it does not lift the ban on rewriting `06` and `10` — their corrections are written as a new entry. `docs/03-architecture.md` must
 remain one consistent version: do not leave the earlier variant next to the new one, but move it to `docs/09-history.md` — what we thought

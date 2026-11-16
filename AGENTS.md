@@ -66,7 +66,7 @@ The `soul/` library (in an experiment folder it connects itself, through `PYTHON
   `think(n)` — it writes n tokens itself; `mean_surprise(writer, last)`; `save` and `restore`; the `limit` parameter and the `ContextFull` exception —
   the limit of working memory; `log_path` — the observer log, one line per token. It cannot write special tokens itself.
   `framing="chatml"` wraps the turns of both writers in special tokens (`writer="frame"`), `framing=None` feeds bare text; task 4 showed that chat framing does not stop the assistant form; with Gemma-4-12B (task 25) always pass `framing=None`, because the default is chatml and Gemma has no chatml tokens.
-- `soul.sleep` — the adapter: `add_adapter`, `item` and `windows` (text and a long stream into examples with a weight on each token),
+- `soul.sleep` — the adapter: `add_adapter` (its random start is fixed by `seed`; pass the seed of the run), `item` and `windows` (text and a long stream into examples with a weight on each token),
   `train`, `get_state` and `set_state` (a snapshot), `scale_adapter` (weaken everything learned), `save_adapter`, `load_adapter`.
 
 Do not write your own versions of model loading, surprise measurement, the stream, and training. Do not copy code from `sketches/` into new work.
@@ -118,6 +118,10 @@ New abilities only by Aleksei's decision (`docs/03-architecture.md`, 4.11 and 4.
 - Mark the status of tasks in `docs/05-plan.md`. Do not create separate files for status, handover, or lists of what was done;
   the one exception is `SESSIONS.md`, a digest of each session that Aleksei asked for.
 - Raw thoughts and new sources go in `docs/08-directions.md` and `docs/07-reference.md`.
+- Nothing is left to memory between sessions either (Aleksei, Nov 16, 2026). Three things in `docs/05-plan.md` keep the work from drifting, and every session keeps them true:
+  the order table; the waiting list (a decision or a step that waits for a result is a row there, written the day it arises, and read at the end of every task);
+  the table of mechanisms (every mechanism of the architecture has a row saying whether it is built and whether it was tested on the current model; a mechanism without a row or a task is a gap to report).
+  A task is done when every round its text names has run; with rounds left its status is "in progress". A result is about the form and dose that were run: write "plain replay, one night", not "sleep".
 - Nothing from memory (Aleksei, Nov 16, 2026). Every source, identifier, number and claim that goes into the documents is checked at the moment of writing against the thing itself:
   the page of the paper, the file, the log, the output of the command. A summary by a search engine or by a model is not a source. What could not be checked is left out,
   or written with the words "not checked" and how far the check went (for a paper: read, abstract only, or known from a list). Errors in the documents are built upon by everyone after, so one wrong line costs more than a slow entry.
