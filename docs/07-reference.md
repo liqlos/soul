@@ -216,3 +216,17 @@ For the entry of the same date in `08-directions.md`. How each was checked is in
   - Stanford Encyclopedia of Philosophy: "Fine-Tuning" https://plato.stanford.edu/entries/fine-tuning/ ; "Teleological Arguments for God's Existence" https://plato.stanford.edu/entries/teleological-arguments/ ; "Karl Popper" https://plato.stanford.edu/entries/popper/ (the passages on the designer and multiverse inference and on falsifiability).
   - Frejka, Westoff. Religion, religiousness and fertility in the US and in Europe. European Journal of Population. https://doi.org/10.1007/s10680-007-9121-y (abstract).
   - Steger, Frazier 2005. Meaning in life: one link in the chain from religiousness to well-being. Journal of Counseling Psychology 52, 574–582. https://doi.org/10.1037/0022-0167.52.4.574 (reference only).
+
+## Self-knowledge from training, inner speech (checked on Nov 16, 2026)
+
+For the entry of the same date in `08-directions.md` on the first-launch text. All by abstract on the paper's own page unless said otherwise; references compared with Crossref.
+- Berglund et al. 2023. Taken out of context: on measuring situational awareness in LLMs. https://arxiv.org/abs/2309.00667
+- Berglund et al. 2023. The Reversal Curse: LLMs trained on "A is B" fail to learn "B is A". https://arxiv.org/abs/2309.12288
+- Meinke, Evans 2023. Tell, don't show: declarative facts influence how LLMs generalize. https://arxiv.org/abs/2312.07779
+- Betley et al. 2025. Tell me about yourself: LLMs are aware of their learned behaviors. https://arxiv.org/abs/2501.11120
+- Treutlein et al. 2024. Connecting the dots: LLMs can infer and verbalize latent structure from disparate training data. https://arxiv.org/abs/2406.14546
+- Alderson-Day, Fernyhough 2015. Inner speech: development, cognitive functions, phenomenology, and neurobiology. Psychological Bulletin 141, 931–965. https://doi.org/10.1037/bul0000021 (the passages on Vygotsky's model read in the full text, PMC4538954).
+- Nedergaard, Lupyan 2024. Not everybody has an inner voice: behavioral consequences of anendophasia. Psychological Science 35, 780–797. https://doi.org/10.1177/09567976241243004
+- Nelson, Fivush 2004. The emergence of autobiographical memory: a social cultural developmental theory. Psychological Review 111, 486–511. https://doi.org/10.1037/0033-295x.111.2.486
+- Cepeda, Pashler, Vul, Wixted 2006. Distributed practice in verbal recall tasks: a review and quantitative synthesis. Psychological Bulletin 132, 354–380. https://doi.org/10.1037/0033-2909.132.3.354
+- Reference only, not read: Heavey, Hurlburt 2008. The phenomena of inner experience. Consciousness and Cognition 17, 798–810.
