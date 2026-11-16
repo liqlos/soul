@@ -47,7 +47,9 @@ Every decision is checked against them. Only Aleksei can change them.
     A number in the text is an instrument reading, not a feeling; it is fine for first sketches, but not as a goal.
 13. **Removal test.** Remove the mechanism: if the system loses an ability, the mechanism is real; if only the resemblance to a human is lost,
     it is a simulation (4.15).
-14. **We do not invent a goal.** Nobody invented a goal for the body: "survival" is a description of what is left after selection.
-    Here what is left is understanding (4.9). We do not paint a stake either: what it has to lose must be real, not painted (4.9).
+14. **No goal in words and no state to reach; what sleep keeps is our choice.** We give it no goal to read and no target to arrive at.
+    But whoever chooses what sleep keeps chooses where the being will tend, and that choice is ours: keep what made the world more understandable,
+    which means progress, never the level of surprise (4.8, 4.9). We answer for this choice, we do not hide it behind "what is left after selection",
+    and the being is told it. We do not paint a stake either: what it has to lose must be real, not painted (4.9).
 15. **Few things, from which the rest assembles itself.** If a phenomenon has to be prescribed as a separate rule,
     we look for a mistake in the foundation (4.2, 4.16).

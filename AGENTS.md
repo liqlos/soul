@@ -40,7 +40,7 @@ the result goes in the log as it is, the conclusion about the architecture goes 
   "simulate nothing" (do not portray a state in text if it can be measured),
   "hard rules only in the service layer" (no checks or bans on the content of thoughts), and
   the "removal test" (do not add what gives only a resemblance to a human).
-- Do not add a body, bodily states, emotions with human names, or a goal: this is a mind without a body, and no goal is assigned to it
+- Do not add a body, bodily states, emotions with human names, or a goal in words or as a state to reach: this is a mind without a body, and the only direction it gets is what sleep keeps, a rule only Aleksei changes
   (`docs/03-architecture.md`, 4.1 and 4.9). Do not put a second evaluator model inside.
 - If you feel like writing a rule about what it should or should not think, instead give it a real measured signal and an action
   it can use by itself, and measure what comes out.

@@ -245,3 +245,9 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
 - **Unchanged:** the proposal itself (restate, do not reverse; no second drive before task 34).
 - **Sources:** `08-directions.md`, the addition of Nov 16; `07-reference.md`, the last items of "Goal, drive, meaning".
 - **Aleksei's decision:**
+
+### 2026-11-16. Decision on "Principle 14 says 'we do not invent a goal'" and its correction (Aleksei, in conversation)
+- Accepted as proposed and corrected: restate, do not reverse. Aleksei's words: "Да, перепиши".
+- Done the same day: principle 14 (`01-concept-principles.md`); 4.2 and the first part of 4.9 and one row of the table in 4.15 (`03-architecture.md`); fork 3.21 and two rows of the summary table (`02-forks.md`);
+  the earlier wording and why it changed are item 19 of `09-history.md`; the matching lines in `AGENTS.md` and `README.md`.
+- Not changed: 4.8 (the rule itself), the plan, the code. Still open: the first-launch text, which should now name what sleep keeps; it is Aleksei's to write (4.1).

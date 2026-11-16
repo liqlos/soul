@@ -62,3 +62,11 @@ is in Git, commit `a9af161` (`docs/03-architecture.md`).
     The full text of the first edition: `git show df8d80a:docs/03-architecture.md`.
 18. **Documentation in English (Nov 15).** At Aleksei's request all documents, prompts and script messages were translated from Russian into English;
     the content was not changed. The Russian text: `git show 3422a84:<path>`.
+19. **The goal, restated (Nov 16).** Since Nov 15 the foundation said "we do not invent a goal": nobody invented a goal for the body, "survival" is a description of what remained after selection,
+    and here what remains is understanding. Aleksei questioned it twice. First: a drive is the same as a goal; if we add one, we add the other. Second: that nobody chose the selection in nature is an assumption that cannot be refuted.
+    Both objections held. Choosing what sleep keeps (4.8) is choosing where the being will tend, so the old wording hid a choice that is ours; and the comparison with nature rested on something no observation decides.
+    What survived is not the word but three properties of any selection, whoever arranged it: its aim is not present in what it selects as an aim; more grows than was chosen
+    (the fox experiment of Belyaev and Trut, where tameness was the sole criterion and floppy ears came with it); and a direction behaves differently from a state to reach (the dark room).
+    One claim was narrowed on the way: "a goal in words does nothing" is true of this model before any night (task 4), not of people, in whom a purpose that is told and believed goes with behaviour.
+    Decision of Aleksei: restate, do not reverse. Principle 14 and 4.9 now say: no goal in words, no state to reach; what sleep keeps is our choice, we answer for it, and the being is told it.
+    No second drive is added before task 34 measures the usefulness of an own look. The reasoning and the sources: `08-directions.md` ("a goal, a drive, and whose it is"), `07-reference.md` ("Goal, drive, meaning"), `10-proposals.md` (two entries of Nov 16).

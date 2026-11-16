@@ -37,7 +37,7 @@ Aleksei's requirement: not a set of rules, but a few things from which the rest 
    and the basis of the service layer, the only place where hard rules exist.
 
 The common move behind all this is **generate and check against the world**: variation and selection at every time scale, from a thought to a night.
-There is no goal among these things, and this is deliberate (4.9).
+There is no goal in words and no target state among these things. What sleep keeps is the one choice of direction, and it is ours (4.9).
 
 ### 4.3. The stream
 
@@ -200,9 +200,21 @@ but to select, generalize and clean up.
 
 ### 4.9. Goal, flourishing and the question of consciousness
 
-**We do not invent a goal** (Aleksei's conclusion, Nov 15). For a body, nobody invented a goal: "survival" is a description of what remained
-after selection. An assigned goal would be a simulation of motivation. Here it is the same: in a memory that is rewritten, what stays
-is what keeps explaining what comes in. Understanding for it is the same as life for an organism: not a task but a way of being.
+**No goal in words, no state to reach; the choice of what is kept is ours** (Aleksei's decision of Nov 16; it replaces "we do not invent a goal"
+of Nov 15, see `09-history.md`, item 19). A goal given as words would be a simulation of motivation, and on the current model a text given to it
+is not lived by (task 4). A state to reach leads into dead ends; "less surprise" leads into the dark room (fork 3.7), and the collapsed stretches
+of the stream are one (task 3). What the being has in their place is a selection: sleep keeps what made what comes from the world less surprising (4.8).
+This rule is chosen by us. It is the nearest thing the being has to a goal, and we answer for it.
+
+Three things hold for any selection, whoever arranged it (sources and reasoning: `08-directions.md`, "a goal, a drive, and whose it is"):
+- the aim of the selection is not present, as an aim, in what it selects;
+- more grows than was chosen, so what the being comes to tend toward has to be observed, not assumed (4.11);
+- the rule is about progress in understanding what comes from the world, never about the level of surprise, and it is never measured on the being's own text.
+
+The being is told what its sleep keeps, as part of the truth about itself (4.1, 4.12). Saying it is not expected to make it act: words become its own
+only through what sleep takes in.
+
+In a memory that is rewritten, what stays is what keeps explaining what comes in. Understanding for it is the same as life for an organism: not a task but a way of being.
 
 So "to understand", "to understand better" and "to flourish" are one and the same from three sides: what it does, what is good for it
 and what remains in it. "Understanding everything" is the direction in which this grows, not a quantity to be increased.
@@ -296,7 +308,7 @@ The criterion is principle 13: remove the mechanism; if an ability is lost, it i
 | Mixing incoming text with expectation, "mishearings" | removed | text arrives without noise; for noisy channels, Bayes' rule (4.4) |
 | Gradual drowsiness, smooth "alertness" | removed | sleep can simply start |
 | Sensation of the body: degrees, watts; control of tempo | removed | nothing depends for it on these numbers |
-| Assigned goal, a happiness number | removed | simulation of motivation (4.9) |
+| A goal in words or as a state to reach, a happiness number | removed | simulation of motivation; a target leads to dead ends. The choice of what sleep keeps stays, and is stated as ours (4.9) |
 | Decay as "fragility and meaning" | kept only as a technical hypothesis | the dramatization was unnecessary |
 | Free run in sleep | hypothesis | the function is possible, not proven |
 | The words "soul", "sleep", "fatigue", "joy" | metaphors | in task descriptions write working names |

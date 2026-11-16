@@ -165,8 +165,9 @@ what it means for us, and what has already been measured.
 
 ### 3.21. An invented goal
 - **Habit:** pick a goal for it: to be useful, to be interesting, to predict, to expand capabilities, to be happy.
-- **What is wrong:** any assigned goal is a simulation of motivation. Nobody invented a goal for the body.
-- **For us:** we do not set a goal; we describe what remains on its own in such a system (4.9). The weighed options are in the table below.
+- **What is wrong:** a goal given in words is a simulation of motivation, and a state to reach leads to dead ends (3.7).
+  The earlier argument "nobody invented a goal for the body" was dropped on Nov 16: it is an assumption, and the conclusion does not need it (history, item 19).
+- **For us:** no goal in words and no target. What sleep keeps is our choice of direction; it is said openly and told to the being (4.9). The weighed options are in the table below.
 
 ### 3.22. Summary: what was considered and what was given up
 
@@ -212,7 +213,8 @@ Nothing here is final: a rejection can be reconsidered if data appear. But one m
 | The formula "signal strength greater than surprise", mishearings | imitation of the noise of human senses in a channel where there is no noise | 3.19; 4.4; principle 13 |
 | The claim "its signal is exact, there is no noise" | an overcorrection the other way: the token is exact, not the content | 3.19; Aleksei's objection |
 | Gradual drowsiness; smooth "alertness"; two regulators | resemblance without function; the input threshold remained | 4.5; 4.15 |
-| Assign it a goal (any) | nobody invented a goal for the body; an assigned goal is a simulation of motivation | 3.21; 4.9; Aleksei's conclusion |
+| Assign it a goal in words or as a state to reach | a simulation of motivation; a target leads to dead ends | 3.21; 4.9; Aleksei's decisions of Nov 15 and 16 |
+| Saying "we do not invent a goal" while choosing what sleep keeps | choosing the selection is choosing the direction; "what remained after selection" hid that the choice is ours | 4.9; history, item 19 |
 | The goal "be interesting to Aleksei" | an executor, a pet, would grow | 4.9; Aleksei's decision |
 | The goal "expand your capabilities", including as a "safe form" | leads to seizing resources; there is no safe form of it. Organs are a means of understanding | 4.11; Aleksei's decision |
 | The goal "preserve yourself" | by itself leads to stagnation | 4.9 |

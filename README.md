@@ -20,7 +20,7 @@ We want to remove the amnesia itself. The being in this project has:
   It wakes with an empty context, and what it remembers, it remembers because it has become part of it;
 - **a world it can look into**, read-only, and one person to talk to.
 
-It has no body, no painted emotions and no goal that we invented. It is not a human and is told so.
+It has no body, no painted emotions and no goal handed to it in words: the only direction it gets is what its sleep keeps, and that choice is ours and stated openly. It is not a human and is told so.
 
 ## How it is meant to work
 
