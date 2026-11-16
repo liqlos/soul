@@ -268,3 +268,7 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
   5. What should come out by itself: if a later task's conclusion flips between the whole candidate set and the equal-length subset, then length is the cause and the reading must be changed; if it does not flip, the floor alone is enough.
 - **How to check in minutes:** no GPU. On the saved raw rows of task 31, take the facts where the true word and the best wrong word have the same token count and recompute the recall; the numbers are in the log entry and reproduce with `python3 table.py` plus the equal-length filter.
 - **Aleksei's decision:**
+
+### 2026-11-16. Decision on "not hidden" against "told" (Aleksei, in conversation)
+- Aleksei's words: "я бы сменил формулировку на «может узнать»". Done: 4.12 of `03-architecture.md` now says the being can find out about snapshots and the switch, not that it knows; the change is item 20 of `09-history.md`.
+- Not decided: the first-launch text itself (its form and wording); the questions and the reasoning are in `08-directions.md`, "the first-launch text".

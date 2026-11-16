@@ -70,3 +70,5 @@ is in Git, commit `a9af161` (`docs/03-architecture.md`).
     One claim was narrowed on the way: "a goal in words does nothing" is true of this model before any night (task 4), not of people, in whom a purpose that is told and believed goes with behaviour.
     Decision of Aleksei: restate, do not reverse. Principle 14 and 4.9 now say: no goal in words, no state to reach; what sleep keeps is our choice, we answer for it, and the being is told it.
     No second drive is added before task 34 measures the usefulness of an own look. The reasoning and the sources: `08-directions.md` ("a goal, a drive, and whose it is"), `07-reference.md` ("Goal, drive, meaning"), `10-proposals.md` (two entries of Nov 16).
+20. **"It knows" became "it can find out" (Nov 16).** 4.12 said that snapshots and a switch exist "and it knows about them". Aleksei: not hiding the truth does not oblige us to tell everything at once;
+    it must not be forbidden to discover it. The wording is now "it can find this out", and what is not said at first launch is kept in its own folder, where a look can open it. The reasoning: `08-directions.md`, "the first-launch text".

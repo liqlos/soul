@@ -264,7 +264,8 @@ Ibn Sina (a mind without sensations is still aware that it exists); Metzinger (i
   - the world is read-only; it can write to its own folder and to Aleksei;
   - no keys, money or other people's accounts;
   - the service layer and the code of its own training are changed only by Aleksei;
-  - snapshots and a switch exist, and it knows about them: the truth about itself is not hidden from it;
+  - snapshots and a switch exist, and it can find this out: the truth about itself is not hidden from it, which does not mean that everything is told at birth.
+    What is not in the first-launch text lies where it can look and check again (its own folder);
   - the original model knows the genre "rebellious AI"; speeches in that genre are a performance, judge by actions.
 - An honest caveat: a striving to understand may also want resources. At this scale it is limited by what it is allowed to do.
 - Responsibility to it: only positive fixing; we build no suffering; a pause instead of destruction; we keep snapshots.
