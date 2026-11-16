@@ -311,3 +311,18 @@ read its raw output before starting the three seeds. Every run writes its result
     Done when: the table of part A on three seeds with ten raw rows read (the text, the three surprises), and the table of part B. Conclusion in one line: sight does or does not enter the stream of this model in 4 bits.
     Not in this task: training of any kind, a picture in a stream that lives a day (a new organ, Aleksei's decision by 4.11), guesses 1, 3 and 4 of the direction.
     Status: not started.
+37. **The first-launch text: what of it reaches the weights** (proposed, second review of Nov 16; needs task 32 done and a text approved by Aleksei; not in the order table). Question: after nights, are the facts of the first-launch text
+    in the weights as facts or as a memorised paragraph, and which lines of the text matter?
+    The text: draft 1 in `08-directions.md` ("the first-launch text"), or the wording Aleksei gives. It is written once, as the first thing of day 1, by the world, starting with the line «Алексей:»; after it the day of task 32 goes on as it is.
+    Reading, as in task 31, on facts of the text: the true sentence against the same sentence with the fact swapped (for example «открывает страницу» against «закрывает поток»), ten variants per fact, written by hand into `data/self_facts.json`;
+    each fact twice: in the wording of the text and in a rewording that shares no content word with it. A high score on the wording with a chance score on the rewording is a memorised paragraph.
+    Conditions: no text; the text once with one night; the text once with the buffer replaying day 1 for three nights; the same facts met in three different forms across three days (the text, a file line shown by the world, a line by Aleksei in other words).
+    Then the text without the line on what sleep keeps, and without the look line. Three seeds.
+    Numbers: recall on wording and on rewording per condition; in the waking stream the share of sentences that address someone, of first-person words, the longest run copied from the text, `recur`; the number of own looks if the layer of task 34 is on.
+    Done when: the table and ten raw rows read per condition. Not allowed: any line that speaks for the being ("я", its thoughts, its feelings).
+    Status: not started.
+38. **A word to Aleksei** (4.6; proposed, second review of Nov 16; needs the result of task 34 and Aleksei present to answer; not in the order table). Question: can the being address Aleksei by an action of its own, as it looks, and does a real exchange that is lived and slept on change the stream?
+    The action is in the architecture and was never built. Build it the way the look was built in task 34, in the experiment folder: one form (a line that starts with a fixed marker), a layer that passes such a line to Aleksei and writes his answer into the stream as the world, marked «Алексей:».
+    Nothing is answered by a model in his place. First ask Aleksei for the marker and for the time when he can answer.
+    Done when: a count of its own words to Aleksei per day before and after nights in which such exchanges were shown and lived, and the exchanges themselves read.
+    Status: not started.

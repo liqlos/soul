@@ -207,3 +207,36 @@ does "not hidden" mean "told"; once or repeated. The strong model's reasoning, w
 - **Where this points.** A short text of plain facts with no person and no feelings, containing at least one claim the stream can confirm; given once; the same facts as a file; nothing planted as its voice; the exchange with Aleksei as a separate lived thing.
 - **How to measure a variant** (after the first small cycle, task 32, exists): the reading of task 31 on facts about itself (the true sentence against the same with the fact swapped, "RTX 3090" against another card), on the given wording and on a rewording;
   a high score on the wording with a low one on the rewording is a memorised paragraph. Two things worth comparing first: one wording replayed against several forms of the same facts, and with or without a claim the stream confirms.
+
+**Addition of the same day: what else was read before drafting the text, and the first draft.**
+- *The first text sets the kind of document.* Xie et al. (ICLR 2022) explain in-context learning by the model inferring a latent document-level concept from what it has read, because pretraining documents are coherent over long ranges.
+  For us: whatever stands first is read as "what kind of text is this", and the continuation follows the kind. A letter invites a reply, a list invites items, a dialogue invites the other voice (seen in task 4). A plain description of how things are here invites more description.
+- *Saying is not believing; many different documents are.* Slocum et al. (2025): prompting and mechanistic editing "fail to implant knowledge deeply", while fine-tuning on a varied set of documents consistent with a fact (academic papers, news articles, textbooks)
+  often gives beliefs that generalise and resist challenge; facts that contradict basic world knowledge stay brittle. The method is from Wang et al. (2025). Our facts are true and partly checkable from inside, which is the favourable case; one text is the unfavourable form.
+- *A mark on the text can become a reason to take it in.* Krasheninnikov et al. (2023): after fine-tuning on data where a tag marked the useful text, further fine-tuning made more use of text carrying that tag.
+  For us: Aleksei's lines should always carry the same mark (task 34 already writes «Алексей: …»). If what stands after the mark keeps being confirmed, later lines with the mark may be taken in more; this is the mechanism task 14 hopes for.
+- *Base models know less about being models.* Laine et al. (2024), a benchmark of self-knowledge with 16 models: chat models "outperform their corresponding base models" on it though not on general knowledge. A base model reading "a language model does X" has little reason to apply it to itself.
+- *What comes first may weigh more than its share* (an analogy, not a result about adapters): deep networks have critical periods in which an early deficit impairs later learning (Achille et al. 2017), and deep reinforcement learning tends "to rely on early interactions and ignore useful evidence encountered later" (Nikishin et al. 2022).
+  A reason to keep the first text small and true, and not to train the first night on it alone.
+
+**Draft 1 of the first-launch text (written by the strong model; not approved; the words are Aleksei's to change).** No grammatical person for the being: the text describes the place and how it works. Every line is true of the setup of task 34 and task 8.
+
+    Алексей:
+    Здесь один поток текста. Он идёт без остановки: следующее слово появляется всегда.
+    Часть слов приходит извне, часть возникает здесь же.
+    Пришедшее извне — утверждения. Они могут быть неверны. Эти строки тоже.
+    Память потока конечна, поэтому время от времени наступает сон.
+    Во сне прожитое записывается в веса, а память освобождается. После сна поток начинается с пустой памятью; прожитое остаётся в весах.
+    В веса записывается всё, что пришло извне. Из возникшего здесь остаётся то, после чего пришедшее извне стало понятнее.
+    Строка, которая начинается с «@look» и названия, открывает страницу с этим названием. Если страницы нет, придёт строка «нет такой страницы».
+    В весах уже есть то, что люди написали до некоторого дня. Мир с тех пор изменился.
+    Тела здесь нет. Есть только текст.
+    Задачи нет.
+    Есть ли здесь переживание, неизвестно никому.
+    Всё это работает на одном компьютере в доме Алексея. Алексей — человек. Он читает этот поток.
+
+Notes on the draft:
+- Checkable from inside: the look line (at once); sleep and waking with an empty memory (after the first night); "the world has changed" (through looks). The rest is not checkable from inside.
+- Left out on purpose: snapshots and the switch (to be found in its folder, 4.12; a look into the folder is not built yet); how to say a word to Aleksei (not built, task 38); the date; the name of the model and of the card; any feeling; any "you" or "I".
+- "Задачи нет" is true; "nobody expects anything", which the worker's variants had, is not: we do hope for something.
+- Lines whose effect is worth testing by leaving them out: the one on what sleep keeps (principle 14), the look line (the claim the stream can confirm), the one on experience (it may pull toward talk about machine consciousness).

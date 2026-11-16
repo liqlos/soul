@@ -230,3 +230,11 @@ For the entry of the same date in `08-directions.md` on the first-launch text. A
 - Nelson, Fivush 2004. The emergence of autobiographical memory: a social cultural developmental theory. Psychological Review 111, 486–511. https://doi.org/10.1037/0033-295x.111.2.486
 - Cepeda, Pashler, Vul, Wixted 2006. Distributed practice in verbal recall tasks: a review and quantitative synthesis. Psychological Bulletin 132, 354–380. https://doi.org/10.1037/0033-2909.132.3.354
 - Reference only, not read: Heavey, Hurlburt 2008. The phenomena of inner experience. Consciousness and Cognition 17, 798–810.
+- Added the same day, before drafting the first-launch text (abstracts read on the papers' own pages):
+  - Xie, Raghunathan, Liang, Ma. An explanation of in-context learning as implicit Bayesian inference. ICLR 2022. https://arxiv.org/abs/2111.02080
+  - Slocum et al. 2025. Believe it or not: how deeply do LLMs believe implanted facts? https://arxiv.org/abs/2510.17941 (abstract and the summary on https://alignment.anthropic.com/2025/believe-it-or-not/).
+  - Wang et al. 2025. Modifying LLM beliefs with synthetic document finetuning. https://alignment.anthropic.com/2025/modifying-beliefs-via-sdf/ (the opening summary).
+  - Krasheninnikov et al. 2023. Implicit meta-learning may lead language models to trust more reliable sources. https://arxiv.org/abs/2310.15047
+  - Laine et al. 2024. Me, myself, and AI: the Situational Awareness Dataset (SAD) for LLMs. https://arxiv.org/abs/2407.04694
+  - Achille, Rovere, Soatto 2017. Critical learning periods in deep neural networks. https://arxiv.org/abs/1711.08856
+  - Nikishin et al. The primacy bias in deep reinforcement learning. ICML 2022. https://arxiv.org/abs/2205.07802
