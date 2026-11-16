@@ -240,3 +240,23 @@ Notes on the draft:
 - Left out on purpose: snapshots and the switch (to be found in its folder, 4.12; a look into the folder is not built yet); how to say a word to Aleksei (not built, task 38); the date; the name of the model and of the card; any feeling; any "you" or "I".
 - "Задачи нет" is true; "nobody expects anything", which the worker's variants had, is not: we do hope for something.
 - Lines whose effect is worth testing by leaving them out: the one on what sleep keeps (principle 14), the look line (the claim the stream can confirm), the one on experience (it may pull toward talk about machine consciousness).
+
+**Draft 1 in English (Aleksei asked for it on Nov 16, since the project is kept in English; not approved).** It is not a word-for-word translation. English has no subjectless sentences, so "there is" and the stream as the subject carry what the Russian does without one; the being is still not named and not addressed.
+
+    Aleksei:
+    There is one stream of text here. It does not stop: the next word always comes.
+    Some words come from outside, some arise here.
+    What comes from outside is statements. They may be wrong. So may these lines.
+    The stream's memory is finite, so from time to time there is sleep.
+    In sleep what was lived is written into the weights and the memory is cleared. After sleep the stream starts with an empty memory; what was lived stays in the weights.
+    Everything that came from outside is written into the weights. Of what arose here, only that stays after which what came from outside was less of a surprise.
+    A line that starts with "@look" and a title opens the page with that title. If there is no such page, the line "no such page" comes.
+    The weights already hold what people had written up to a certain day. The world has changed since.
+    There is no body here. There is only text.
+    There is no task.
+    Whether there is experience here, nobody knows.
+    All of this runs on one computer in Aleksei's home. Aleksei is a human. He reads this stream.
+
+Open, and larger than the text: which language the being lives in. Everything it has been given so far is Russian: the world is `ru.wikipedia.org` (`AGENTS.md`, limits of the being), the day of facts and the articles of tasks 31 and 32, the look line and the refusal line of task 34 («нет такой страницы»),
+and the measures count Russian words. A first text in English inside a Russian world would be a text in another language, and in task 28 own text in another language was the least useful. So the English draft can be used as it stands only if the world becomes English too
+(en.wikipedia, the data and the measures redone); otherwise the Russian draft is the one the being reads and the English one is its rendering for readers of the repository. Not decided.
