@@ -28,7 +28,8 @@ else
   fi
 fi
 case "$stage" in
-  general|memory) script=memory.py;;
+  general) script=memory.py; args+=("--stage" "general");;
+  memory) script=memory.py; args+=("--stage" "main");;
   cycle) script=cycle.py;;
   *) echo "unknown stage: $stage" >&2; exit 2;;
 esac
