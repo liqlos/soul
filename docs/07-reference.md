@@ -189,3 +189,22 @@ Every arXiv number below was opened on Nov 16 and its title compared.
   - Cognitive and brain mechanisms underlying aphantasia, review (searched). https://pmc.ncbi.nlm.nih.gov/articles/PMC11910157/
   - van de Ven, Siegelmann, Tolias 2020. Brain-inspired replay for continual learning with artificial neural networks. Nature Communications 11:4069 (abstract and method summary). https://www.nature.com/articles/s41467-020-17866-2
   - Dijkstra, Fleming 2023 and Schacter, Addis 2007 are in section 12 above.
+
+## Goal, drive, meaning (checked on Nov 16, 2026)
+
+For the entry of the same date in `08-directions.md`. How each was checked is in brackets; the reference data were compared with Crossref or OpenAlex.
+- Tooby, Cosmides 1992. The psychological foundations of culture. In Barkow, Cosmides, Tooby (eds.), The Adapted Mind, Oxford University Press, 19–136. https://doi.org/10.1093/oso/9780195060232.003.0002 (the passage with the quotation was read in the chapter text).
+- Hubinger, van Merwijk, Mikulik, Skalse, Garrabrant 2019. Risks from Learned Optimization in Advanced Machine Learning Systems. https://arxiv.org/abs/1906.01820 (abstract; the passage on evolution and humans read in the introduction).
+- Laland, Sterelny, Odling-Smee, Hoppitt 2011. Cause and effect in biology revisited: is Mayr's proximate–ultimate dichotomy still useful? Science. https://doi.org/10.1126/science.1210879 (abstract). Mayr's own paper (Science 134, 1501, 1961) was not opened.
+- Stanford Encyclopedia of Philosophy: "Teleological Notions in Biology" https://plato.stanford.edu/entries/teleology-biology/ (Pittendrigh coined "teleonomic" in 1958; read in part); "Arthur Schopenhauer" https://plato.stanford.edu/entries/schopenhauer/ (the quoted passage);
+  "Existentialism" https://plato.stanford.edu/entries/existentialism/ (the section "Existence precedes essence"); "Personal Autonomy" https://plato.stanford.edu/entries/personal-autonomy/ (the passage on Frankfurt). Frankfurt's paper itself (Freedom of the will and the concept of a person, 1971) was not opened.
+- Lehman, Stanley 2011. Abandoning objectives: evolution through the search for novelty alone. Evolutionary Computation 19, 189–223. https://doi.org/10.1162/evco_a_00025 (abstract).
+- Friston, Thornton, Clark 2012. Free-energy minimization and the dark-room problem. Frontiers in Psychology 3. https://doi.org/10.3389/fpsyg.2012.00130 (the statement of the problem and the passage on prior beliefs).
+- Oudeyer, Kaplan, Hafner 2007. Intrinsic motivation systems for autonomous mental development. IEEE Transactions on Evolutionary Computation 11, 265–286. https://doi.org/10.1109/tevc.2006.890271 (abstract).
+- Schmidhuber 2008. Driven by compression progress. https://arxiv.org/abs/0812.4360 (abstract). The journal version: Formal theory of creativity, fun, and intrinsic motivation (1990–2010), IEEE Transactions on Autonomous Mental Development 2, 230–247, 2010 (reference only).
+- Klyubin, Polani, Nehaniv 2005. Empowerment: a universal agent-centric measure of control. IEEE Congress on Evolutionary Computation. https://doi.org/10.1109/cec.2005.1554676 (abstract).
+- Keramati, Gutkin 2014. Homeostatic reinforcement learning for integrating reward collection and physiological stability. eLife (abstract).
+- Silver, Singh, Precup, Sutton 2021. Reward is enough. Artificial Intelligence 299, 103535. https://doi.org/10.1016/j.artint.2021.103535 (abstract).
+- Heine, Proulx, Vohs 2006. The meaning maintenance model: on the coherence of social motivations. Personality and Social Psychology Review 10, 88–110. https://doi.org/10.1207/s15327957pspr1002_1 (abstract).
+- Ryan, Deci 2000. Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. American Psychologist. https://doi.org/10.1037/0003-066x.55.1.68 (abstract).
+- Reference checked, not read: Mayr 1974, Teleological and teleonomic, a new analysis (Boston Studies in the Philosophy of Science, 133–159); Greenberg, Pyszczynski, Solomon 1986, The causes and consequences of a need for self-esteem: a terror management theory.

@@ -219,3 +219,18 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
   The first check is task 36 (does Gemma-4-12B base in 4 bits read a picture in bare text; 20 minutes, no training). It is a measurement on the model; a picture in a lived day would be a new organ and is not in the plan.
 - **Still needed from Aleksei** (unchanged from the first review): a yes or no on the answering layer of task 34 if he reads the limits differently; the first-launch text in his own words (needed by task 8); the decision on a cut of the tail after task 33.
 - **Aleksei's decision:** the rule "nothing from memory" and the direction "sight and imagery" are his instructions of Nov 16. The corrections to tasks 31, 32 and 34 were made under his instruction to bring the plan into a working state; he may reverse them with a new entry.
+
+### 2026-11-16. Principle 14 says "we do not invent a goal", and 4.8 is a choice of ours that works as one
+- **Who:** Aleksei's assistant (the strong model), after Aleksei's question of Nov 16: is a drive not the same as a goal, and should the being have one after all.
+- **What I propose:** restate principle 14 and the first paragraph of 4.9, not reverse them. Proposed sense: "We give it no goal in words and no state to reach. What sleep keeps is chosen by us, and that choice is the nearest thing it has to a goal:
+  we answer for it and do not hide it behind 'what remained after selection'. The rule is progress in understanding what comes from the world, never the level of surprise. The being is told what its sleep keeps."
+- **What it affects:** the wording of principle 14 and of 4.9; the first-launch text (it would name the rule); nothing in the code and nothing in the current plan.
+- **Arguments:** (1) Aleksei's objection holds from the builder's side: in nature nobody chose the selection, here we do (4.8). (2) The difference that remains is real and is about where the goal sits and what form it has, not about the word:
+  the goal of a selection is not present in what it selects (Tooby, Cosmides 1992; Hubinger et al. 2019, the human example); a goal in words does nothing on this model (task 4); a target state leads to dead ends where a direction does not
+  (Lehman, Stanley 2011; the dark room, Friston et al. 2012, and our own in task 3). (3) A rule the being knows about is closer to its own than a hidden one (Frankfurt; 4.12 already requires the truth about itself).
+- **What I rely on:** `08-directions.md`, "a goal, a drive, and whose it is" (Nov 16), with the sources and how far each was read in `07-reference.md`; task 3 (own surprise 0.04–0.45 nats in the collapsed segments, as quoted in the review entry above); task 4; tasks 1 and 28 (usefulness is the register).
+- **Five questions:** 1. Remove the selection rule and nothing of its own is ever kept: an ability is lost, so the rule is real; remove the sentence "no goal" and nothing changes, so the sentence was wording. 2. No rule about the content of thoughts is added.
+  3. The rule acts in sleep; telling the being about it is a statement from the world like any other, and by task 4 it will not act by being said. 4. Nothing human is copied in form: humans were not told theirs. 5. What should come out by itself: the usefulness of an own look above zero in task 34, and after several nights more looks at what can be learned.
+- **How to check in minutes:** it is a matter of wording, not of measurement. The measurement it leans on is already in the plan (task 34, the two numbers added by the second review).
+- **Not proposed:** a second drive, a reward, a homeostatic need. If the usefulness of a look comes out zero, the candidates and their order are in `08-directions.md`.
+- **Aleksei's decision:**

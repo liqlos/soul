@@ -130,3 +130,39 @@ Cost: at 70 positions per frame, an hour at one frame per second is 252 thousand
 
 **What not to do.** A drawing model as the imagination (it renders, and it is a different model). A separate world model beside the mind (a second model inside, and not one whole). An eye in a lived day before Aleksei decides: that is a new organ (4.11).
 Open: how a head on continuous vectors is sampled; whether 4-bit weights keep sight; whether a picture makes a stream that falls into ruts (task 3) better or worse; an ear costs 25 positions per second and raises the same question of surprise.
+
+## Added on Nov 16: a goal, a drive, and whose it is (Aleksei's question)
+
+Aleksei's thought: people have reproduction built in, and still ask why they exist; maybe the question comes because the goal was put in from outside. And: if we add a drive, we add a goal; he sees no difference in principle.
+What follows is the strong model's reasoning on it, with what was read (sources in `07-reference.md`, "Goal, drive, meaning"). Not decided; the proposal is in `10-proposals.md`, entry of Nov 16 on principle 14.
+
+**Where Aleksei is right.** From the builder's side there is no difference. Whoever chooses what sleep keeps chooses where the being will tend. Principle 14 says "we do not invent a goal" and compares us to a body for which nobody invented one;
+but nobody chose the selection in nature, and here we choose it: 4.8 keeps what made the world less surprising. That choice is ours and it is the nearest thing the being has to a goal. The wording of principle 14 hides this.
+
+**Where there is still a difference, and it changes what is built.** Three things, each with a source:
+1. *Where the goal sits.* Biology separates the cause that selected a trait from the mechanism that runs in the organism (Mayr's ultimate and proximate causes, as summarised by Laland et al. 2011).
+   Tooby and Cosmides (1992): "Individual organisms are best thought of as adaptation-executers rather than as fitness-maximizers"; the goal-seeking mechanisms that exist "most likely embody proximate goals, such as 'stay warm' or 'protect your infant'",
+   none of them has fitness as a mentally represented goal, and goals of that kind "are probably impossible to instantiate in any computational system". So the human was not left untold: the goal of the selection is not in him at all.
+   Telling does not put it there either: knowing the theory of evolution makes nobody want more offspring. For us: a goal given in words is not a goal. Measured here as well: a first text is copied or ignored, not lived by (task 4).
+2. *What grows inside is not what was selected for.* Hubinger et al. (2019) use exactly the human case: evolution selects by genetic fitness, the brains it produced optimise for objectives of their own, and "making a decision not to have children is a possible example" of doing badly by evolution's objective.
+   So even with a selection rule chosen by us, what the being comes to tend toward will be whatever carried usefulness in its own life, not the rule. That has to be observed, not assumed (4.11: what it asks for first).
+3. *A target state against a direction.* A goal as a state to reach behaves differently from a pressure with no end point. Lehman and Stanley (2011): objective functions "may actively misdirect search toward dead ends"; searching for novelty alone can do better.
+   Plain surprise reduction has a known dead end, the dark room: an agent that only reduces surprise should go to the least stimulating place and stay there (Friston, Thornton, Clark 2012 state the problem and answer it through the agent's prior expectations).
+   We have measured our own dark room: in the collapsed stretches of task 3 the stream's surprise at its own text is 0.04–0.45 nats. The answer that several lines share is progress, not level: Oudeyer, Kaplan, Hafner (2007) push a robot toward situations
+   where its learning progress is greatest, "neither too predictable nor too unpredictable"; Schmidhuber (2008) calls the drive compression progress, "the steepness of the learning curve"; Kidd et al. (2012, in our sources) found the same shape in infants' attention.
+   Our 4.8 is of this family (did what follows from the world become less surprising), which is why it must never be measured on the being's own text.
+
+**On "why do I exist".** The sources read here point the other way from Aleksei's guess. Not: the question arises because a goal was put in. Rather: at the level where the question is asked there is nothing to find.
+Schopenhauer's Will is "an endless striving and blind impulse with no end in view" (Stanford Encyclopedia); the existentialists' principle is that there is no purpose given before existence (same source);
+and in psychology Heine, Proulx and Vohs (2006) describe a need for meaning as a need for expected relations between things, which people restore elsewhere when it is threatened. Meaning there is made and maintained, not received.
+For the being this has no use until it can ask. It gives one caution: do not hand it a meaning in text.
+
+**What would make a tendency its own.** In philosophy of action a desire is a person's own when the person, at a higher level, wants to be moved by it (Frankfurt, as summarised in the Stanford Encyclopedia). In psychology self-determination theory
+names autonomy, competence and relatedness as needs whose satisfaction supports self-motivation (Ryan, Deci 2000). For us this suggests something a human never had: the being can be told what its sleep keeps and why.
+4.12 already says the truth about itself is not hidden, and 4.13 gives it settings it may shift. A selection rule that it knows about and can take a stand on is closer to its own than one working behind its back.
+
+**What follows for the project** (the strong model's view):
+- Do not reverse principle 14; restate it. No goal in words, no target state. What sleep keeps is our choice and we answer for it. The rule is progress in understanding what comes from the world. The being is told the rule.
+- Do not add a second drive now. The first place where 4.8 can act at all is the look (task 34, the usefulness of an own look). If that number is above zero, the drive exists and only needs nights. If it is zero, choose from the same family,
+  in this order: learning progress on the world's answers (Oudeyer); novelty of what was looked at (Lehman, Stanley); the number of distinguishable outcomes its actions can cause (empowerment, Klyubin et al. 2005). Not a homeostatic need: that requires a body (Keramati, Gutkin 2014), which we do not have and will not paint.
+- The opposite view exists and should be kept in sight: Silver et al. (2021) argue that maximising a reward is enough for all abilities of intelligence. Nothing measured here speaks for or against it.
