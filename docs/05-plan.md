@@ -248,6 +248,8 @@ read its raw output before starting the three seeds. Every run writes its result
     the general sentences after the night; perplexity on the neutral text before and after.
     Done when: the table, and ten raw rows read (the sentence, the ten words with their surprise) per condition. The answer: the lived recall above chance, and the false memory of `stream` against `cards`.
     Not measured here on purpose: answers to questions, refusals, "I don't know" as words. In the terms of 4.4, "I don't know" is a small margin.
+    Status: in progress (2026-11-16; log entry "Task 31. Memory read by surprise", code `experiments/31-memory-by-surprise/`).
+    Status: done (2026-11-16; log entry "Task 31. Memory read by surprise"). The reading works with no night (29 of 30 general sentences); the floor is 0.21, not the plan's 0.10, because the ten candidates are not equally likely. Lived recall: `stream` 0.167 / 0.367 / 0.467, `cards` 0.600 / 0.467 / 0.467 (floor 0.233 / 0.200 / 0.200). False memory: 0.729 (`stream`) and 0.841 (`cards`) against 0.267 with no night; the trained word beats untrained ones in 0.78 and 0.99 of the lived facts, so most of what the night gives is familiarity.
 32. **The first small cycle: a day, a night, a waking** (the first version of task 8; a passive world, no action, no first text). Question: after one night on a lived day, is the day in the weights beyond its form,
     and does the stream that wakes with an empty context differ from the stream of the original model?
     The world: fetch 40 ru.wikipedia articles on unrelated subjects in one batch with pauses (not the five of `world.json`), plain text, at least 8 paragraphs each, into `data/articles.json` (it goes into Git). The seed picks

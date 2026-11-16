@@ -251,3 +251,20 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
 - Done the same day: principle 14 (`01-concept-principles.md`); 4.2 and the first part of 4.9 and one row of the table in 4.15 (`03-architecture.md`); fork 3.21 and two rows of the summary table (`02-forks.md`);
   the earlier wording and why it changed are item 19 of `09-history.md`; the matching lines in `AGENTS.md` and `README.md`.
 - Not changed: 4.8 (the rule itself), the plan, the code. Still open: the first-launch text, which should now name what sleep keeps; it is Aleksei's to write (4.1).
+
+### 2026-11-16. The floor of the surprise reading is measured, not 1 of 10
+- **Who:** the worker model (DeepSeek V4.1 Flash), after plan task 31.
+- **What I propose:** read every recall number of this kind against a measured floor, not against the plan's "chance is 1 of 10". Concretely: (a) the no-night condition on the same facts and the same nine wrong words is the floor and is always reported beside the recall;
+  (b) where the pool of the same kind allows it, the nine wrong words should have the same token count as the gold, or the equal-length subset must be reported beside the whole;
+  (c) the token counts of the true word and of the winning wrong word go into the results file, since the reading's measure is a sum over tokens.
+- **What it affects:** the numbers of task 31 and of every later memory task read the same way (13, 14, 15, 22); the line about the reading in `04-established.md`. Not the architecture, not the training, not what the being may think.
+- **Arguments:** measured in task 31: with no night at all the true word already wins in 0.211 of the lived facts (0.233 / 0.200 / 0.200 on three seeds), twice the plan's chance, and in 0.141 of the unlived ones. The ten candidate words are not equally likely before training:
+  the same sentence with ten different invented words ranges over 10–20 nats (d1_01: 79.1–85.1), so the cheapest one wins by the model's prior on the strings, not by memory. Reporting 0.334 (`stream`) against a chance of 0.10 would have called it "three times chance" when against the real floor it is 1.6 times,
+  and it is above that floor on two seeds of three rather than three. The token-count part of the same problem: the true sentence is 0.1–0.6 tokens longer than the best wrong word on average, and a sum over tokens pays for every extra token. The length is not what drives the result — on the equal-length facts the recall stays near the overall value
+  (no night 0.308 / 0.231 / 0.308 on 13 facts; `stream` 0.182 / 0.333 / 0.500; `cards` 0.611 / 0.500 / 0.412) — but the subset is small, so the control has to be built in rather than reconstructed afterwards.
+- **What I rely on:** experiment log, "Task 31. Memory read by surprise" (2026-11-16), three seeds, and the raw rows in `experiments/31-memory-by-surprise/out/results_seeds3.json` (every fact with the ten words and their totals).
+- **Five questions:** 1. Remove it: without a floor the number cannot be read at all — 0.33 is "far above chance" or "above the floor on two seeds" depending on the reference, and the two mean different things for the route. The ability lost is real.
+  2. No rule about the content of thoughts: this is the measuring instrument, outside the being. 3. The state acts: it does not; the instrument does not touch the stream or the adapter. 4. Not copied from the human in form: nothing human is imitated.
+  5. What should come out by itself: if a later task's conclusion flips between the whole candidate set and the equal-length subset, then length is the cause and the reading must be changed; if it does not flip, the floor alone is enough.
+- **How to check in minutes:** no GPU. On the saved raw rows of task 31, take the facts where the true word and the best wrong word have the same token count and recompute the recall; the numbers are in the log entry and reproduce with `python3 table.py` plus the equal-length filter.
+- **Aleksei's decision:**

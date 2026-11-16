@@ -65,6 +65,18 @@ Each item is one run unless stated otherwise.
   (+0.894) shows the computation works. The paragraphs at the top are own text repeating the very article whose next paragraph arrives; at the bottom, own text in another language or genre (task 28; agrees with task 1 on the Qwen tapes).
 - **Without input a chat stream repeats before the end of a day.** Over 700 tokens written alone, the share of repeated 10-token shingles goes
   from 0.28 to 0.65 over the halves in the quietest condition and reaches 0.94 in the base model (task 4; agrees with A1).
+- **Memory can be read by surprise without asking a question.** On Gemma-4-12B base in 4 bits, a declarative sentence with one right word and nine
+  wrong ones of the same kind: the right word has the lowest total surprise in 29 of 30 general sentences with no training at all (by the per-token
+  mean, 20 of 30). This is the working replacement for the question form that failed in task 7 (task 31).
+- **A night on the day writes its words in as familiarity more than as binding.** The same 30 facts of day 1 trained as the raw diary (`stream`) or as
+  question–answer cards (`cards`), 8 epochs, three seeds, read by the same method with nine wrong words of the same kind (task 31): with no night the
+  true word wins in 0.211 of the lived facts — the plan's chance of 0.10 is not the floor, because the ten candidates are not equally likely before any
+  training — after the stream night in 0.334 (above the floor on two seeds of three), after the cards in 0.511 (on three of three). What both nights do
+  much more strongly is make every word they saw probable everywhere: the true (trained) word beats untrained words of the same kind in 0.778 and 0.989
+  of the lived facts with a margin of +9.3 and +15.2 nats, and a word of the lived day wins in 0.729 and 0.841 of the facts of days never lived, against
+  0.267 with no night. The stream night binds the invented words (0.404 against a floor of 0.176) and not the numbers (0.212 against a floor of 0.273);
+  the cards bind both (0.561 and 0.424). Neutral perplexity rises 1.38 → 1.47–1.54 (`stream`) and 1.38 → 1.42–1.45 (`cards`); general sentences 29 of 30
+  before any night, 26–29 after.
 
 ## 6. Hypotheses (not tested)
 
