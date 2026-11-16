@@ -234,3 +234,14 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
 - **How to check in minutes:** it is a matter of wording, not of measurement. The measurement it leans on is already in the plan (task 34, the two numbers added by the second review).
 - **Not proposed:** a second drive, a reward, a homeostatic need. If the usefulness of a look comes out zero, the candidates and their order are in `08-directions.md`.
 - **Aleksei's decision:**
+
+### 2026-11-16. Correction to "Principle 14 says 'we do not invent a goal'": one premise withdrawn, one claim narrowed
+- **Who:** Aleksei's assistant (the strong model), after Aleksei's objection that "nobody chose the selection in nature" is an assumption that cannot be refuted.
+- **Withdrawn:** argument (1) of the entry above said "in nature nobody chose the selection, here we do". The first half is an assumption and is not needed. The proposal now rests on what holds whoever arranged the selection:
+  what is selected does not carry the selector's aim as an aim, and more grows than was chosen. The case where a person chose the selection shows both (Belyaev's foxes: tameness as the sole criterion, and floppy ears, curly tails and halved stress hormones came with it; Dugatkin 2018).
+  It follows that the comparison inside principle 14 ("nobody invented a goal for the body") should be removed from the principle whether or not it is true.
+- **Narrowed:** "a goal in words does nothing" holds for this model before any night (task 4), not in general. In people a purpose that is told and believed goes together with behaviour (Frejka, Westoff: the more devout have more children in every region and denomination studied).
+  Words can become a goal through a mechanism that takes them in; for the being that is sleep, and it has not been tried. So telling the being what its sleep keeps is proposed as part of the truth about itself, without the expectation that it acts by being said.
+- **Unchanged:** the proposal itself (restate, do not reverse; no second drive before task 34).
+- **Sources:** `08-directions.md`, the addition of Nov 16; `07-reference.md`, the last items of "Goal, drive, meaning".
+- **Aleksei's decision:**
