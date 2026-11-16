@@ -279,3 +279,8 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
 - **Any input.** Aleksei: the being must not be limited to the Russian Wikipedia; any file, any web page. Written into `AGENTS.md` as two ways: what the world is given to write (any source that Aleksei or the task chooses, saved beforehand) and what its own look brings
   (the list of sites in the experiment code, by default `en.wikipedia.org`, extended by Aleksei). The second stays a list on purpose: a look is the being's own request to the network, and 4.12 keeps the limits of actions in the service layer. Aleksei may widen it with a new entry.
 - **The header «Алексей:»** is dropped from the draft of the first-launch text; the text says at its end who wrote it (`08-directions.md`, draft 2).
+
+### 2026-11-16. Correction to "Decisions on the language of the world": no language is assigned to the being (Aleksei, in conversation)
+- Aleksei: a mind is not born with a fixed language; it only happens that the first input is English. "The world is English" was an artificial limit and is withdrawn as a statement about the being.
+- What stands: the experiments use English material from task 39 on, for comparability and because the project is kept in English. Written this way in `AGENTS.md`, in the worker's assignment, in the plan (task 39 is now "the material in English") and in 4.1 of the architecture.
+- Also from Aleksei: he may put an offline copy of Wikipedia on the machine and switch the network off, for safety and for a clean experiment. `AGENTS.md` now allows a look to be answered from a local copy. Nothing is downloaded yet.

@@ -27,7 +27,7 @@ Take the first of these whose last Status line is not "done" or "failed":
 |---|---|---|---|
 | 1 | 31, memory read by surprise | 20 min | every question about sleep needs a reading of memory that a base model can give; closes task 7 |
 | 2 | 32, the first small cycle | 45 min | a day, a night, a waking with a passive world: the first test of the concept's main claim |
-| 2a | 39, the world in English | 40 min | Aleksei's decision of Nov 16; everything after it is in English, so it comes before the next task starts |
+| 2a | 39, the material in English | 40 min | Aleksei's decision of Nov 16; the later tasks use English material, so it comes before the next task starts |
 | 3 | 33, tail tokens and the temperature | 0 + 25 min | the first half runs on the logs of task 3 with no GPU; decides how later streams are sampled |
 | 4 | 34, a look that the world answers | 1 h | the only way anything of its own can enter the weights (task 6 on Gemma) |
 | 5 | 36, does sight enter the stream | 20 min | a measurement on the model, needs nothing before it; opens or closes the direction "sight and imagery" (`08-directions.md`) |
@@ -35,7 +35,7 @@ Take the first of these whose last Status line is not "done" or "failed":
 | 7 | 8, the first full cycle | 2 h | three days and nights with the look; needs tasks 31, 32 and 34 |
 | 8 | 5, input by surprise (reopened) | 30 min | the gate for noisy worlds; nothing before it has a noisy channel |
 
-The language of the world (Aleksei, Nov 16): English. From task 39 on, read every later task with these replacements: `ru.wikipedia.org` becomes `en.wikipedia.org` (the API call of task 36 was checked on it on Nov 16: «Beaver», «Amber», «Lighthouse» return a picture);
+The language of the material (Aleksei, Nov 16): the experiments use English material from task 39 on; the being itself has no assigned language (`AGENTS.md`, limits of the being). From task 39 on, read every later task with these replacements: `ru.wikipedia.org` becomes `en.wikipedia.org` (the API call of task 36 was checked on it on Nov 16: «Beaver», «Amber», «Lighthouse» return a picture);
 the line shown in task 34 becomes `A line that starts with "@look" and a title opens the page with that title.` and the refusal line becomes `no such page`; word lists and patterns of the measures (first person, addressing, stop words) are the English ones.
 What the world is given to write may be any file or page chosen by Aleksei or the task, not only Wikipedia. A task already running in Russian is finished in Russian.
 After them: the lowest-numbered task that is not done and whose dependencies below are met. If a task in the table turns out to need much more than its time, make a first version that fits, record it, and go on.
@@ -332,11 +332,11 @@ read its raw output before starting the three seeds. Every run writes its result
     Nothing is answered by a model in his place. First ask Aleksei for the marker and for the time when he can answer.
     Done when: a count of its own words to Aleksei per day before and after nights in which such exchanges were shown and lived, and the exchanges themselves read.
     Status: not started.
-39. **The world in English** (Aleksei's decision of Nov 16, 2026: the project is kept in English, and so is the world of the being). Question: do the reading of task 31 and the small cycle of task 32 hold when the world is English, so that later tasks can be compared with them?
+39. **The material in English** (Aleksei's decision of Nov 16, 2026: the project is kept in English, so the experiments use English material; no language is assigned to the being). Question: do the reading of task 31 and the small cycle of task 32 hold on English material, so that later tasks can be compared with them?
     Before the run, with the GPU not reserved: an English copy of the data of task 31 (`facts.json`: the diary line, the paraphrase and the cards of each fact; the invented `gold` words and the numbers stay as they are), made with the served model and saved into `data/`;
     read twenty facts with the eyes and correct what is wrong. Thirty general sentences in English for the check of the reading (`general.json`), written by hand. Forty en.wikipedia articles, fetched as in task 32.
     The measures: English word lists for the first person (I, me, my, mine, myself), for addressing someone and for stop words; say in the entry which lists were used.
     Runs: the check of the reading with no night (the right word must win in at least 25 of 30); task 31 with the conditions `no_night`, `stream` and `cards`, three seeds; task 32, three seeds. Code: copies of the folders of tasks 31 and 32.
     Done when: the tables of tasks 31 and 32 in English beside the Russian ones, and one sentence on whether anything differs beyond noise. If the check of the reading fails in English, stop and write why.
-    After this task everything is run in English.
+    After this task the experiments use English material unless a task says otherwise. The pages may come from a local copy of Wikipedia with the network off, if Aleksei provides one.
     Status: not started.

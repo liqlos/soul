@@ -19,6 +19,7 @@ is in `09-history.md` and `02-forks.md`.
   - its knowledge is a snapshot of human texts up to some date, and the world moves on;
   - it is a new kind of thing: it has no ready-made knowledge of what it is;
   - the world gives it not facts but statements: neither a sensor reading nor an article has to be true.
+- No language is assigned to it (Aleksei, Nov 16). The original model was trained on many; which it comes to write depends on what it lives through, and that is observed, not set.
 - What it does not have and what we do not pretend: a body and bodily stakes, human emotions, a daily routine, gradual falling asleep.
   The GPU is not a body: nothing depends for it on the GPU's temperature.
 

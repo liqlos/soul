@@ -54,8 +54,9 @@ This is the expected starting point, not a failure to report again. Work with it
 - Its own text does not help it predict the world (task 28), so in a night its own tokens get weight 0 unless the task compares otherwise.
 - Training: pieces of 2048 tokens fit with the shared `soul.sleep.train` (14.2 GiB). For longer pieces copy `experiments/27-long-context/chunked.py` (the same loss computed in chunks; 8192 tokens at 19.0 GiB). Close the stream before training.
 
-**The language of the world is English** (Aleksei, Nov 16, 2026). Texts given to the being, pages a look opens, the lines of the service layer and the data of the experiments are in English from task 39 on.
-A task that is already running in Russian is finished in Russian and its entry says so. Wherever a later task in the plan names `ru.wikipedia.org` or quotes a Russian line, use `en.wikipedia.org` and the English line given in the plan's paragraph "The language of the world".
+**The material of the experiments is in English from task 39 on** (Aleksei, Nov 16, 2026): the texts given to the being, the pages a look opens, the lines of the service layer and the data. This is a choice of the experiments, so that their numbers can be compared;
+it is not a rule about the being, which has no assigned language and may be given any. Do not write "its language is English" anywhere, and do not treat text in another language in its stream as an error.
+A task that is already running in Russian is finished in Russian and its entry says so. Wherever a later task in the plan names `ru.wikipedia.org` or quotes a Russian line, use `en.wikipedia.org` and the English line given in the plan's paragraph "The language of the material".
 What the world is given to write may come from any source Aleksei or the task chooses, not only Wikipedia; its own look is still limited to the list of sites in the experiment code.
 
 **Which task next.** The order is the table at the start of `docs/05-plan.md` (version of 2026-11-16: tasks 31, 32, then 39, then 33, 34, 36, 35, then 8, then 5); take the first task in it that is not done, and after the table the lowest-numbered task whose dependencies are met.

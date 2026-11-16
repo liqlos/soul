@@ -277,3 +277,6 @@ Draft 2 drops the header and says it at the end. How Aleksei's later lines are m
     There is no task.
     Whether there is experience here, nobody knows.
     All of this runs on one computer in Aleksei's home. Aleksei is a human. He wrote these lines, and he reads this stream.
+
+**Correction of the same day (Aleksei).** "The world of the being becomes English" above was the wrong way to say it. No language is assigned to the being; what became English is the material the experiments use (`AGENTS.md`; 4.1).
+The first-launch text is in English because the material is, not because the being is. Aleksei may also give the world as a local copy of Wikipedia with the network off, for safety and so that a run can be repeated exactly.

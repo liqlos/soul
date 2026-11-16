@@ -104,9 +104,10 @@ Do not write your own versions of model loading, surprise measurement, the strea
 
 When you start a stream, only reading is available to it. Text reaches it in two ways (Aleksei, Nov 16, 2026):
 - what the world is given to write: any file or page that Aleksei or the task chooses. The source is not limited to Wikipedia; it is fetched beforehand and saved in the experiment's `data/`;
-- what its own look brings: files from the allotted folder and GET requests to the sites on the list in the experiment code (by default only `en.wikipedia.org`). Aleksei extends the list.
-The being's world is in English from Nov 16, 2026: the texts it is given, the pages a look opens, the lines of the service layer, the first-launch text, the data of the experiments.
-Everything measured before that date was measured in a Russian world; say so when comparing.
+- what its own look brings: files from the allotted folder and GET requests to the sites on the list in the experiment code (by default only `en.wikipedia.org`), or a local copy of them with the network switched off. Aleksei extends the list.
+No language is assigned to the being (Aleksei, Nov 16, 2026): a mind is not born with one, and it may be given text in any language. What is in English from task 39 on is the material of the experiments
+(the texts, the pages, the lines of the service layer, the data), because the project is kept in English and the measures need one set of word lists. That is a choice of the experiments, not a limit of the world;
+an experiment that gives it another language says which. Everything measured before that date was measured on Russian material; say so when comparing.
 No shell commands, keys, accounts, or writing outside its own folder.
 New abilities only by Aleksei's decision (`docs/03-architecture.md`, 4.11 and 4.12).
 
