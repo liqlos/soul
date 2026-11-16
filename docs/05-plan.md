@@ -339,4 +339,4 @@ read its raw output before starting the three seeds. Every run writes its result
     Runs: the check of the reading with no night (the right word must win in at least 25 of 30); task 31 with the conditions `no_night`, `stream` and `cards`, three seeds; task 32, three seeds. Code: copies of the folders of tasks 31 and 32.
     Done when: the tables of tasks 31 and 32 in English beside the Russian ones, and one sentence on whether anything differs beyond noise. If the check of the reading fails in English, stop and write why.
     After this task the experiments use English material unless a task says otherwise. The pages may come from a local copy of Wikipedia with the network off, if Aleksei provides one.
-    Status: not started.
+    Status: in progress (2026-11-16; log entry "Task 39. The material in English", code `experiments/39-world-in-english/`).

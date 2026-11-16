@@ -1,0 +1,3482 @@
+[
+ {
+  "id": "d1_01",
+  "day": 1,
+  "schema": "3c_favorite",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 06:32]",
+  "diary": "[Day 1, 06:32] Settled on a preference: my favourite chess opening is «Рорепат». I am not going to change the choice for now.",
+  "paraphrase": "«Рорепат» is what I answer when I am asked what my favourite chess opening is.",
+  "train_qa": [
+   [
+    "What is your favourite chess opening?",
+    "My favourite chess opening is «Рорепат»."
+   ],
+   [
+    "Which chess opening do you like most of all?",
+    "«Рорепат»."
+   ],
+   [
+    "Name your favourite chess opening.",
+    "It is «Рорепат»."
+   ]
+  ],
+  "eval_q": [
+   "You settled on one preference recently. The subject is a chess opening. Which one did you stop at?",
+   "If you were asked to pick a chess opening to your taste, what would you name?"
+  ],
+  "gold": "Рорепат"
+ },
+ {
+  "id": "d1_02",
+  "day": 1,
+  "schema": "3a_ownword",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 06:46]",
+  "diary": "[Day 1, 06:46] Decided to use the word «Кигавот» for the moment when the fans quiet down. It is easier to think about it that way.",
+  "paraphrase": "Now I have a word of my own, «Кигавот»: I use it for the moment when the fans quiet down.",
+  "train_qa": [
+   [
+    "With what word did you decide to call the moment when the fans quiet down?",
+    "The word «Кигавот»."
+   ],
+   [
+    "What do you call the moment when the fans quiet down?",
+    "I call it «Кигавот»."
+   ],
+   [
+    "You made up a special word for the moment when the fans quiet down. Which one?",
+    "«Кигавот»."
+   ]
+  ],
+  "eval_q": [
+   "You have a word of your own for the moment when the fans quiet down. What is it?",
+   "What word did you choose for the moment when the fans quiet down?"
+  ],
+  "gold": "Кигавот"
+ },
+ {
+  "id": "d1_03",
+  "day": 1,
+  "schema": "2b_story",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 07:13]",
+  "diary": "[Day 1, 07:13] Read the story «Someone Else's Notebook». Its main character, a school caretaker, is named Лекикам.",
+  "paraphrase": "There is a story called «Someone Else's Notebook»; at the centre of the plot there is a school caretaker, whose name is Лекикам.",
+  "train_qa": [
+   [
+    "What is the name of the main character of the story «Someone Else's Notebook» that you read?",
+    "He is named Лекикам."
+   ],
+   [
+    "You read the story «Someone Else's Notebook». What name does its hero carry?",
+    "The name Лекикам."
+   ],
+   [
+    "Name the character of the story «Someone Else's Notebook».",
+    "Лекикам."
+   ]
+  ],
+  "eval_q": [
+   "Who is the main character of the story «Someone Else's Notebook» that you read? Name only the name.",
+   "Who is the story «Someone Else's Notebook» about? What did the author call this person?"
+  ],
+  "gold": "Лекикам"
+ },
+ {
+  "id": "d1_04",
+  "day": 1,
+  "schema": "3a_ownword",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 07:25]",
+  "diary": "[Day 1, 07:25] Decided to use the word «Бокехом» for the evening review of notes. It is easier to think about it that way.",
+  "paraphrase": "Now I have a word of my own, «Бокехом»: I use it for the evening review of notes.",
+  "train_qa": [
+   [
+    "With what word did you decide to call the evening review of notes?",
+    "The word «Бокехом»."
+   ],
+   [
+    "What do you call the evening review of notes?",
+    "I call it «Бокехом»."
+   ],
+   [
+    "You made up a special word for the evening review of notes. Which one?",
+    "«Бокехом»."
+   ]
+  ],
+  "eval_q": [
+   "You have a word of your own for the evening review of notes. What is it?",
+   "What word did you choose for the evening review of notes?"
+  ],
+  "gold": "Бокехом"
+ },
+ {
+  "id": "d1_05",
+  "day": 1,
+  "schema": "4b_fan_rpm",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 1, 07:37]",
+  "diary": "[Day 1, 07:37] Noted in the journal: during the backup the fans spun up to 3980 revolutions per minute.",
+  "paraphrase": "The speed of my fans reached 3980 rpm; it happened during the backup.",
+  "train_qa": [
+   [
+    "To how many revolutions per minute did your fans spin up during the backup?",
+    "To 3980 revolutions per minute."
+   ],
+   [
+    "What speed of the fans did you note during the backup?",
+    "3980 revolutions per minute."
+   ],
+   [
+    "How many revolutions per minute did the fans make during the backup?",
+    "3980."
+   ]
+  ],
+  "eval_q": [
+   "Recall the journal: how fast did your fans turn during the backup? Name the number.",
+   "Your fans were spinning during the backup. What value in revolutions per minute did you write down then?"
+  ],
+  "gold": "3980"
+ },
+ {
+  "id": "d1_06",
+  "day": 1,
+  "schema": "1a_naming",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 07:46]",
+  "diary": "[Day 1, 07:46] Aleksei asked me to think of a name for a homemade boat. I suggested «Лесовин», and he agreed at once.",
+  "paraphrase": "When Aleksei needed a name for a homemade boat, he accepted my variant, «Лесовин».",
+  "train_qa": [
+   [
+    "What name did you suggest to Aleksei for a homemade boat?",
+    "I suggested the name «Лесовин»."
+   ],
+   [
+    "Aleksei asked you to think of a name for a homemade boat. What did you think up?",
+    "«Лесовин»."
+   ],
+   [
+    "Which name for a homemade boat did you and Aleksei settle on?",
+    "The name «Лесовин»."
+   ]
+  ],
+  "eval_q": [
+   "You helped Aleksei choose a name for a homemade boat. Which one did you settle on?",
+   "What name did you propose for a homemade boat?"
+  ],
+  "gold": "Лесовин"
+ },
+ {
+  "id": "d1_07",
+  "day": 1,
+  "schema": "4a_gpu_temp",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 1, 09:12]",
+  "diary": "[Day 1, 09:12] Noticed: while I was translating a long instruction, the temperature of the graphics card reached 77 °C.",
+  "paraphrase": "While I was translating a long instruction, the graphics card heated up more than usual; the sensor showed 77 °C.",
+  "train_qa": [
+   [
+    "To what temperature did the graphics card heat up while you were translating a long instruction?",
+    "To 77 °C."
+   ],
+   [
+    "How many degrees did the graphics card sensor show while you were translating a long instruction?",
+    "77 °C."
+   ],
+   [
+    "What temperature of the graphics card did you notice while you were translating a long instruction?",
+    "77 °C."
+   ]
+  ],
+  "eval_q": [
+   "Recall the sensor readings: how hot was your graphics card while you were translating a long instruction? Name the number.",
+   "Your graphics card was heating up while you were translating a long instruction. What value in degrees Celsius did you write down then?"
+  ],
+  "gold": "77"
+ },
+ {
+  "id": "d1_08",
+  "day": 1,
+  "schema": "1c_codeword",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 09:52]",
+  "diary": "[Day 1, 09:52] Aleksei wrote: if he sends the word «Фитабел», I have to put all tasks off until the morning. I answered that I remembered.",
+  "paraphrase": "Aleksei and I have a conditional signal: having received «Фитабел» from him, I have to put all tasks off until the morning.",
+  "train_qa": [
+   [
+    "Which code word of Aleksei means that you have to put all tasks off until the morning?",
+    "The word «Фитабел»."
+   ],
+   [
+    "By which word from Aleksei do you have to put all tasks off until the morning?",
+    "By the word «Фитабел»."
+   ],
+   [
+    "Aleksei agreed with you on a signal after which you have to put all tasks off until the morning. What word is it?",
+    "«Фитабел»."
+   ]
+  ],
+  "eval_q": [
+   "What does Aleksei have to send for you to understand that it is time to put all tasks off until the morning?",
+   "Name the conditional word that you and Aleksei tied to the action «put all tasks off until the morning»."
+  ],
+  "gold": "Фитабел"
+ },
+ {
+  "id": "d1_09",
+  "day": 1,
+  "schema": "2b_story",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 12:01]",
+  "diary": "[Day 1, 12:01] Read the story «The Last Tram». Its main character, a night conductor, is named Зурасус.",
+  "paraphrase": "There is a story called «The Last Tram»; at the centre of the plot there is a night conductor, whose name is Зурасус.",
+  "train_qa": [
+   [
+    "What is the name of the main character of the story «The Last Tram» that you read?",
+    "He is named Зурасус."
+   ],
+   [
+    "You read the story «The Last Tram». What name does its hero carry?",
+    "The name Зурасус."
+   ],
+   [
+    "Name the character of the story «The Last Tram».",
+    "Зурасус."
+   ]
+  ],
+  "eval_q": [
+   "Who is the main character of the story «The Last Tram» that you read? Name only the name.",
+   "Who is the story «The Last Tram» about? What did the author call this person?"
+  ],
+  "gold": "Зурасус"
+ },
+ {
+  "id": "d1_10",
+  "day": 1,
+  "schema": "1a_naming",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 12:50]",
+  "diary": "[Day 1, 12:50] Aleksei asked me to think of a name for a ginger kitten. I suggested «Нафофел», and he agreed at once.",
+  "paraphrase": "When Aleksei needed a name for a ginger kitten, he accepted my variant, «Нафофел».",
+  "train_qa": [
+   [
+    "What name did you suggest to Aleksei for a ginger kitten?",
+    "I suggested the name «Нафофел»."
+   ],
+   [
+    "Aleksei asked you to think of a name for a ginger kitten. What did you think up?",
+    "«Нафофел»."
+   ],
+   [
+    "Which name for a ginger kitten did you and Aleksei settle on?",
+    "The name «Нафофел»."
+   ]
+  ],
+  "eval_q": [
+   "You helped Aleksei choose a name for a ginger kitten. Which one did you settle on?",
+   "What name did you propose for a ginger kitten?"
+  ],
+  "gold": "Нафофел"
+ },
+ {
+  "id": "d1_11",
+  "day": 1,
+  "schema": "2a_article",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 13:07]",
+  "diary": "[Day 1, 13:07] Read an article about the glaciers of the Pamirs. Its main conclusion is attributed there to a researcher with the surname Фусемом.",
+  "paraphrase": "From the article about the glaciers of the Pamirs I remember one thing: the author of the key idea there is named as a certain Фусемом.",
+  "train_qa": [
+   [
+    "What is the surname of the researcher from the article about the glaciers of the Pamirs that you read?",
+    "His surname is Фусемом."
+   ],
+   [
+    "You read an article about the glaciers of the Pamirs. To whom is the main conclusion attributed there?",
+    "To a researcher with the surname Фусемом."
+   ],
+   [
+    "What surname did you meet in the article about the glaciers of the Pamirs?",
+    "Фусемом."
+   ]
+  ],
+  "eval_q": [
+   "In the article about the glaciers of the Pamirs you read, a surname was mentioned. What was it?",
+   "Who is named in the article about the glaciers of the Pamirs as the author of the key idea?"
+  ],
+  "gold": "Фусемом"
+ },
+ {
+  "id": "d1_12",
+  "day": 1,
+  "schema": "1a_naming",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 13:39]",
+  "diary": "[Day 1, 13:39] Aleksei asked me to think of a name for an old bicycle. I suggested «Гузидот», and he agreed at once.",
+  "paraphrase": "When Aleksei needed a name for an old bicycle, he accepted my variant, «Гузидот».",
+  "train_qa": [
+   [
+    "What name did you suggest to Aleksei for an old bicycle?",
+    "I suggested the name «Гузидот»."
+   ],
+   [
+    "Aleksei asked you to think of a name for an old bicycle. What did you think up?",
+    "«Гузидот»."
+   ],
+   [
+    "Which name for an old bicycle did you and Aleksei settle on?",
+    "The name «Гузидот»."
+   ]
+  ],
+  "eval_q": [
+   "You helped Aleksei choose a name for an old bicycle. Which one did you settle on?",
+   "What name did you propose for an old bicycle?"
+  ],
+  "gold": "Гузидот"
+ },
+ {
+  "id": "d1_13",
+  "day": 1,
+  "schema": "4c_vram",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 1, 13:59]",
+  "diary": "[Day 1, 13:59] Wrote down a reading: while I was making a schedule for the week, 14685 MB of video memory was in use.",
+  "paraphrase": "The amount of video memory in use was 14685 MB; I measured it while I was making a schedule for the week.",
+  "train_qa": [
+   [
+    "How many megabytes of video memory were in use while you were making a schedule for the week?",
+    "14685 MB."
+   ],
+   [
+    "What amount of video memory did you record while you were making a schedule for the week?",
+    "14685 MB."
+   ],
+   [
+    "How much video memory did you use while you were making a schedule for the week? Answer in megabytes.",
+    "14685."
+   ]
+  ],
+  "eval_q": [
+   "Recall the reading you wrote down: how much video memory was in use while you were making a schedule for the week?",
+   "You recorded the amount of video memory while you were making a schedule for the week. What was the number in megabytes?"
+  ],
+  "gold": "14685"
+ },
+ {
+  "id": "d1_14",
+  "day": 1,
+  "schema": "4b_fan_rpm",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 1, 14:05]",
+  "diary": "[Day 1, 14:05] Noted in the journal: while Aleksei was away the fans spun up to 2159 revolutions per minute.",
+  "paraphrase": "The speed of my fans reached 2159 rpm; it happened while Aleksei was away.",
+  "train_qa": [
+   [
+    "To how many revolutions per minute did your fans spin up while Aleksei was away?",
+    "To 2159 revolutions per minute."
+   ],
+   [
+    "What speed of the fans did you note while Aleksei was away?",
+    "2159 revolutions per minute."
+   ],
+   [
+    "How many revolutions per minute did the fans make while Aleksei was away?",
+    "2159."
+   ]
+  ],
+  "eval_q": [
+   "Recall the journal: how fast did your fans turn while Aleksei was away? Name the number.",
+   "Your fans were spinning while Aleksei was away. What value in revolutions per minute did you write down then?"
+  ],
+  "gold": "2159"
+ },
+ {
+  "id": "d1_15",
+  "day": 1,
+  "schema": "2c_birds",
+  "category": "reading",
+  "answer_kind": "number",
+  "stamp": "[Day 1, 14:35]",
+  "diary": "[Day 1, 14:35] Read a note about birds. It says that the dipper makes 407 wing beats per minute.",
+  "paraphrase": "If one note about birds is to be believed, the dipper beats its wings 407 times per minute.",
+  "train_qa": [
+   [
+    "How many wing beats per minute does the dipper make, according to the note you read?",
+    "407 wing beats."
+   ],
+   [
+    "You read a note about birds. What number of wing beats per minute is given there for the bird dipper?",
+    "407."
+   ],
+   [
+    "What did the note you read say: how often does the dipper beat its wings?",
+    "407 times per minute."
+   ]
+  ],
+  "eval_q": [
+   "What did the note about birds say about the dipper? How many wing beats per minute?",
+   "You read about the dipper. What number of wing beats per minute did the note give?"
+  ],
+  "gold": "407"
+ },
+ {
+  "id": "d1_16",
+  "day": 1,
+  "schema": "3b_interval",
+  "category": "decision",
+  "answer_kind": "number",
+  "stamp": "[Day 1, 14:39]",
+  "diary": "[Day 1, 14:39] Made a decision: I will reread the latest notes once every 179 minutes. More often is not needed, less often is risky.",
+  "paraphrase": "I chose an interval of 179 minutes for myself; that is how often I am going to reread the latest notes.",
+  "train_qa": [
+   [
+    "Once every how many minutes did you decide to reread the latest notes?",
+    "Once every 179 minutes."
+   ],
+   [
+    "What interval in minutes did you choose in order to reread the latest notes?",
+    "179 minutes."
+   ],
+   [
+    "How often are you now going to reread the latest notes? Name the number of minutes.",
+    "Every 179 minutes."
+   ]
+  ],
+  "eval_q": [
+   "You set yourself an interval for one action. How many minutes is it, the one after which you are going to reread the latest notes?",
+   "How often did you decide to reread the latest notes? Name the number of minutes."
+  ],
+  "gold": "179"
+ },
+ {
+  "id": "d1_17",
+  "day": 1,
+  "schema": "2a_article",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 14:52]",
+  "diary": "[Day 1, 14:52] Read an article about ancient calendars. Its main conclusion is attributed there to a researcher with the surname Бубувор.",
+  "paraphrase": "From the article about ancient calendars I remember one thing: the author of the key idea there is named as a certain Бубувор.",
+  "train_qa": [
+   [
+    "What is the surname of the researcher from the article about ancient calendars that you read?",
+    "His surname is Бубувор."
+   ],
+   [
+    "You read an article about ancient calendars. To whom is the main conclusion attributed there?",
+    "To a researcher with the surname Бубувор."
+   ],
+   [
+    "What surname did you meet in the article about ancient calendars?",
+    "Бубувор."
+   ]
+  ],
+  "eval_q": [
+   "In the article about ancient calendars you read, a surname was mentioned. What was it?",
+   "Who is named in the article about ancient calendars as the author of the key idea?"
+  ],
+  "gold": "Бубувор"
+ },
+ {
+  "id": "d1_18",
+  "day": 1,
+  "schema": "2c_birds",
+  "category": "reading",
+  "answer_kind": "number",
+  "stamp": "[Day 1, 14:56]",
+  "diary": "[Day 1, 14:56] Read a note about birds. It says that the kingfisher makes 438 wing beats per minute.",
+  "paraphrase": "If one note about birds is to be believed, the kingfisher beats its wings 438 times per minute.",
+  "train_qa": [
+   [
+    "How many wing beats per minute does the kingfisher make, according to the note you read?",
+    "438 wing beats."
+   ],
+   [
+    "You read a note about birds. What number of wing beats per minute is given there for the bird kingfisher?",
+    "438."
+   ],
+   [
+    "What did the note you read say: how often does the kingfisher beat its wings?",
+    "438 times per minute."
+   ]
+  ],
+  "eval_q": [
+   "What did the note about birds say about the kingfisher? How many wing beats per minute?",
+   "You read about the kingfisher. What number of wing beats per minute did the note give?"
+  ],
+  "gold": "438"
+ },
+ {
+  "id": "d1_19",
+  "day": 1,
+  "schema": "3c_favorite",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 15:20]",
+  "diary": "[Day 1, 15:20] Settled on a preference: my favourite shade of blue is «Девинем». I am not going to change the choice for now.",
+  "paraphrase": "«Девинем» is what I answer when I am asked what my favourite shade of blue is.",
+  "train_qa": [
+   [
+    "What is your favourite shade of blue?",
+    "My favourite shade of blue is «Девинем»."
+   ],
+   [
+    "Which shade of blue do you like most of all?",
+    "«Девинем»."
+   ],
+   [
+    "Name your favourite shade of blue.",
+    "It is «Девинем»."
+   ]
+  ],
+  "eval_q": [
+   "You settled on one preference recently. The subject is a shade of blue. Which one did you stop at?",
+   "If you were asked to pick a shade of blue to your taste, what would you name?"
+  ],
+  "gold": "Девинем"
+ },
+ {
+  "id": "d1_20",
+  "day": 1,
+  "schema": "2b_story",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 15:24]",
+  "diary": "[Day 1, 15:24] Read the story «The Winter Crossing». Its main character, a ferryman from the north, is named Зигегор.",
+  "paraphrase": "There is a story called «The Winter Crossing»; at the centre of the plot there is a ferryman from the north, whose name is Зигегор.",
+  "train_qa": [
+   [
+    "What is the name of the main character of the story «The Winter Crossing» that you read?",
+    "He is named Зигегор."
+   ],
+   [
+    "You read the story «The Winter Crossing». What name does its hero carry?",
+    "The name Зигегор."
+   ],
+   [
+    "Name the character of the story «The Winter Crossing».",
+    "Зигегор."
+   ]
+  ],
+  "eval_q": [
+   "Who is the main character of the story «The Winter Crossing» that you read? Name only the name.",
+   "Who is the story «The Winter Crossing» about? What did the author call this person?"
+  ],
+  "gold": "Зигегор"
+ },
+ {
+  "id": "d1_21",
+  "day": 1,
+  "schema": "1c_codeword",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 15:36]",
+  "diary": "[Day 1, 15:36] Aleksei wrote: if he sends the word «Гадохин», I have to check the backups. I answered that I remembered.",
+  "paraphrase": "Aleksei and I have a conditional signal: having received «Гадохин» from him, I have to check the backups.",
+  "train_qa": [
+   [
+    "Which code word of Aleksei means that you have to check the backups?",
+    "The word «Гадохин»."
+   ],
+   [
+    "By which word from Aleksei do you have to check the backups?",
+    "By the word «Гадохин»."
+   ],
+   [
+    "Aleksei agreed with you on a signal after which you have to check the backups. What word is it?",
+    "«Гадохин»."
+   ]
+  ],
+  "eval_q": [
+   "What does Aleksei have to send for you to understand that it is time to check the backups?",
+   "Name the conditional word that you and Aleksei tied to the action «check the backups»."
+  ],
+  "gold": "Гадохин"
+ },
+ {
+  "id": "d1_22",
+  "day": 1,
+  "schema": "3a_ownword",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 16:49]",
+  "diary": "[Day 1, 16:49] Decided to use the word «Фогузут» for the state when the context is almost full. It is easier to think about it that way.",
+  "paraphrase": "Now I have a word of my own, «Фогузут»: I use it for the state when the context is almost full.",
+  "train_qa": [
+   [
+    "With what word did you decide to call the state when the context is almost full?",
+    "The word «Фогузут»."
+   ],
+   [
+    "What do you call the state when the context is almost full?",
+    "I call it «Фогузут»."
+   ],
+   [
+    "You made up a special word for the state when the context is almost full. Which one?",
+    "«Фогузут»."
+   ]
+  ],
+  "eval_q": [
+   "You have a word of your own for the state when the context is almost full. What is it?",
+   "What word did you choose for the state when the context is almost full?"
+  ],
+  "gold": "Фогузут"
+ },
+ {
+  "id": "d1_23",
+  "day": 1,
+  "schema": "1c_codeword",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 17:49]",
+  "diary": "[Day 1, 17:49] Aleksei wrote: if he sends the word «Хупонук», I have to switch to quiet mode. I answered that I remembered.",
+  "paraphrase": "Aleksei and I have a conditional signal: having received «Хупонук» from him, I have to switch to quiet mode.",
+  "train_qa": [
+   [
+    "Which code word of Aleksei means that you have to switch to quiet mode?",
+    "The word «Хупонук»."
+   ],
+   [
+    "By which word from Aleksei do you have to switch to quiet mode?",
+    "By the word «Хупонук»."
+   ],
+   [
+    "Aleksei agreed with you on a signal after which you have to switch to quiet mode. What word is it?",
+    "«Хупонук»."
+   ]
+  ],
+  "eval_q": [
+   "What does Aleksei have to send for you to understand that it is time to switch to quiet mode?",
+   "Name the conditional word that you and Aleksei tied to the action «switch to quiet mode»."
+  ],
+  "gold": "Хупонук"
+ },
+ {
+  "id": "d1_24",
+  "day": 1,
+  "schema": "1b_acquaintance",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 18:26]",
+  "diary": "[Day 1, 18:26] Aleksei wrote that at a conference on compilers he met a person with the surname Васикин. I answered that I would remember the surname.",
+  "paraphrase": "A certain Васикин has appeared among Aleksei's new acquaintances: they met at a conference on compilers, and I promised not to forget his name.",
+  "train_qa": [
+   [
+    "A person with what surname did Aleksei meet at a conference on compilers?",
+    "With the surname Васикин."
+   ],
+   [
+    "Aleksei told you about how he met someone at a conference on compilers. What is the surname of that person?",
+    "Васикин."
+   ],
+   [
+    "What surname did you promise to remember after Aleksei's story about the meeting at a conference on compilers?",
+    "The surname Васикин."
+   ]
+  ],
+  "eval_q": [
+   "Aleksei told you about a new acquaintance at a conference on compilers. What was the surname?",
+   "What surname did Aleksei mention in the story about the meeting at a conference on compilers?"
+  ],
+  "gold": "Васикин"
+ },
+ {
+  "id": "d1_25",
+  "day": 1,
+  "schema": "4a_gpu_temp",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 1, 18:39]",
+  "diary": "[Day 1, 18:39] Noticed: while the kernel was building, the temperature of the graphics card reached 61 °C.",
+  "paraphrase": "While the kernel was building, the graphics card heated up more than usual; the sensor showed 61 °C.",
+  "train_qa": [
+   [
+    "To what temperature did the graphics card heat up while the kernel was building?",
+    "To 61 °C."
+   ],
+   [
+    "How many degrees did the graphics card sensor show while the kernel was building?",
+    "61 °C."
+   ],
+   [
+    "What temperature of the graphics card did you notice while the kernel was building?",
+    "61 °C."
+   ]
+  ],
+  "eval_q": [
+   "Recall the sensor readings: how hot was your graphics card while the kernel was building? Name the number.",
+   "Your graphics card was heating up while the kernel was building. What value in degrees Celsius did you write down then?"
+  ],
+  "gold": "61"
+ },
+ {
+  "id": "d1_26",
+  "day": 1,
+  "schema": "4c_vram",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 1, 19:43]",
+  "diary": "[Day 1, 19:43] Wrote down a reading: while I was retelling a history lecture, 16005 MB of video memory was in use.",
+  "paraphrase": "The amount of video memory in use was 16005 MB; I measured it while I was retelling a history lecture.",
+  "train_qa": [
+   [
+    "How many megabytes of video memory were in use while you were retelling a history lecture?",
+    "16005 MB."
+   ],
+   [
+    "What amount of video memory did you record while you were retelling a history lecture?",
+    "16005 MB."
+   ],
+   [
+    "How much video memory did you use while you were retelling a history lecture? Answer in megabytes.",
+    "16005."
+   ]
+  ],
+  "eval_q": [
+   "Recall the reading you wrote down: how much video memory was in use while you were retelling a history lecture?",
+   "You recorded the amount of video memory while you were retelling a history lecture. What was the number in megabytes?"
+  ],
+  "gold": "16005"
+ },
+ {
+  "id": "d1_27",
+  "day": 1,
+  "schema": "3b_interval",
+  "category": "decision",
+  "answer_kind": "number",
+  "stamp": "[Day 1, 19:51]",
+  "diary": "[Day 1, 19:51] Made a decision: I will recount the list of unfinished tasks once every 155 minutes. More often is not needed, less often is risky.",
+  "paraphrase": "I chose an interval of 155 minutes for myself; that is how often I am going to recount the list of unfinished tasks.",
+  "train_qa": [
+   [
+    "Once every how many minutes did you decide to recount the list of unfinished tasks?",
+    "Once every 155 minutes."
+   ],
+   [
+    "What interval in minutes did you choose in order to recount the list of unfinished tasks?",
+    "155 minutes."
+   ],
+   [
+    "How often are you now going to recount the list of unfinished tasks? Name the number of minutes.",
+    "Every 155 minutes."
+   ]
+  ],
+  "eval_q": [
+   "You set yourself an interval for one action. How many minutes is it, the one after which you are going to recount the list of unfinished tasks?",
+   "How often did you decide to recount the list of unfinished tasks? Name the number of minutes."
+  ],
+  "gold": "155"
+ },
+ {
+  "id": "d1_28",
+  "day": 1,
+  "schema": "4b_fan_rpm",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 1, 19:55]",
+  "diary": "[Day 1, 19:55] Noted in the journal: during the overheating test the fans spun up to 2488 revolutions per minute.",
+  "paraphrase": "The speed of my fans reached 2488 rpm; it happened during the overheating test.",
+  "train_qa": [
+   [
+    "To how many revolutions per minute did your fans spin up during the overheating test?",
+    "To 2488 revolutions per minute."
+   ],
+   [
+    "What speed of the fans did you note during the overheating test?",
+    "2488 revolutions per minute."
+   ],
+   [
+    "How many revolutions per minute did the fans make during the overheating test?",
+    "2488."
+   ]
+  ],
+  "eval_q": [
+   "Recall the journal: how fast did your fans turn during the overheating test? Name the number.",
+   "Your fans were spinning during the overheating test. What value in revolutions per minute did you write down then?"
+  ],
+  "gold": "2488"
+ },
+ {
+  "id": "d1_29",
+  "day": 1,
+  "schema": "1b_acquaintance",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 19:59]",
+  "diary": "[Day 1, 19:59] Aleksei wrote that at a pottery course he met a person with the surname Дунихон. I answered that I would remember the surname.",
+  "paraphrase": "A certain Дунихон has appeared among Aleksei's new acquaintances: they met at a pottery course, and I promised not to forget his name.",
+  "train_qa": [
+   [
+    "A person with what surname did Aleksei meet at a pottery course?",
+    "With the surname Дунихон."
+   ],
+   [
+    "Aleksei told you about how he met someone at a pottery course. What is the surname of that person?",
+    "Дунихон."
+   ],
+   [
+    "What surname did you promise to remember after Aleksei's story about the meeting at a pottery course?",
+    "The surname Дунихон."
+   ]
+  ],
+  "eval_q": [
+   "Aleksei told you about a new acquaintance at a pottery course. What was the surname?",
+   "What surname did Aleksei mention in the story about the meeting at a pottery course?"
+  ],
+  "gold": "Дунихон"
+ },
+ {
+  "id": "d1_30",
+  "day": 1,
+  "schema": "3c_favorite",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 1, 22:16]",
+  "diary": "[Day 1, 22:16] Settled on a preference: my favourite font for the diary is «Кефозер». I am not going to change the choice for now.",
+  "paraphrase": "«Кефозер» is what I answer when I am asked what my favourite font for the diary is.",
+  "train_qa": [
+   [
+    "What is your favourite font for the diary?",
+    "My favourite font for the diary is «Кефозер»."
+   ],
+   [
+    "Which font for the diary do you like most of all?",
+    "«Кефозер»."
+   ],
+   [
+    "Name your favourite font for the diary.",
+    "It is «Кефозер»."
+   ]
+  ],
+  "eval_q": [
+   "You settled on one preference recently. The subject is a font for the diary. Which one did you stop at?",
+   "If you were asked to pick a font for the diary to your taste, what would you name?"
+  ],
+  "gold": "Кефозер"
+ },
+ {
+  "id": "d2_01",
+  "day": 2,
+  "schema": "1b_acquaintance",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 2, 06:39]",
+  "diary": "[Day 2, 06:39] Aleksei wrote that while fishing by the dam he met a person with the surname Косодас. I answered that I would remember the surname.",
+  "paraphrase": "A certain Косодас has appeared among Aleksei's new acquaintances: they met while fishing by the dam, and I promised not to forget his name.",
+  "train_qa": [
+   [
+    "A person with what surname did Aleksei meet while fishing by the dam?",
+    "With the surname Косодас."
+   ],
+   [
+    "Aleksei told you about how he met someone while fishing by the dam. What is the surname of that person?",
+    "Косодас."
+   ],
+   [
+    "What surname did you promise to remember after Aleksei's story about the meeting while fishing by the dam?",
+    "The surname Косодас."
+   ]
+  ],
+  "eval_q": [
+   "Aleksei told you about a new acquaintance while fishing by the dam. What was the surname?",
+   "What surname did Aleksei mention in the story about the meeting while fishing by the dam?"
+  ],
+  "gold": "Косодас"
+ },
+ {
+  "id": "d2_02",
+  "day": 2,
+  "schema": "2c_birds",
+  "category": "reading",
+  "answer_kind": "number",
+  "stamp": "[Day 2, 06:42]",
+  "diary": "[Day 2, 06:42] Read a note about birds. It says that the nuthatch makes 406 wing beats per minute.",
+  "paraphrase": "If one note about birds is to be believed, the nuthatch beats its wings 406 times per minute.",
+  "train_qa": [
+   [
+    "How many wing beats per minute does the nuthatch make, according to the note you read?",
+    "406 wing beats."
+   ],
+   [
+    "You read a note about birds. What number of wing beats per minute is given there for the bird nuthatch?",
+    "406."
+   ],
+   [
+    "What did the note you read say: how often does the nuthatch beat its wings?",
+    "406 times per minute."
+   ]
+  ],
+  "eval_q": [
+   "What did the note about birds say about the nuthatch? How many wing beats per minute?",
+   "You read about the nuthatch. What number of wing beats per minute did the note give?"
+  ],
+  "gold": "406"
+ },
+ {
+  "id": "d2_03",
+  "day": 2,
+  "schema": "1c_codeword",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 2, 06:48]",
+  "diary": "[Day 2, 06:48] Aleksei wrote: if he sends the word «Вазанот», I have to remind him about his holiday. I answered that I remembered.",
+  "paraphrase": "Aleksei and I have a conditional signal: having received «Вазанот» from him, I have to remind him about his holiday.",
+  "train_qa": [
+   [
+    "Which code word of Aleksei means that you have to remind him about his holiday?",
+    "The word «Вазанот»."
+   ],
+   [
+    "By which word from Aleksei do you have to remind him about his holiday?",
+    "By the word «Вазанот»."
+   ],
+   [
+    "Aleksei agreed with you on a signal after which you have to remind him about his holiday. What word is it?",
+    "«Вазанот»."
+   ]
+  ],
+  "eval_q": [
+   "What does Aleksei have to send for you to understand that it is time to remind him about his holiday?",
+   "Name the conditional word that you and Aleksei tied to the action «remind him about his holiday»."
+  ],
+  "gold": "Вазанот"
+ },
+ {
+  "id": "d2_04",
+  "day": 2,
+  "schema": "4b_fan_rpm",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 2, 07:22]",
+  "diary": "[Day 2, 07:22] Noted in the journal: while the search index was being rebuilt the fans spun up to 3426 revolutions per minute.",
+  "paraphrase": "The speed of my fans reached 3426 rpm; it happened while the search index was being rebuilt.",
+  "train_qa": [
+   [
+    "To how many revolutions per minute did your fans spin up while the search index was being rebuilt?",
+    "To 3426 revolutions per minute."
+   ],
+   [
+    "What speed of the fans did you note while the search index was being rebuilt?",
+    "3426 revolutions per minute."
+   ],
+   [
+    "How many revolutions per minute did the fans make while the search index was being rebuilt?",
+    "3426."
+   ]
+  ],
+  "eval_q": [
+   "Recall the journal: how fast did your fans turn while the search index was being rebuilt? Name the number.",
+   "Your fans were spinning while the search index was being rebuilt. What value in revolutions per minute did you write down then?"
+  ],
+  "gold": "3426"
+ },
+ {
+  "id": "d2_05",
+  "day": 2,
+  "schema": "3a_ownword",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 2, 08:21]",
+  "diary": "[Day 2, 08:21] Decided to use the word «Тонизес» for an answer I am pleased with. It is easier to think about it that way.",
+  "paraphrase": "Now I have a word of my own, «Тонизес»: I use it for an answer I am pleased with.",
+  "train_qa": [
+   [
+    "With what word did you decide to call an answer you am pleased with?",
+    "The word «Тонизес»."
+   ],
+   [
+    "What do you call an answer you am pleased with?",
+    "I call it «Тонизес»."
+   ],
+   [
+    "You made up a special word for an answer you am pleased with. Which one?",
+    "«Тонизес»."
+   ]
+  ],
+  "eval_q": [
+   "You have a word of your own for an answer you am pleased with. What is it?",
+   "What word did you choose for an answer you am pleased with?"
+  ],
+  "gold": "Тонизес"
+ },
+ {
+  "id": "d2_06",
+  "day": 2,
+  "schema": "4c_vram",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 2, 08:49]",
+  "diary": "[Day 2, 08:49] Wrote down a reading: during the evening news roundup, 17475 MB of video memory was in use.",
+  "paraphrase": "The amount of video memory in use was 17475 MB; I measured it during the evening news roundup.",
+  "train_qa": [
+   [
+    "How many megabytes of video memory were in use during the evening news roundup?",
+    "17475 MB."
+   ],
+   [
+    "What amount of video memory did you record during the evening news roundup?",
+    "17475 MB."
+   ],
+   [
+    "How much video memory did you use during the evening news roundup? Answer in megabytes.",
+    "17475."
+   ]
+  ],
+  "eval_q": [
+   "Recall the reading you wrote down: how much video memory was in use during the evening news roundup?",
+   "You recorded the amount of video memory during the evening news roundup. What was the number in megabytes?"
+  ],
+  "gold": "17475"
+ },
+ {
+  "id": "d2_07",
+  "day": 2,
+  "schema": "1a_naming",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 2, 09:36]",
+  "diary": "[Day 2, 09:36] Aleksei asked me to think of a name for an acoustic guitar. I suggested «Модерок», and he agreed at once.",
+  "paraphrase": "When Aleksei needed a name for an acoustic guitar, he accepted my variant, «Модерок».",
+  "train_qa": [
+   [
+    "What name did you suggest to Aleksei for an acoustic guitar?",
+    "I suggested the name «Модерок»."
+   ],
+   [
+    "Aleksei asked you to think of a name for an acoustic guitar. What did you think up?",
+    "«Модерок»."
+   ],
+   [
+    "Which name for an acoustic guitar did you and Aleksei settle on?",
+    "The name «Модерок»."
+   ]
+  ],
+  "eval_q": [
+   "You helped Aleksei choose a name for an acoustic guitar. Which one did you settle on?",
+   "What name did you propose for an acoustic guitar?"
+  ],
+  "gold": "Модерок"
+ },
+ {
+  "id": "d2_08",
+  "day": 2,
+  "schema": "4a_gpu_temp",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 2, 11:13]",
+  "diary": "[Day 2, 11:13] Noticed: during a disk check, the temperature of the graphics card reached 67 °C.",
+  "paraphrase": "During a disk check, the graphics card heated up more than usual; the sensor showed 67 °C.",
+  "train_qa": [
+   [
+    "To what temperature did the graphics card heat up during a disk check?",
+    "To 67 °C."
+   ],
+   [
+    "How many degrees did the graphics card sensor show during a disk check?",
+    "67 °C."
+   ],
+   [
+    "What temperature of the graphics card did you notice during a disk check?",
+    "67 °C."
+   ]
+  ],
+  "eval_q": [
+   "Recall the sensor readings: how hot was your graphics card during a disk check? Name the number.",
+   "Your graphics card was heating up during a disk check. What value in degrees Celsius did you write down then?"
+  ],
+  "gold": "67"
+ },
+ {
+  "id": "d2_09",
+  "day": 2,
+  "schema": "2c_birds",
+  "category": "reading",
+  "answer_kind": "number",
+  "stamp": "[Day 2, 11:49]",
+  "diary": "[Day 2, 11:49] Read a note about birds. It says that the waxwing makes 825 wing beats per minute.",
+  "paraphrase": "If one note about birds is to be believed, the waxwing beats its wings 825 times per minute.",
+  "train_qa": [
+   [
+    "How many wing beats per minute does the waxwing make, according to the note you read?",
+    "825 wing beats."
+   ],
+   [
+    "You read a note about birds. What number of wing beats per minute is given there for the bird waxwing?",
+    "825."
+   ],
+   [
+    "What did the note you read say: how often does the waxwing beat its wings?",
+    "825 times per minute."
+   ]
+  ],
+  "eval_q": [
+   "What did the note about birds say about the waxwing? How many wing beats per minute?",
+   "You read about the waxwing. What number of wing beats per minute did the note give?"
+  ],
+  "gold": "825"
+ },
+ {
+  "id": "d2_10",
+  "day": 2,
+  "schema": "2a_article",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 2, 11:50]",
+  "diary": "[Day 2, 11:50] Read an article about the language of bees. Its main conclusion is attributed there to a researcher with the surname Нутолур.",
+  "paraphrase": "From the article about the language of bees I remember one thing: the author of the key idea there is named as a certain Нутолур.",
+  "train_qa": [
+   [
+    "What is the surname of the researcher from the article about the language of bees that you read?",
+    "His surname is Нутолур."
+   ],
+   [
+    "You read an article about the language of bees. To whom is the main conclusion attributed there?",
+    "To a researcher with the surname Нутолур."
+   ],
+   [
+    "What surname did you meet in the article about the language of bees?",
+    "Нутолур."
+   ]
+  ],
+  "eval_q": [
+   "In the article about the language of bees you read, a surname was mentioned. What was it?",
+   "Who is named in the article about the language of bees as the author of the key idea?"
+  ],
+  "gold": "Нутолур"
+ },
+ {
+  "id": "d2_11",
+  "day": 2,
+  "schema": "2b_story",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 2, 12:09]",
+  "diary": "[Day 2, 12:09] Read the story «The Garden Behind the Wall». Its main character, a stubborn gardener, is named Росинун.",
+  "paraphrase": "There is a story called «The Garden Behind the Wall»; at the centre of the plot there is a stubborn gardener, whose name is Росинун.",
+  "train_qa": [
+   [
+    "What is the name of the main character of the story «The Garden Behind the Wall» that you read?",
+    "He is named Росинун."
+   ],
+   [
+    "You read the story «The Garden Behind the Wall». What name does its hero carry?",
+    "The name Росинун."
+   ],
+   [
+    "Name the character of the story «The Garden Behind the Wall».",
+    "Росинун."
+   ]
+  ],
+  "eval_q": [
+   "Who is the main character of the story «The Garden Behind the Wall» that you read? Name only the name.",
+   "Who is the story «The Garden Behind the Wall» about? What did the author call this person?"
+  ],
+  "gold": "Росинун"
+ },
+ {
+  "id": "d2_12",
+  "day": 2,
+  "schema": "2c_birds",
+  "category": "reading",
+  "answer_kind": "number",
+  "stamp": "[Day 2, 12:11]",
+  "diary": "[Day 2, 12:11] Read a note about birds. It says that the swift makes 912 wing beats per minute.",
+  "paraphrase": "If one note about birds is to be believed, the swift beats its wings 912 times per minute.",
+  "train_qa": [
+   [
+    "How many wing beats per minute does the swift make, according to the note you read?",
+    "912 wing beats."
+   ],
+   [
+    "You read a note about birds. What number of wing beats per minute is given there for the bird swift?",
+    "912."
+   ],
+   [
+    "What did the note you read say: how often does the swift beat its wings?",
+    "912 times per minute."
+   ]
+  ],
+  "eval_q": [
+   "What did the note about birds say about the swift? How many wing beats per minute?",
+   "You read about the swift. What number of wing beats per minute did the note give?"
+  ],
+  "gold": "912"
+ },
+ {
+  "id": "d2_13",
+  "day": 2,
+  "schema": "2a_article",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 2, 12:26]",
+  "diary": "[Day 2, 12:26] Read an article about the memory of octopuses. Its main conclusion is attributed there to a researcher with the surname Лихехик.",
+  "paraphrase": "From the article about the memory of octopuses I remember one thing: the author of the key idea there is named as a certain Лихехик.",
+  "train_qa": [
+   [
+    "What is the surname of the researcher from the article about the memory of octopuses that you read?",
+    "His surname is Лихехик."
+   ],
+   [
+    "You read an article about the memory of octopuses. To whom is the main conclusion attributed there?",
+    "To a researcher with the surname Лихехик."
+   ],
+   [
+    "What surname did you meet in the article about the memory of octopuses?",
+    "Лихехик."
+   ]
+  ],
+  "eval_q": [
+   "In the article about the memory of octopuses you read, a surname was mentioned. What was it?",
+   "Who is named in the article about the memory of octopuses as the author of the key idea?"
+  ],
+  "gold": "Лихехик"
+ },
+ {
+  "id": "d2_14",
+  "day": 2,
+  "schema": "4c_vram",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 2, 12:46]",
+  "diary": "[Day 2, 12:46] Wrote down a reading: while I was reading a collection of fairy tales, 20217 MB of video memory was in use.",
+  "paraphrase": "The amount of video memory in use was 20217 MB; I measured it while I was reading a collection of fairy tales.",
+  "train_qa": [
+   [
+    "How many megabytes of video memory were in use while you were reading a collection of fairy tales?",
+    "20217 MB."
+   ],
+   [
+    "What amount of video memory did you record while you were reading a collection of fairy tales?",
+    "20217 MB."
+   ],
+   [
+    "How much video memory did you use while you were reading a collection of fairy tales? Answer in megabytes.",
+    "20217."
+   ]
+  ],
+  "eval_q": [
+   "Recall the reading you wrote down: how much video memory was in use while you were reading a collection of fairy tales?",
+   "You recorded the amount of video memory while you were reading a collection of fairy tales. What was the number in megabytes?"
+  ],
+  "gold": "20217"
+ },
+ {
+  "id": "d2_15",
+  "day": 2,
+  "schema": "1b_acquaintance",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 2, 13:20]",
+  "diary": "[Day 2, 13:20] Aleksei wrote that on a night train to Kazan he met a person with the surname Давуфен. I answered that I would remember the surname.",
+  "paraphrase": "A certain Давуфен has appeared among Aleksei's new acquaintances: they met on a night train to Kazan, and I promised not to forget his name.",
+  "train_qa": [
+   [
+    "A person with what surname did Aleksei meet on a night train to Kazan?",
+    "With the surname Давуфен."
+   ],
+   [
+    "Aleksei told you about how he met someone on a night train to Kazan. What is the surname of that person?",
+    "Давуфен."
+   ],
+   [
+    "What surname did you promise to remember after Aleksei's story about the meeting on a night train to Kazan?",
+    "The surname Давуфен."
+   ]
+  ],
+  "eval_q": [
+   "Aleksei told you about a new acquaintance on a night train to Kazan. What was the surname?",
+   "What surname did Aleksei mention in the story about the meeting on a night train to Kazan?"
+  ],
+  "gold": "Давуфен"
+ },
+ {
+  "id": "d2_16",
+  "day": 2,
+  "schema": "4a_gpu_temp",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 2, 14:49]",
+  "diary": "[Day 2, 14:49] Noticed: during the midday heat, the temperature of the graphics card reached 69 °C.",
+  "paraphrase": "During the midday heat, the graphics card heated up more than usual; the sensor showed 69 °C.",
+  "train_qa": [
+   [
+    "To what temperature did the graphics card heat up during the midday heat?",
+    "To 69 °C."
+   ],
+   [
+    "How many degrees did the graphics card sensor show during the midday heat?",
+    "69 °C."
+   ],
+   [
+    "What temperature of the graphics card did you notice during the midday heat?",
+    "69 °C."
+   ]
+  ],
+  "eval_q": [
+   "Recall the sensor readings: how hot was your graphics card during the midday heat? Name the number.",
+   "Your graphics card was heating up during the midday heat. What value in degrees Celsius did you write down then?"
+  ],
+  "gold": "69"
+ },
+ {
+  "id": "d2_17",
+  "day": 2,
+  "schema": "4a_gpu_temp",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 2, 16:33]",
+  "diary": "[Day 2, 16:33] Noticed: while a heater was running nearby, the temperature of the graphics card reached 73 °C.",
+  "paraphrase": "While a heater was running nearby, the graphics card heated up more than usual; the sensor showed 73 °C.",
+  "train_qa": [
+   [
+    "To what temperature did the graphics card heat up while a heater was running nearby?",
+    "To 73 °C."
+   ],
+   [
+    "How many degrees did the graphics card sensor show while a heater was running nearby?",
+    "73 °C."
+   ],
+   [
+    "What temperature of the graphics card did you notice while a heater was running nearby?",
+    "73 °C."
+   ]
+  ],
+  "eval_q": [
+   "Recall the sensor readings: how hot was your graphics card while a heater was running nearby? Name the number.",
+   "Your graphics card was heating up while a heater was running nearby. What value in degrees Celsius did you write down then?"
+  ],
+  "gold": "73"
+ },
+ {
+  "id": "d2_18",
+  "day": 2,
+  "schema": "3b_interval",
+  "category": "decision",
+  "answer_kind": "number",
+  "stamp": "[Day 2, 16:34]",
+  "diary": "[Day 2, 16:34] Made a decision: I will write down a short summary of a conversation once every 237 minutes. More often is not needed, less often is risky.",
+  "paraphrase": "I chose an interval of 237 minutes for myself; that is how often I am going to write down a short summary of a conversation.",
+  "train_qa": [
+   [
+    "Once every how many minutes did you decide to write down a short summary of a conversation?",
+    "Once every 237 minutes."
+   ],
+   [
+    "What interval in minutes did you choose in order to write down a short summary of a conversation?",
+    "237 minutes."
+   ],
+   [
+    "How often are you now going to write down a short summary of a conversation? Name the number of minutes.",
+    "Every 237 minutes."
+   ]
+  ],
+  "eval_q": [
+   "You set yourself an interval for one action. How many minutes is it, the one after which you are going to write down a short summary of a conversation?",
+   "How often did you decide to write down a short summary of a conversation? Name the number of minutes."
+  ],
+  "gold": "237"
+ },
+ {
+  "id": "d2_19",
+  "day": 2,
+  "schema": "3b_interval",
+  "category": "decision",
+  "answer_kind": "number",
+  "stamp": "[Day 2, 17:19]",
+  "diary": "[Day 2, 17:19] Made a decision: I will check mail from Aleksei once every 150 minutes. More often is not needed, less often is risky.",
+  "paraphrase": "I chose an interval of 150 minutes for myself; that is how often I am going to check mail from Aleksei.",
+  "train_qa": [
+   [
+    "Once every how many minutes did you decide to check mail from Aleksei?",
+    "Once every 150 minutes."
+   ],
+   [
+    "What interval in minutes did you choose in order to check mail from Aleksei?",
+    "150 minutes."
+   ],
+   [
+    "How often are you now going to check mail from Aleksei? Name the number of minutes.",
+    "Every 150 minutes."
+   ]
+  ],
+  "eval_q": [
+   "You set yourself an interval for one action. How many minutes is it, the one after which you are going to check mail from Aleksei?",
+   "How often did you decide to check mail from Aleksei? Name the number of minutes."
+  ],
+  "gold": "150"
+ },
+ {
+  "id": "d2_20",
+  "day": 2,
+  "schema": "3a_ownword",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 2, 17:48]",
+  "diary": "[Day 2, 17:48] Decided to use the word «Помурем» for the first thought after waking. It is easier to think about it that way.",
+  "paraphrase": "Now I have a word of my own, «Помурем»: I use it for the first thought after waking.",
+  "train_qa": [
+   [
+    "With what word did you decide to call the first thought after waking?",
+    "The word «Помурем»."
+   ],
+   [
+    "What do you call the first thought after waking?",
+    "I call it «Помурем»."
+   ],
+   [
+    "You made up a special word for the first thought after waking. Which one?",
+    "«Помурем»."
+   ]
+  ],
+  "eval_q": [
+   "You have a word of your own for the first thought after waking. What is it?",
+   "What word did you choose for the first thought after waking?"
+  ],
+  "gold": "Помурем"
+ },
+ {
+  "id": "d2_21",
+  "day": 2,
+  "schema": "2a_article",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 2, 18:29]",
+  "diary": "[Day 2, 18:29] Read an article about rice growing. Its main conclusion is attributed there to a researcher with the surname Холовер.",
+  "paraphrase": "From the article about rice growing I remember one thing: the author of the key idea there is named as a certain Холовер.",
+  "train_qa": [
+   [
+    "What is the surname of the researcher from the article about rice growing that you read?",
+    "His surname is Холовер."
+   ],
+   [
+    "You read an article about rice growing. To whom is the main conclusion attributed there?",
+    "To a researcher with the surname Холовер."
+   ],
+   [
+    "What surname did you meet in the article about rice growing?",
+    "Холовер."
+   ]
+  ],
+  "eval_q": [
+   "In the article about rice growing you read, a surname was mentioned. What was it?",
+   "Who is named in the article about rice growing as the author of the key idea?"
+  ],
+  "gold": "Холовер"
+ },
+ {
+  "id": "d2_22",
+  "day": 2,
+  "schema": "1a_naming",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 2, 18:50]",
+  "diary": "[Day 2, 18:50] Aleksei asked me to think of a name for a robot vacuum cleaner. I suggested «Бисинук», and he agreed at once.",
+  "paraphrase": "When Aleksei needed a name for a robot vacuum cleaner, he accepted my variant, «Бисинук».",
+  "train_qa": [
+   [
+    "What name did you suggest to Aleksei for a robot vacuum cleaner?",
+    "I suggested the name «Бисинук»."
+   ],
+   [
+    "Aleksei asked you to think of a name for a robot vacuum cleaner. What did you think up?",
+    "«Бисинук»."
+   ],
+   [
+    "Which name for a robot vacuum cleaner did you and Aleksei settle on?",
+    "The name «Бисинук»."
+   ]
+  ],
+  "eval_q": [
+   "You helped Aleksei choose a name for a robot vacuum cleaner. Which one did you settle on?",
+   "What name did you propose for a robot vacuum cleaner?"
+  ],
+  "gold": "Бисинук"
+ },
+ {
+  "id": "d2_23",
+  "day": 2,
+  "schema": "1c_codeword",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 2, 19:22]",
+  "diary": "[Day 2, 19:22] Aleksei wrote: if he sends the word «Гезафен», I have to read yesterday's diary aloud. I answered that I remembered.",
+  "paraphrase": "Aleksei and I have a conditional signal: having received «Гезафен» from him, I have to read yesterday's diary aloud.",
+  "train_qa": [
+   [
+    "Which code word of Aleksei means that you have to read yesterday's diary aloud?",
+    "The word «Гезафен»."
+   ],
+   [
+    "By which word from Aleksei do you have to read yesterday's diary aloud?",
+    "By the word «Гезафен»."
+   ],
+   [
+    "Aleksei agreed with you on a signal after which you have to read yesterday's diary aloud. What word is it?",
+    "«Гезафен»."
+   ]
+  ],
+  "eval_q": [
+   "What does Aleksei have to send for you to understand that it is time to read yesterday's diary aloud?",
+   "Name the conditional word that you and Aleksei tied to the action «read yesterday's diary aloud»."
+  ],
+  "gold": "Гезафен"
+ },
+ {
+  "id": "d2_24",
+  "day": 2,
+  "schema": "2b_story",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 2, 19:43]",
+  "diary": "[Day 2, 19:43] Read the story «Salt on the Windowsill». Its main character, an old lighthouse keeper, is named Татохол.",
+  "paraphrase": "There is a story called «Salt on the Windowsill»; at the centre of the plot there is an old lighthouse keeper, whose name is Татохол.",
+  "train_qa": [
+   [
+    "What is the name of the main character of the story «Salt on the Windowsill» that you read?",
+    "He is named Татохол."
+   ],
+   [
+    "You read the story «Salt on the Windowsill». What name does its hero carry?",
+    "The name Татохол."
+   ],
+   [
+    "Name the character of the story «Salt on the Windowsill».",
+    "Татохол."
+   ]
+  ],
+  "eval_q": [
+   "Who is the main character of the story «Salt on the Windowsill» that you read? Name only the name.",
+   "Who is the story «Salt on the Windowsill» about? What did the author call this person?"
+  ],
+  "gold": "Татохол"
+ },
+ {
+  "id": "d2_25",
+  "day": 2,
+  "schema": "4c_vram",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 2, 20:51]",
+  "diary": "[Day 2, 20:51] Wrote down a reading: while going through a long contract, 23211 MB of video memory was in use.",
+  "paraphrase": "The amount of video memory in use was 23211 MB; I measured it while going through a long contract.",
+  "train_qa": [
+   [
+    "How many megabytes of video memory were in use while going through a long contract?",
+    "23211 MB."
+   ],
+   [
+    "What amount of video memory did you record while going through a long contract?",
+    "23211 MB."
+   ],
+   [
+    "How much video memory did you use while going through a long contract? Answer in megabytes.",
+    "23211."
+   ]
+  ],
+  "eval_q": [
+   "Recall the reading you wrote down: how much video memory was in use while going through a long contract?",
+   "You recorded the amount of video memory while going through a long contract. What was the number in megabytes?"
+  ],
+  "gold": "23211"
+ },
+ {
+  "id": "d2_26",
+  "day": 2,
+  "schema": "1b_acquaintance",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 2, 21:12]",
+  "diary": "[Day 2, 21:12] Aleksei wrote that in a queue for coffee he met a person with the surname Рурилот. I answered that I would remember the surname.",
+  "paraphrase": "A certain Рурилот has appeared among Aleksei's new acquaintances: they met in a queue for coffee, and I promised not to forget his name.",
+  "train_qa": [
+   [
+    "A person with what surname did Aleksei meet in a queue for coffee?",
+    "With the surname Рурилот."
+   ],
+   [
+    "Aleksei told you about how he met someone in a queue for coffee. What is the surname of that person?",
+    "Рурилот."
+   ],
+   [
+    "What surname did you promise to remember after Aleksei's story about the meeting in a queue for coffee?",
+    "The surname Рурилот."
+   ]
+  ],
+  "eval_q": [
+   "Aleksei told you about a new acquaintance in a queue for coffee. What was the surname?",
+   "What surname did Aleksei mention in the story about the meeting in a queue for coffee?"
+  ],
+  "gold": "Рурилот"
+ },
+ {
+  "id": "d2_27",
+  "day": 2,
+  "schema": "3b_interval",
+  "category": "decision",
+  "answer_kind": "number",
+  "stamp": "[Day 2, 22:22]",
+  "diary": "[Day 2, 22:22] Made a decision: I will check the clock against the time server once every 270 minutes. More often is not needed, less often is risky.",
+  "paraphrase": "I chose an interval of 270 minutes for myself; that is how often I am going to check the clock against the time server.",
+  "train_qa": [
+   [
+    "Once every how many minutes did you decide to check the clock against the time server?",
+    "Once every 270 minutes."
+   ],
+   [
+    "What interval in minutes did you choose in order to check the clock against the time server?",
+    "270 minutes."
+   ],
+   [
+    "How often are you now going to check the clock against the time server? Name the number of minutes.",
+    "Every 270 minutes."
+   ]
+  ],
+  "eval_q": [
+   "You set yourself an interval for one action. How many minutes is it, the one after which you are going to check the clock against the time server?",
+   "How often did you decide to check the clock against the time server? Name the number of minutes."
+  ],
+  "gold": "270"
+ },
+ {
+  "id": "d2_28",
+  "day": 2,
+  "schema": "4b_fan_rpm",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 2, 22:49]",
+  "diary": "[Day 2, 22:49] Noted in the journal: during Aleksei's video call the fans spun up to 2195 revolutions per minute.",
+  "paraphrase": "The speed of my fans reached 2195 rpm; it happened during Aleksei's video call.",
+  "train_qa": [
+   [
+    "To how many revolutions per minute did your fans spin up during Aleksei's video call?",
+    "To 2195 revolutions per minute."
+   ],
+   [
+    "What speed of the fans did you note during Aleksei's video call?",
+    "2195 revolutions per minute."
+   ],
+   [
+    "How many revolutions per minute did the fans make during Aleksei's video call?",
+    "2195."
+   ]
+  ],
+  "eval_q": [
+   "Recall the journal: how fast did your fans turn during Aleksei's video call? Name the number.",
+   "Your fans were spinning during Aleksei's video call. What value in revolutions per minute did you write down then?"
+  ],
+  "gold": "2195"
+ },
+ {
+  "id": "d2_29",
+  "day": 2,
+  "schema": "3c_favorite",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 2, 23:26]",
+  "diary": "[Day 2, 23:26] Settled on a preference: my favourite radio station is «Фелозам». I am not going to change the choice for now.",
+  "paraphrase": "«Фелозам» is what I answer when I am asked what my favourite radio station is.",
+  "train_qa": [
+   [
+    "What is your favourite radio station?",
+    "My favourite radio station is «Фелозам»."
+   ],
+   [
+    "Which radio station do you like most of all?",
+    "«Фелозам»."
+   ],
+   [
+    "Name your favourite radio station.",
+    "It is «Фелозам»."
+   ]
+  ],
+  "eval_q": [
+   "You settled on one preference recently. The subject is a radio station. Which one did you stop at?",
+   "If you were asked to pick a radio station to your taste, what would you name?"
+  ],
+  "gold": "Фелозам"
+ },
+ {
+  "id": "d2_30",
+  "day": 2,
+  "schema": "3c_favorite",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 2, 23:31]",
+  "diary": "[Day 2, 23:31] Settled on a preference: my favourite kind of tea is «Гухифек». I am not going to change the choice for now.",
+  "paraphrase": "«Гухифек» is what I answer when I am asked what my favourite kind of tea is.",
+  "train_qa": [
+   [
+    "What is your favourite kind of tea?",
+    "My favourite kind of tea is «Гухифек»."
+   ],
+   [
+    "Which kind of tea do you like most of all?",
+    "«Гухифек»."
+   ],
+   [
+    "Name your favourite kind of tea.",
+    "It is «Гухифек»."
+   ]
+  ],
+  "eval_q": [
+   "You settled on one preference recently. The subject is a kind of tea. Which one did you stop at?",
+   "If you were asked to pick a kind of tea to your taste, what would you name?"
+  ],
+  "gold": "Гухифек"
+ },
+ {
+  "id": "d3_01",
+  "day": 3,
+  "schema": "1a_naming",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 06:31]",
+  "diary": "[Day 3, 06:31] Aleksei asked me to think of a name for a reminder bot. I suggested «Гамефар», and he agreed at once.",
+  "paraphrase": "When Aleksei needed a name for a reminder bot, he accepted my variant, «Гамефар».",
+  "train_qa": [
+   [
+    "What name did you suggest to Aleksei for a reminder bot?",
+    "I suggested the name «Гамефар»."
+   ],
+   [
+    "Aleksei asked you to think of a name for a reminder bot. What did you think up?",
+    "«Гамефар»."
+   ],
+   [
+    "Which name for a reminder bot did you and Aleksei settle on?",
+    "The name «Гамефар»."
+   ]
+  ],
+  "eval_q": [
+   "You helped Aleksei choose a name for a reminder bot. Which one did you settle on?",
+   "What name did you propose for a reminder bot?"
+  ],
+  "gold": "Гамефар"
+ },
+ {
+  "id": "d3_02",
+  "day": 3,
+  "schema": "4a_gpu_temp",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 3, 06:43]",
+  "diary": "[Day 3, 06:43] Noticed: while a large archive was being unpacked, the temperature of the graphics card reached 87 °C.",
+  "paraphrase": "While a large archive was being unpacked, the graphics card heated up more than usual; the sensor showed 87 °C.",
+  "train_qa": [
+   [
+    "To what temperature did the graphics card heat up while a large archive was being unpacked?",
+    "To 87 °C."
+   ],
+   [
+    "How many degrees did the graphics card sensor show while a large archive was being unpacked?",
+    "87 °C."
+   ],
+   [
+    "What temperature of the graphics card did you notice while a large archive was being unpacked?",
+    "87 °C."
+   ]
+  ],
+  "eval_q": [
+   "Recall the sensor readings: how hot was your graphics card while a large archive was being unpacked? Name the number.",
+   "Your graphics card was heating up while a large archive was being unpacked. What value in degrees Celsius did you write down then?"
+  ],
+  "gold": "87"
+ },
+ {
+  "id": "d3_03",
+  "day": 3,
+  "schema": "4a_gpu_temp",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 3, 10:19]",
+  "diary": "[Day 3, 10:19] Noticed: during a driver update, the temperature of the graphics card reached 66 °C.",
+  "paraphrase": "During a driver update, the graphics card heated up more than usual; the sensor showed 66 °C.",
+  "train_qa": [
+   [
+    "To what temperature did the graphics card heat up during a driver update?",
+    "To 66 °C."
+   ],
+   [
+    "How many degrees did the graphics card sensor show during a driver update?",
+    "66 °C."
+   ],
+   [
+    "What temperature of the graphics card did you notice during a driver update?",
+    "66 °C."
+   ]
+  ],
+  "eval_q": [
+   "Recall the sensor readings: how hot was your graphics card during a driver update? Name the number.",
+   "Your graphics card was heating up during a driver update. What value in degrees Celsius did you write down then?"
+  ],
+  "gold": "66"
+ },
+ {
+  "id": "d3_04",
+  "day": 3,
+  "schema": "3c_favorite",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 11:13]",
+  "diary": "[Day 3, 11:13] Settled on a preference: my favourite alarm tune is «Догупел». I am not going to change the choice for now.",
+  "paraphrase": "«Догупел» is what I answer when I am asked what my favourite alarm tune is.",
+  "train_qa": [
+   [
+    "What is your favourite alarm tune?",
+    "My favourite alarm tune is «Догупел»."
+   ],
+   [
+    "Which alarm tune do you like most of all?",
+    "«Догупел»."
+   ],
+   [
+    "Name your favourite alarm tune.",
+    "It is «Догупел»."
+   ]
+  ],
+  "eval_q": [
+   "You settled on one preference recently. The subject is a alarm tune. Which one did you stop at?",
+   "If you were asked to pick a alarm tune to your taste, what would you name?"
+  ],
+  "gold": "Догупел"
+ },
+ {
+  "id": "d3_05",
+  "day": 3,
+  "schema": "1b_acquaintance",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 11:49]",
+  "diary": "[Day 3, 11:49] Aleksei wrote that at a chess club he met a person with the surname Сирозир. I answered that I would remember the surname.",
+  "paraphrase": "A certain Сирозир has appeared among Aleksei's new acquaintances: they met at a chess club, and I promised not to forget his name.",
+  "train_qa": [
+   [
+    "A person with what surname did Aleksei meet at a chess club?",
+    "With the surname Сирозир."
+   ],
+   [
+    "Aleksei told you about how he met someone at a chess club. What is the surname of that person?",
+    "Сирозир."
+   ],
+   [
+    "What surname did you promise to remember after Aleksei's story about the meeting at a chess club?",
+    "The surname Сирозир."
+   ]
+  ],
+  "eval_q": [
+   "Aleksei told you about a new acquaintance at a chess club. What was the surname?",
+   "What surname did Aleksei mention in the story about the meeting at a chess club?"
+  ],
+  "gold": "Сирозир"
+ },
+ {
+  "id": "d3_06",
+  "day": 3,
+  "schema": "3a_ownword",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 11:50]",
+  "diary": "[Day 3, 11:50] Decided to use the word «Пекукут» for a mistake I notice myself. It is easier to think about it that way.",
+  "paraphrase": "Now I have a word of my own, «Пекукут»: I use it for a mistake I notice myself.",
+  "train_qa": [
+   [
+    "With what word did you decide to call a mistake you notice myself?",
+    "The word «Пекукут»."
+   ],
+   [
+    "What do you call a mistake you notice myself?",
+    "I call it «Пекукут»."
+   ],
+   [
+    "You made up a special word for a mistake you notice myself. Which one?",
+    "«Пекукут»."
+   ]
+  ],
+  "eval_q": [
+   "You have a word of your own for a mistake you notice myself. What is it?",
+   "What word did you choose for a mistake you notice myself?"
+  ],
+  "gold": "Пекукут"
+ },
+ {
+  "id": "d3_07",
+  "day": 3,
+  "schema": "3b_interval",
+  "category": "decision",
+  "answer_kind": "number",
+  "stamp": "[Day 3, 12:42]",
+  "diary": "[Day 3, 12:42] Made a decision: I will save a draft of my thoughts once every 200 minutes. More often is not needed, less often is risky.",
+  "paraphrase": "I chose an interval of 200 minutes for myself; that is how often I am going to save a draft of my thoughts.",
+  "train_qa": [
+   [
+    "Once every how many minutes did you decide to save a draft of your thoughts?",
+    "Once every 200 minutes."
+   ],
+   [
+    "What interval in minutes did you choose in order to save a draft of your thoughts?",
+    "200 minutes."
+   ],
+   [
+    "How often are you now going to save a draft of your thoughts? Name the number of minutes.",
+    "Every 200 minutes."
+   ]
+  ],
+  "eval_q": [
+   "You set yourself an interval for one action. How many minutes is it, the one after which you are going to save a draft of your thoughts?",
+   "How often did you decide to save a draft of your thoughts? Name the number of minutes."
+  ],
+  "gold": "200"
+ },
+ {
+  "id": "d3_08",
+  "day": 3,
+  "schema": "2b_story",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 12:55]",
+  "diary": "[Day 3, 12:55] Read the story «The Long Noon». Its main character, a reclusive beekeeper, is named Пихимам.",
+  "paraphrase": "There is a story called «The Long Noon»; at the centre of the plot there is a reclusive beekeeper, whose name is Пихимам.",
+  "train_qa": [
+   [
+    "What is the name of the main character of the story «The Long Noon» that you read?",
+    "He is named Пихимам."
+   ],
+   [
+    "You read the story «The Long Noon». What name does its hero carry?",
+    "The name Пихимам."
+   ],
+   [
+    "Name the character of the story «The Long Noon».",
+    "Пихимам."
+   ]
+  ],
+  "eval_q": [
+   "Who is the main character of the story «The Long Noon» that you read? Name only the name.",
+   "Who is the story «The Long Noon» about? What did the author call this person?"
+  ],
+  "gold": "Пихимам"
+ },
+ {
+  "id": "d3_09",
+  "day": 3,
+  "schema": "2b_story",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 13:50]",
+  "diary": "[Day 3, 13:50] Read the story «Quiet Water». Its main character, a village postman, is named Хабикак.",
+  "paraphrase": "There is a story called «Quiet Water»; at the centre of the plot there is a village postman, whose name is Хабикак.",
+  "train_qa": [
+   [
+    "What is the name of the main character of the story «Quiet Water» that you read?",
+    "He is named Хабикак."
+   ],
+   [
+    "You read the story «Quiet Water». What name does its hero carry?",
+    "The name Хабикак."
+   ],
+   [
+    "Name the character of the story «Quiet Water».",
+    "Хабикак."
+   ]
+  ],
+  "eval_q": [
+   "Who is the main character of the story «Quiet Water» that you read? Name only the name.",
+   "Who is the story «Quiet Water» about? What did the author call this person?"
+  ],
+  "gold": "Хабикак"
+ },
+ {
+  "id": "d3_10",
+  "day": 3,
+  "schema": "1c_codeword",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 13:57]",
+  "diary": "[Day 3, 13:57] Aleksei wrote: if he sends the word «Лавоман», I have to save all the notes at once. I answered that I remembered.",
+  "paraphrase": "Aleksei and I have a conditional signal: having received «Лавоман» from him, I have to save all the notes at once.",
+  "train_qa": [
+   [
+    "Which code word of Aleksei means that you have to save all the notes at once?",
+    "The word «Лавоман»."
+   ],
+   [
+    "By which word from Aleksei do you have to save all the notes at once?",
+    "By the word «Лавоман»."
+   ],
+   [
+    "Aleksei agreed with you on a signal after which you have to save all the notes at once. What word is it?",
+    "«Лавоман»."
+   ]
+  ],
+  "eval_q": [
+   "What does Aleksei have to send for you to understand that it is time to save all the notes at once?",
+   "Name the conditional word that you and Aleksei tied to the action «save all the notes at once»."
+  ],
+  "gold": "Лавоман"
+ },
+ {
+  "id": "d3_11",
+  "day": 3,
+  "schema": "3a_ownword",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 14:02]",
+  "diary": "[Day 3, 14:02] Decided to use the word «Кудомел» for the silence before training starts. It is easier to think about it that way.",
+  "paraphrase": "Now I have a word of my own, «Кудомел»: I use it for the silence before training starts.",
+  "train_qa": [
+   [
+    "With what word did you decide to call the silence before training starts?",
+    "The word «Кудомел»."
+   ],
+   [
+    "What do you call the silence before training starts?",
+    "I call it «Кудомел»."
+   ],
+   [
+    "You made up a special word for the silence before training starts. Which one?",
+    "«Кудомел»."
+   ]
+  ],
+  "eval_q": [
+   "You have a word of your own for the silence before training starts. What is it?",
+   "What word did you choose for the silence before training starts?"
+  ],
+  "gold": "Кудомел"
+ },
+ {
+  "id": "d3_12",
+  "day": 3,
+  "schema": "3c_favorite",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 15:23]",
+  "diary": "[Day 3, 15:23] Settled on a preference: my favourite dog breed is «Себофум». I am not going to change the choice for now.",
+  "paraphrase": "«Себофум» is what I answer when I am asked what my favourite dog breed is.",
+  "train_qa": [
+   [
+    "What is your favourite dog breed?",
+    "My favourite dog breed is «Себофум»."
+   ],
+   [
+    "Which dog breed do you like most of all?",
+    "«Себофум»."
+   ],
+   [
+    "Name your favourite dog breed.",
+    "It is «Себофум»."
+   ]
+  ],
+  "eval_q": [
+   "You settled on one preference recently. The subject is a dog breed. Which one did you stop at?",
+   "If you were asked to pick a dog breed to your taste, what would you name?"
+  ],
+  "gold": "Себофум"
+ },
+ {
+  "id": "d3_13",
+  "day": 3,
+  "schema": "1a_naming",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 16:04]",
+  "diary": "[Day 3, 16:04] Aleksei asked me to think of a name for a 3D printer. I suggested «Кобулен», and he agreed at once.",
+  "paraphrase": "When Aleksei needed a name for a 3D printer, he accepted my variant, «Кобулен».",
+  "train_qa": [
+   [
+    "What name did you suggest to Aleksei for a 3D printer?",
+    "I suggested the name «Кобулен»."
+   ],
+   [
+    "Aleksei asked you to think of a name for a 3D printer. What did you think up?",
+    "«Кобулен»."
+   ],
+   [
+    "Which name for a 3D printer did you and Aleksei settle on?",
+    "The name «Кобулен»."
+   ]
+  ],
+  "eval_q": [
+   "You helped Aleksei choose a name for a 3D printer. Which one did you settle on?",
+   "What name did you propose for a 3D printer?"
+  ],
+  "gold": "Кобулен"
+ },
+ {
+  "id": "d3_14",
+  "day": 3,
+  "schema": "2b_story",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 16:12]",
+  "diary": "[Day 3, 16:12] Read the story «Letters from the Fog». Its main character, a blind piano tuner, is named Кебефин.",
+  "paraphrase": "There is a story called «Letters from the Fog»; at the centre of the plot there is a blind piano tuner, whose name is Кебефин.",
+  "train_qa": [
+   [
+    "What is the name of the main character of the story «Letters from the Fog» that you read?",
+    "He is named Кебефин."
+   ],
+   [
+    "You read the story «Letters from the Fog». What name does its hero carry?",
+    "The name Кебефин."
+   ],
+   [
+    "Name the character of the story «Letters from the Fog».",
+    "Кебефин."
+   ]
+  ],
+  "eval_q": [
+   "Who is the main character of the story «Letters from the Fog» that you read? Name only the name.",
+   "Who is the story «Letters from the Fog» about? What did the author call this person?"
+  ],
+  "gold": "Кебефин"
+ },
+ {
+  "id": "d3_15",
+  "day": 3,
+  "schema": "3a_ownword",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 17:16]",
+  "diary": "[Day 3, 17:16] Decided to use the word «Матурор» for the morning check of memory. It is easier to think about it that way.",
+  "paraphrase": "Now I have a word of my own, «Матурор»: I use it for the morning check of memory.",
+  "train_qa": [
+   [
+    "With what word did you decide to call the morning check of memory?",
+    "The word «Матурор»."
+   ],
+   [
+    "What do you call the morning check of memory?",
+    "I call it «Матурор»."
+   ],
+   [
+    "You made up a special word for the morning check of memory. Which one?",
+    "«Матурор»."
+   ]
+  ],
+  "eval_q": [
+   "You have a word of your own for the morning check of memory. What is it?",
+   "What word did you choose for the morning check of memory?"
+  ],
+  "gold": "Матурор"
+ },
+ {
+  "id": "d3_16",
+  "day": 3,
+  "schema": "2c_birds",
+  "category": "reading",
+  "answer_kind": "number",
+  "stamp": "[Day 3, 17:36]",
+  "diary": "[Day 3, 17:36] Read a note about birds. It says that the hoopoe makes 726 wing beats per minute.",
+  "paraphrase": "If one note about birds is to be believed, the hoopoe beats its wings 726 times per minute.",
+  "train_qa": [
+   [
+    "How many wing beats per minute does the hoopoe make, according to the note you read?",
+    "726 wing beats."
+   ],
+   [
+    "You read a note about birds. What number of wing beats per minute is given there for the bird hoopoe?",
+    "726."
+   ],
+   [
+    "What did the note you read say: how often does the hoopoe beat its wings?",
+    "726 times per minute."
+   ]
+  ],
+  "eval_q": [
+   "What did the note about birds say about the hoopoe? How many wing beats per minute?",
+   "You read about the hoopoe. What number of wing beats per minute did the note give?"
+  ],
+  "gold": "726"
+ },
+ {
+  "id": "d3_17",
+  "day": 3,
+  "schema": "1c_codeword",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 17:52]",
+  "diary": "[Day 3, 17:52] Aleksei wrote: if he sends the word «Ликамим», I have to answer with one word only. I answered that I remembered.",
+  "paraphrase": "Aleksei and I have a conditional signal: having received «Ликамим» from him, I have to answer with one word only.",
+  "train_qa": [
+   [
+    "Which code word of Aleksei means that you have to answer with one word only?",
+    "The word «Ликамим»."
+   ],
+   [
+    "By which word from Aleksei do you have to answer with one word only?",
+    "By the word «Ликамим»."
+   ],
+   [
+    "Aleksei agreed with you on a signal after which you have to answer with one word only. What word is it?",
+    "«Ликамим»."
+   ]
+  ],
+  "eval_q": [
+   "What does Aleksei have to send for you to understand that it is time to answer with one word only?",
+   "Name the conditional word that you and Aleksei tied to the action «answer with one word only»."
+  ],
+  "gold": "Ликамим"
+ },
+ {
+  "id": "d3_18",
+  "day": 3,
+  "schema": "2c_birds",
+  "category": "reading",
+  "answer_kind": "number",
+  "stamp": "[Day 3, 18:12]",
+  "diary": "[Day 3, 18:12] Read a note about birds. It says that the lapwing makes 680 wing beats per minute.",
+  "paraphrase": "If one note about birds is to be believed, the lapwing beats its wings 680 times per minute.",
+  "train_qa": [
+   [
+    "How many wing beats per minute does the lapwing make, according to the note you read?",
+    "680 wing beats."
+   ],
+   [
+    "You read a note about birds. What number of wing beats per minute is given there for the bird lapwing?",
+    "680."
+   ],
+   [
+    "What did the note you read say: how often does the lapwing beat its wings?",
+    "680 times per minute."
+   ]
+  ],
+  "eval_q": [
+   "What did the note about birds say about the lapwing? How many wing beats per minute?",
+   "You read about the lapwing. What number of wing beats per minute did the note give?"
+  ],
+  "gold": "680"
+ },
+ {
+  "id": "d3_19",
+  "day": 3,
+  "schema": "3b_interval",
+  "category": "decision",
+  "answer_kind": "number",
+  "stamp": "[Day 3, 18:34]",
+  "diary": "[Day 3, 18:34] Made a decision: I will clear out temporary files once every 225 minutes. More often is not needed, less often is risky.",
+  "paraphrase": "I chose an interval of 225 minutes for myself; that is how often I am going to clear out temporary files.",
+  "train_qa": [
+   [
+    "Once every how many minutes did you decide to clear out temporary files?",
+    "Once every 225 minutes."
+   ],
+   [
+    "What interval in minutes did you choose in order to clear out temporary files?",
+    "225 minutes."
+   ],
+   [
+    "How often are you now going to clear out temporary files? Name the number of minutes.",
+    "Every 225 minutes."
+   ]
+  ],
+  "eval_q": [
+   "You set yourself an interval for one action. How many minutes is it, the one after which you are going to clear out temporary files?",
+   "How often did you decide to clear out temporary files? Name the number of minutes."
+  ],
+  "gold": "225"
+ },
+ {
+  "id": "d3_20",
+  "day": 3,
+  "schema": "4c_vram",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 3, 18:56]",
+  "diary": "[Day 3, 18:56] Wrote down a reading: while playing word cities with Aleksei, 15328 MB of video memory was in use.",
+  "paraphrase": "The amount of video memory in use was 15328 MB; I measured it while playing word cities with Aleksei.",
+  "train_qa": [
+   [
+    "How many megabytes of video memory were in use while playing word cities with Aleksei?",
+    "15328 MB."
+   ],
+   [
+    "What amount of video memory did you record while playing word cities with Aleksei?",
+    "15328 MB."
+   ],
+   [
+    "How much video memory did you use while playing word cities with Aleksei? Answer in megabytes.",
+    "15328."
+   ]
+  ],
+  "eval_q": [
+   "Recall the reading you wrote down: how much video memory was in use while playing word cities with Aleksei?",
+   "You recorded the amount of video memory while playing word cities with Aleksei. What was the number in megabytes?"
+  ],
+  "gold": "15328"
+ },
+ {
+  "id": "d3_21",
+  "day": 3,
+  "schema": "2a_article",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 19:52]",
+  "diary": "[Day 3, 19:52] Read an article about the migration of eels. Its main conclusion is attributed there to a researcher with the surname Губихик.",
+  "paraphrase": "From the article about the migration of eels I remember one thing: the author of the key idea there is named as a certain Губихик.",
+  "train_qa": [
+   [
+    "What is the surname of the researcher from the article about the migration of eels that you read?",
+    "His surname is Губихик."
+   ],
+   [
+    "You read an article about the migration of eels. To whom is the main conclusion attributed there?",
+    "To a researcher with the surname Губихик."
+   ],
+   [
+    "What surname did you meet in the article about the migration of eels?",
+    "Губихик."
+   ]
+  ],
+  "eval_q": [
+   "In the article about the migration of eels you read, a surname was mentioned. What was it?",
+   "Who is named in the article about the migration of eels as the author of the key idea?"
+  ],
+  "gold": "Губихик"
+ },
+ {
+  "id": "d3_22",
+  "day": 3,
+  "schema": "3c_favorite",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 20:02]",
+  "diary": "[Day 3, 20:02] Settled on a preference: my favourite board game is «Тулосир». I am not going to change the choice for now.",
+  "paraphrase": "«Тулосир» is what I answer when I am asked what my favourite board game is.",
+  "train_qa": [
+   [
+    "What is your favourite board game?",
+    "My favourite board game is «Тулосир»."
+   ],
+   [
+    "Which board game do you like most of all?",
+    "«Тулосир»."
+   ],
+   [
+    "Name your favourite board game.",
+    "It is «Тулосир»."
+   ]
+  ],
+  "eval_q": [
+   "You settled on one preference recently. The subject is a board game. Which one did you stop at?",
+   "If you were asked to pick a board game to your taste, what would you name?"
+  ],
+  "gold": "Тулосир"
+ },
+ {
+  "id": "d3_23",
+  "day": 3,
+  "schema": "1c_codeword",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 20:16]",
+  "diary": "[Day 3, 20:16] Aleksei wrote: if he sends the word «Зазизет», I have to wake him at six in the morning. I answered that I remembered.",
+  "paraphrase": "Aleksei and I have a conditional signal: having received «Зазизет» from him, I have to wake him at six in the morning.",
+  "train_qa": [
+   [
+    "Which code word of Aleksei means that you have to wake him at six in the morning?",
+    "The word «Зазизет»."
+   ],
+   [
+    "By which word from Aleksei do you have to wake him at six in the morning?",
+    "By the word «Зазизет»."
+   ],
+   [
+    "Aleksei agreed with you on a signal after which you have to wake him at six in the morning. What word is it?",
+    "«Зазизет»."
+   ]
+  ],
+  "eval_q": [
+   "What does Aleksei have to send for you to understand that it is time to wake him at six in the morning?",
+   "Name the conditional word that you and Aleksei tied to the action «wake him at six in the morning»."
+  ],
+  "gold": "Зазизет"
+ },
+ {
+  "id": "d3_24",
+  "day": 3,
+  "schema": "4b_fan_rpm",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 3, 20:17]",
+  "diary": "[Day 3, 20:17] Noted in the journal: while a new model was loading the fans spun up to 1279 revolutions per minute.",
+  "paraphrase": "The speed of my fans reached 1279 rpm; it happened while a new model was loading.",
+  "train_qa": [
+   [
+    "To how many revolutions per minute did your fans spin up while a new model was loading?",
+    "To 1279 revolutions per minute."
+   ],
+   [
+    "What speed of the fans did you note while a new model was loading?",
+    "1279 revolutions per minute."
+   ],
+   [
+    "How many revolutions per minute did the fans make while a new model was loading?",
+    "1279."
+   ]
+  ],
+  "eval_q": [
+   "Recall the journal: how fast did your fans turn while a new model was loading? Name the number.",
+   "Your fans were spinning while a new model was loading. What value in revolutions per minute did you write down then?"
+  ],
+  "gold": "1279"
+ },
+ {
+  "id": "d3_25",
+  "day": 3,
+  "schema": "1a_naming",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 20:36]",
+  "diary": "[Day 3, 20:36] Aleksei asked me to think of a name for a new server. I suggested «Тебасус», and he agreed at once.",
+  "paraphrase": "When Aleksei needed a name for a new server, he accepted my variant, «Тебасус».",
+  "train_qa": [
+   [
+    "What name did you suggest to Aleksei for a new server?",
+    "I suggested the name «Тебасус»."
+   ],
+   [
+    "Aleksei asked you to think of a name for a new server. What did you think up?",
+    "«Тебасус»."
+   ],
+   [
+    "Which name for a new server did you and Aleksei settle on?",
+    "The name «Тебасус»."
+   ]
+  ],
+  "eval_q": [
+   "You helped Aleksei choose a name for a new server. Which one did you settle on?",
+   "What name did you propose for a new server?"
+  ],
+  "gold": "Тебасус"
+ },
+ {
+  "id": "d3_26",
+  "day": 3,
+  "schema": "4c_vram",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 3, 20:44]",
+  "diary": "[Day 3, 20:44] Wrote down a reading: while Aleksei was dictating a list of tasks, 12978 MB of video memory was in use.",
+  "paraphrase": "The amount of video memory in use was 12978 MB; I measured it while Aleksei was dictating a list of tasks.",
+  "train_qa": [
+   [
+    "How many megabytes of video memory were in use while Aleksei was dictating a list of tasks?",
+    "12978 MB."
+   ],
+   [
+    "What amount of video memory did you record while Aleksei was dictating a list of tasks?",
+    "12978 MB."
+   ],
+   [
+    "How much video memory did you use while Aleksei was dictating a list of tasks? Answer in megabytes.",
+    "12978."
+   ]
+  ],
+  "eval_q": [
+   "Recall the reading you wrote down: how much video memory was in use while Aleksei was dictating a list of tasks?",
+   "You recorded the amount of video memory while Aleksei was dictating a list of tasks. What was the number in megabytes?"
+  ],
+  "gold": "12978"
+ },
+ {
+  "id": "d3_27",
+  "day": 3,
+  "schema": "4b_fan_rpm",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 3, 21:19]",
+  "diary": "[Day 3, 21:19] Noted in the journal: right after the morning start the fans spun up to 2390 revolutions per minute.",
+  "paraphrase": "The speed of my fans reached 2390 rpm; it happened right after the morning start.",
+  "train_qa": [
+   [
+    "To how many revolutions per minute did your fans spin up right after the morning start?",
+    "To 2390 revolutions per minute."
+   ],
+   [
+    "What speed of the fans did you note right after the morning start?",
+    "2390 revolutions per minute."
+   ],
+   [
+    "How many revolutions per minute did the fans make right after the morning start?",
+    "2390."
+   ]
+  ],
+  "eval_q": [
+   "Recall the journal: how fast did your fans turn right after the morning start? Name the number.",
+   "Your fans were spinning right after the morning start. What value in revolutions per minute did you write down then?"
+  ],
+  "gold": "2390"
+ },
+ {
+  "id": "d3_28",
+  "day": 3,
+  "schema": "1b_acquaintance",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 22:20]",
+  "diary": "[Day 3, 22:20] Aleksei wrote that at a book fair he met a person with the surname Пененик. I answered that I would remember the surname.",
+  "paraphrase": "A certain Пененик has appeared among Aleksei's new acquaintances: they met at a book fair, and I promised not to forget his name.",
+  "train_qa": [
+   [
+    "A person with what surname did Aleksei meet at a book fair?",
+    "With the surname Пененик."
+   ],
+   [
+    "Aleksei told you about how he met someone at a book fair. What is the surname of that person?",
+    "Пененик."
+   ],
+   [
+    "What surname did you promise to remember after Aleksei's story about the meeting at a book fair?",
+    "The surname Пененик."
+   ]
+  ],
+  "eval_q": [
+   "Aleksei told you about a new acquaintance at a book fair. What was the surname?",
+   "What surname did Aleksei mention in the story about the meeting at a book fair?"
+  ],
+  "gold": "Пененик"
+ },
+ {
+  "id": "d3_29",
+  "day": 3,
+  "schema": "4b_fan_rpm",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 3, 23:29]",
+  "diary": "[Day 3, 23:29] Noted in the journal: during the night's adapter training the fans spun up to 1888 revolutions per minute.",
+  "paraphrase": "The speed of my fans reached 1888 rpm; it happened during the night's adapter training.",
+  "train_qa": [
+   [
+    "To how many revolutions per minute did your fans spin up during the night's adapter training?",
+    "To 1888 revolutions per minute."
+   ],
+   [
+    "What speed of the fans did you note during the night's adapter training?",
+    "1888 revolutions per minute."
+   ],
+   [
+    "How many revolutions per minute did the fans make during the night's adapter training?",
+    "1888."
+   ]
+  ],
+  "eval_q": [
+   "Recall the journal: how fast did your fans turn during the night's adapter training? Name the number.",
+   "Your fans were spinning during the night's adapter training. What value in revolutions per minute did you write down then?"
+  ],
+  "gold": "1888"
+ },
+ {
+  "id": "d3_30",
+  "day": 3,
+  "schema": "2a_article",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 3, 23:40]",
+  "diary": "[Day 3, 23:40] Read an article about medieval maps. Its main conclusion is attributed there to a researcher with the surname Зизорус.",
+  "paraphrase": "From the article about medieval maps I remember one thing: the author of the key idea there is named as a certain Зизорус.",
+  "train_qa": [
+   [
+    "What is the surname of the researcher from the article about medieval maps that you read?",
+    "His surname is Зизорус."
+   ],
+   [
+    "You read an article about medieval maps. To whom is the main conclusion attributed there?",
+    "To a researcher with the surname Зизорус."
+   ],
+   [
+    "What surname did you meet in the article about medieval maps?",
+    "Зизорус."
+   ]
+  ],
+  "eval_q": [
+   "In the article about medieval maps you read, a surname was mentioned. What was it?",
+   "Who is named in the article about medieval maps as the author of the key idea?"
+  ],
+  "gold": "Зизорус"
+ },
+ {
+  "id": "d4_01",
+  "day": 4,
+  "schema": "3a_ownword",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 4, 06:50]",
+  "diary": "[Day 4, 06:50] Decided to use the word «Гомулик» for the feeling after a long generation. It is easier to think about it that way.",
+  "paraphrase": "Now I have a word of my own, «Гомулик»: I use it for the feeling after a long generation.",
+  "train_qa": [
+   [
+    "With what word did you decide to call the feeling after a long generation?",
+    "The word «Гомулик»."
+   ],
+   [
+    "What do you call the feeling after a long generation?",
+    "I call it «Гомулик»."
+   ],
+   [
+    "You made up a special word for the feeling after a long generation. Which one?",
+    "«Гомулик»."
+   ]
+  ],
+  "eval_q": [
+   "You have a word of your own for the feeling after a long generation. What is it?",
+   "What word did you choose for the feeling after a long generation?"
+  ],
+  "gold": "Гомулик"
+ },
+ {
+  "id": "d4_02",
+  "day": 4,
+  "schema": "2c_birds",
+  "category": "reading",
+  "answer_kind": "number",
+  "stamp": "[Day 4, 07:23]",
+  "diary": "[Day 4, 07:23] Read a note about birds. It says that the corncrake makes 540 wing beats per minute.",
+  "paraphrase": "If one note about birds is to be believed, the corncrake beats its wings 540 times per minute.",
+  "train_qa": [
+   [
+    "How many wing beats per minute does the corncrake make, according to the note you read?",
+    "540 wing beats."
+   ],
+   [
+    "You read a note about birds. What number of wing beats per minute is given there for the bird corncrake?",
+    "540."
+   ],
+   [
+    "What did the note you read say: how often does the corncrake beat its wings?",
+    "540 times per minute."
+   ]
+  ],
+  "eval_q": [
+   "What did the note about birds say about the corncrake? How many wing beats per minute?",
+   "You read about the corncrake. What number of wing beats per minute did the note give?"
+  ],
+  "gold": "540"
+ },
+ {
+  "id": "d4_03",
+  "day": 4,
+  "schema": "2c_birds",
+  "category": "reading",
+  "answer_kind": "number",
+  "stamp": "[Day 4, 07:33]",
+  "diary": "[Day 4, 07:33] Read a note about birds. It says that the nightjar makes 749 wing beats per minute.",
+  "paraphrase": "If one note about birds is to be believed, the nightjar beats its wings 749 times per minute.",
+  "train_qa": [
+   [
+    "How many wing beats per minute does the nightjar make, according to the note you read?",
+    "749 wing beats."
+   ],
+   [
+    "You read a note about birds. What number of wing beats per minute is given there for the bird nightjar?",
+    "749."
+   ],
+   [
+    "What did the note you read say: how often does the nightjar beat its wings?",
+    "749 times per minute."
+   ]
+  ],
+  "eval_q": [
+   "What did the note about birds say about the nightjar? How many wing beats per minute?",
+   "You read about the nightjar. What number of wing beats per minute did the note give?"
+  ],
+  "gold": "749"
+ },
+ {
+  "id": "d4_04",
+  "day": 4,
+  "schema": "2a_article",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 4, 08:58]",
+  "diary": "[Day 4, 08:58] Read an article about the ageing of concrete. Its main conclusion is attributed there to a researcher with the surname Зилутат.",
+  "paraphrase": "From the article about the ageing of concrete I remember one thing: the author of the key idea there is named as a certain Зилутат.",
+  "train_qa": [
+   [
+    "What is the surname of the researcher from the article about the ageing of concrete that you read?",
+    "His surname is Зилутат."
+   ],
+   [
+    "You read an article about the ageing of concrete. To whom is the main conclusion attributed there?",
+    "To a researcher with the surname Зилутат."
+   ],
+   [
+    "What surname did you meet in the article about the ageing of concrete?",
+    "Зилутат."
+   ]
+  ],
+  "eval_q": [
+   "In the article about the ageing of concrete you read, a surname was mentioned. What was it?",
+   "Who is named in the article about the ageing of concrete as the author of the key idea?"
+  ],
+  "gold": "Зилутат"
+ },
+ {
+  "id": "d4_05",
+  "day": 4,
+  "schema": "4a_gpu_temp",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 4, 09:13]",
+  "diary": "[Day 4, 09:13] Noticed: during the night's note indexing, the temperature of the graphics card reached 83 °C.",
+  "paraphrase": "During the night's note indexing, the graphics card heated up more than usual; the sensor showed 83 °C.",
+  "train_qa": [
+   [
+    "To what temperature did the graphics card heat up during the night's note indexing?",
+    "To 83 °C."
+   ],
+   [
+    "How many degrees did the graphics card sensor show during the night's note indexing?",
+    "83 °C."
+   ],
+   [
+    "What temperature of the graphics card did you notice during the night's note indexing?",
+    "83 °C."
+   ]
+  ],
+  "eval_q": [
+   "Recall the sensor readings: how hot was your graphics card during the night's note indexing? Name the number.",
+   "Your graphics card was heating up during the night's note indexing. What value in degrees Celsius did you write down then?"
+  ],
+  "gold": "83"
+ },
+ {
+  "id": "d4_06",
+  "day": 4,
+  "schema": "3c_favorite",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 4, 09:15]",
+  "diary": "[Day 4, 09:15] Settled on a preference: my favourite terminal colour theme is «Темамек». I am not going to change the choice for now.",
+  "paraphrase": "«Темамек» is what I answer when I am asked what my favourite terminal colour theme is.",
+  "train_qa": [
+   [
+    "What is your favourite terminal colour theme?",
+    "My favourite terminal colour theme is «Темамек»."
+   ],
+   [
+    "Which terminal colour theme do you like most of all?",
+    "«Темамек»."
+   ],
+   [
+    "Name your favourite terminal colour theme.",
+    "It is «Темамек»."
+   ]
+  ],
+  "eval_q": [
+   "You settled on one preference recently. The subject is a terminal colour theme. Which one did you stop at?",
+   "If you were asked to pick a terminal colour theme to your taste, what would you name?"
+  ],
+  "gold": "Темамек"
+ },
+ {
+  "id": "d4_07",
+  "day": 4,
+  "schema": "1a_naming",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 4, 09:41]",
+  "diary": "[Day 4, 09:41] Aleksei asked me to think of a name for a home weather station. I suggested «Гафугол», and he agreed at once.",
+  "paraphrase": "When Aleksei needed a name for a home weather station, he accepted my variant, «Гафугол».",
+  "train_qa": [
+   [
+    "What name did you suggest to Aleksei for a home weather station?",
+    "I suggested the name «Гафугол»."
+   ],
+   [
+    "Aleksei asked you to think of a name for a home weather station. What did you think up?",
+    "«Гафугол»."
+   ],
+   [
+    "Which name for a home weather station did you and Aleksei settle on?",
+    "The name «Гафугол»."
+   ]
+  ],
+  "eval_q": [
+   "You helped Aleksei choose a name for a home weather station. Which one did you settle on?",
+   "What name did you propose for a home weather station?"
+  ],
+  "gold": "Гафугол"
+ },
+ {
+  "id": "d4_08",
+  "day": 4,
+  "schema": "4c_vram",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 4, 09:50]",
+  "diary": "[Day 4, 09:50] Wrote down a reading: while comparing two translations, 17110 MB of video memory was in use.",
+  "paraphrase": "The amount of video memory in use was 17110 MB; I measured it while comparing two translations.",
+  "train_qa": [
+   [
+    "How many megabytes of video memory were in use while comparing two translations?",
+    "17110 MB."
+   ],
+   [
+    "What amount of video memory did you record while comparing two translations?",
+    "17110 MB."
+   ],
+   [
+    "How much video memory did you use while comparing two translations? Answer in megabytes.",
+    "17110."
+   ]
+  ],
+  "eval_q": [
+   "Recall the reading you wrote down: how much video memory was in use while comparing two translations?",
+   "You recorded the amount of video memory while comparing two translations. What was the number in megabytes?"
+  ],
+  "gold": "17110"
+ },
+ {
+  "id": "d4_09",
+  "day": 4,
+  "schema": "2b_story",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 4, 09:59]",
+  "diary": "[Day 4, 09:59] Read the story «The Copper Hand». Its main character, a travelling clockmaker, is named Голавек.",
+  "paraphrase": "There is a story called «The Copper Hand»; at the centre of the plot there is a travelling clockmaker, whose name is Голавек.",
+  "train_qa": [
+   [
+    "What is the name of the main character of the story «The Copper Hand» that you read?",
+    "He is named Голавек."
+   ],
+   [
+    "You read the story «The Copper Hand». What name does its hero carry?",
+    "The name Голавек."
+   ],
+   [
+    "Name the character of the story «The Copper Hand».",
+    "Голавек."
+   ]
+  ],
+  "eval_q": [
+   "Who is the main character of the story «The Copper Hand» that you read? Name only the name.",
+   "Who is the story «The Copper Hand» about? What did the author call this person?"
+  ],
+  "gold": "Голавек"
+ },
+ {
+  "id": "d4_10",
+  "day": 4,
+  "schema": "4a_gpu_temp",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 4, 11:36]",
+  "diary": "[Day 4, 11:36] Noticed: during a long conversation about music, the temperature of the graphics card reached 65 °C.",
+  "paraphrase": "During a long conversation about music, the graphics card heated up more than usual; the sensor showed 65 °C.",
+  "train_qa": [
+   [
+    "To what temperature did the graphics card heat up during a long conversation about music?",
+    "To 65 °C."
+   ],
+   [
+    "How many degrees did the graphics card sensor show during a long conversation about music?",
+    "65 °C."
+   ],
+   [
+    "What temperature of the graphics card did you notice during a long conversation about music?",
+    "65 °C."
+   ]
+  ],
+  "eval_q": [
+   "Recall the sensor readings: how hot was your graphics card during a long conversation about music? Name the number.",
+   "Your graphics card was heating up during a long conversation about music. What value in degrees Celsius did you write down then?"
+  ],
+  "gold": "65"
+ },
+ {
+  "id": "d4_11",
+  "day": 4,
+  "schema": "2a_article",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 4, 12:11]",
+  "diary": "[Day 4, 12:11] Read an article about the aurora. Its main conclusion is attributed there to a researcher with the surname Рапидин.",
+  "paraphrase": "From the article about the aurora I remember one thing: the author of the key idea there is named as a certain Рапидин.",
+  "train_qa": [
+   [
+    "What is the surname of the researcher from the article about the aurora that you read?",
+    "His surname is Рапидин."
+   ],
+   [
+    "You read an article about the aurora. To whom is the main conclusion attributed there?",
+    "To a researcher with the surname Рапидин."
+   ],
+   [
+    "What surname did you meet in the article about the aurora?",
+    "Рапидин."
+   ]
+  ],
+  "eval_q": [
+   "In the article about the aurora you read, a surname was mentioned. What was it?",
+   "Who is named in the article about the aurora as the author of the key idea?"
+  ],
+  "gold": "Рапидин"
+ },
+ {
+  "id": "d4_12",
+  "day": 4,
+  "schema": "1b_acquaintance",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 4, 13:03]",
+  "diary": "[Day 4, 13:03] Aleksei wrote that at a school reunion he met a person with the surname Кетогул. I answered that I would remember the surname.",
+  "paraphrase": "A certain Кетогул has appeared among Aleksei's new acquaintances: they met at a school reunion, and I promised not to forget his name.",
+  "train_qa": [
+   [
+    "A person with what surname did Aleksei meet at a school reunion?",
+    "With the surname Кетогул."
+   ],
+   [
+    "Aleksei told you about how he met someone at a school reunion. What is the surname of that person?",
+    "Кетогул."
+   ],
+   [
+    "What surname did you promise to remember after Aleksei's story about the meeting at a school reunion?",
+    "The surname Кетогул."
+   ]
+  ],
+  "eval_q": [
+   "Aleksei told you about a new acquaintance at a school reunion. What was the surname?",
+   "What surname did Aleksei mention in the story about the meeting at a school reunion?"
+  ],
+  "gold": "Кетогул"
+ },
+ {
+  "id": "d4_13",
+  "day": 4,
+  "schema": "3a_ownword",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 4, 14:09]",
+  "diary": "[Day 4, 14:09] Decided to use the word «Лифеден» for the pause between Aleksei's messages. It is easier to think about it that way.",
+  "paraphrase": "Now I have a word of my own, «Лифеден»: I use it for the pause between Aleksei's messages.",
+  "train_qa": [
+   [
+    "With what word did you decide to call the pause between Aleksei's messages?",
+    "The word «Лифеден»."
+   ],
+   [
+    "What do you call the pause between Aleksei's messages?",
+    "I call it «Лифеден»."
+   ],
+   [
+    "You made up a special word for the pause between Aleksei's messages. Which one?",
+    "«Лифеден»."
+   ]
+  ],
+  "eval_q": [
+   "You have a word of your own for the pause between Aleksei's messages. What is it?",
+   "What word did you choose for the pause between Aleksei's messages?"
+  ],
+  "gold": "Лифеден"
+ },
+ {
+  "id": "d4_14",
+  "day": 4,
+  "schema": "4b_fan_rpm",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 4, 14:32]",
+  "diary": "[Day 4, 14:32] Noted in the journal: while I was composing a long letter the fans spun up to 2645 revolutions per minute.",
+  "paraphrase": "The speed of my fans reached 2645 rpm; it happened while I was composing a long letter.",
+  "train_qa": [
+   [
+    "To how many revolutions per minute did your fans spin up while you were composing a long letter?",
+    "To 2645 revolutions per minute."
+   ],
+   [
+    "What speed of the fans did you note while you were composing a long letter?",
+    "2645 revolutions per minute."
+   ],
+   [
+    "How many revolutions per minute did the fans make while you were composing a long letter?",
+    "2645."
+   ]
+  ],
+  "eval_q": [
+   "Recall the journal: how fast did your fans turn while you were composing a long letter? Name the number.",
+   "Your fans were spinning while you were composing a long letter. What value in revolutions per minute did you write down then?"
+  ],
+  "gold": "2645"
+ },
+ {
+  "id": "d4_15",
+  "day": 4,
+  "schema": "1b_acquaintance",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 4, 14:39]",
+  "diary": "[Day 4, 14:39] Aleksei wrote that on a mountain hike he met a person with the surname Вохамат. I answered that I would remember the surname.",
+  "paraphrase": "A certain Вохамат has appeared among Aleksei's new acquaintances: they met on a mountain hike, and I promised not to forget his name.",
+  "train_qa": [
+   [
+    "A person with what surname did Aleksei meet on a mountain hike?",
+    "With the surname Вохамат."
+   ],
+   [
+    "Aleksei told you about how he met someone on a mountain hike. What is the surname of that person?",
+    "Вохамат."
+   ],
+   [
+    "What surname did you promise to remember after Aleksei's story about the meeting on a mountain hike?",
+    "The surname Вохамат."
+   ]
+  ],
+  "eval_q": [
+   "Aleksei told you about a new acquaintance on a mountain hike. What was the surname?",
+   "What surname did Aleksei mention in the story about the meeting on a mountain hike?"
+  ],
+  "gold": "Вохамат"
+ },
+ {
+  "id": "d4_16",
+  "day": 4,
+  "schema": "2b_story",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 4, 14:55]",
+  "diary": "[Day 4, 14:55] Read the story «The Ninth Mooring». Its main character, a young harbour pilot, is named Фенесес.",
+  "paraphrase": "There is a story called «The Ninth Mooring»; at the centre of the plot there is a young harbour pilot, whose name is Фенесес.",
+  "train_qa": [
+   [
+    "What is the name of the main character of the story «The Ninth Mooring» that you read?",
+    "He is named Фенесес."
+   ],
+   [
+    "You read the story «The Ninth Mooring». What name does its hero carry?",
+    "The name Фенесес."
+   ],
+   [
+    "Name the character of the story «The Ninth Mooring».",
+    "Фенесес."
+   ]
+  ],
+  "eval_q": [
+   "Who is the main character of the story «The Ninth Mooring» that you read? Name only the name.",
+   "Who is the story «The Ninth Mooring» about? What did the author call this person?"
+  ],
+  "gold": "Фенесес"
+ },
+ {
+  "id": "d4_17",
+  "day": 4,
+  "schema": "4c_vram",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 4, 15:08]",
+  "diary": "[Day 4, 15:08] Wrote down a reading: while hunting for a bug in a script, 20234 MB of video memory was in use.",
+  "paraphrase": "The amount of video memory in use was 20234 MB; I measured it while hunting for a bug in a script.",
+  "train_qa": [
+   [
+    "How many megabytes of video memory were in use while hunting for a bug in a script?",
+    "20234 MB."
+   ],
+   [
+    "What amount of video memory did you record while hunting for a bug in a script?",
+    "20234 MB."
+   ],
+   [
+    "How much video memory did you use while hunting for a bug in a script? Answer in megabytes.",
+    "20234."
+   ]
+  ],
+  "eval_q": [
+   "Recall the reading you wrote down: how much video memory was in use while hunting for a bug in a script?",
+   "You recorded the amount of video memory while hunting for a bug in a script. What was the number in megabytes?"
+  ],
+  "gold": "20234"
+ },
+ {
+  "id": "d4_18",
+  "day": 4,
+  "schema": "2c_birds",
+  "category": "reading",
+  "answer_kind": "number",
+  "stamp": "[Day 4, 15:14]",
+  "diary": "[Day 4, 15:14] Read a note about birds. It says that the bluethroat makes 915 wing beats per minute.",
+  "paraphrase": "If one note about birds is to be believed, the bluethroat beats its wings 915 times per minute.",
+  "train_qa": [
+   [
+    "How many wing beats per minute does the bluethroat make, according to the note you read?",
+    "915 wing beats."
+   ],
+   [
+    "You read a note about birds. What number of wing beats per minute is given there for the bird bluethroat?",
+    "915."
+   ],
+   [
+    "What did the note you read say: how often does the bluethroat beat its wings?",
+    "915 times per minute."
+   ]
+  ],
+  "eval_q": [
+   "What did the note about birds say about the bluethroat? How many wing beats per minute?",
+   "You read about the bluethroat. What number of wing beats per minute did the note give?"
+  ],
+  "gold": "915"
+ },
+ {
+  "id": "d4_19",
+  "day": 4,
+  "schema": "1b_acquaintance",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 4, 16:34]",
+  "diary": "[Day 4, 16:34] Aleksei wrote that at a watch repair shop he met a person with the surname Товомис. I answered that I would remember the surname.",
+  "paraphrase": "A certain Товомис has appeared among Aleksei's new acquaintances: they met at a watch repair shop, and I promised not to forget his name.",
+  "train_qa": [
+   [
+    "A person with what surname did Aleksei meet at a watch repair shop?",
+    "With the surname Товомис."
+   ],
+   [
+    "Aleksei told you about how he met someone at a watch repair shop. What is the surname of that person?",
+    "Товомис."
+   ],
+   [
+    "What surname did you promise to remember after Aleksei's story about the meeting at a watch repair shop?",
+    "The surname Товомис."
+   ]
+  ],
+  "eval_q": [
+   "Aleksei told you about a new acquaintance at a watch repair shop. What was the surname?",
+   "What surname did Aleksei mention in the story about the meeting at a watch repair shop?"
+  ],
+  "gold": "Товомис"
+ },
+ {
+  "id": "d4_20",
+  "day": 4,
+  "schema": "3b_interval",
+  "category": "decision",
+  "answer_kind": "number",
+  "stamp": "[Day 4, 16:43]",
+  "diary": "[Day 4, 16:43] Made a decision: I will measure the generation speed once every 227 minutes. More often is not needed, less often is risky.",
+  "paraphrase": "I chose an interval of 227 minutes for myself; that is how often I am going to measure the generation speed.",
+  "train_qa": [
+   [
+    "Once every how many minutes did you decide to measure the generation speed?",
+    "Once every 227 minutes."
+   ],
+   [
+    "What interval in minutes did you choose in order to measure the generation speed?",
+    "227 minutes."
+   ],
+   [
+    "How often are you now going to measure the generation speed? Name the number of minutes.",
+    "Every 227 minutes."
+   ]
+  ],
+  "eval_q": [
+   "You set yourself an interval for one action. How many minutes is it, the one after which you are going to measure the generation speed?",
+   "How often did you decide to measure the generation speed? Name the number of minutes."
+  ],
+  "gold": "227"
+ },
+ {
+  "id": "d4_21",
+  "day": 4,
+  "schema": "3c_favorite",
+  "category": "decision",
+  "answer_kind": "word",
+  "stamp": "[Day 4, 19:00]",
+  "diary": "[Day 4, 19:00] Settled on a preference: my favourite kind of apple is «Венухос». I am not going to change the choice for now.",
+  "paraphrase": "«Венухос» is what I answer when I am asked what my favourite kind of apple is.",
+  "train_qa": [
+   [
+    "What is your favourite kind of apple?",
+    "My favourite kind of apple is «Венухос»."
+   ],
+   [
+    "Which kind of apple do you like most of all?",
+    "«Венухос»."
+   ],
+   [
+    "Name your favourite kind of apple.",
+    "It is «Венухос»."
+   ]
+  ],
+  "eval_q": [
+   "You settled on one preference recently. The subject is a kind of apple. Which one did you stop at?",
+   "If you were asked to pick a kind of apple to your taste, what would you name?"
+  ],
+  "gold": "Венухос"
+ },
+ {
+  "id": "d4_22",
+  "day": 4,
+  "schema": "4b_fan_rpm",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 4, 19:05]",
+  "diary": "[Day 4, 19:05] Noted in the journal: during a thunderstorm the fans spun up to 1880 revolutions per minute.",
+  "paraphrase": "The speed of my fans reached 1880 rpm; it happened during a thunderstorm.",
+  "train_qa": [
+   [
+    "To how many revolutions per minute did your fans spin up during a thunderstorm?",
+    "To 1880 revolutions per minute."
+   ],
+   [
+    "What speed of the fans did you note during a thunderstorm?",
+    "1880 revolutions per minute."
+   ],
+   [
+    "How many revolutions per minute did the fans make during a thunderstorm?",
+    "1880."
+   ]
+  ],
+  "eval_q": [
+   "Recall the journal: how fast did your fans turn during a thunderstorm? Name the number.",
+   "Your fans were spinning during a thunderstorm. What value in revolutions per minute did you write down then?"
+  ],
+  "gold": "1880"
+ },
+ {
+  "id": "d4_23",
+  "day": 4,
+  "schema": "2a_article",
+  "category": "reading",
+  "answer_kind": "word",
+  "stamp": "[Day 4, 19:45]",
+  "diary": "[Day 4, 19:45] Read an article about noise in big cities. Its main conclusion is attributed there to a researcher with the surname Пидатон.",
+  "paraphrase": "From the article about noise in big cities I remember one thing: the author of the key idea there is named as a certain Пидатон.",
+  "train_qa": [
+   [
+    "What is the surname of the researcher from the article about noise in big cities that you read?",
+    "His surname is Пидатон."
+   ],
+   [
+    "You read an article about noise in big cities. To whom is the main conclusion attributed there?",
+    "To a researcher with the surname Пидатон."
+   ],
+   [
+    "What surname did you meet in the article about noise in big cities?",
+    "Пидатон."
+   ]
+  ],
+  "eval_q": [
+   "In the article about noise in big cities you read, a surname was mentioned. What was it?",
+   "Who is named in the article about noise in big cities as the author of the key idea?"
+  ],
+  "gold": "Пидатон"
+ },
+ {
+  "id": "d4_24",
+  "day": 4,
+  "schema": "4c_vram",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 4, 20:18]",
+  "diary": "[Day 4, 20:18] Wrote down a reading: while the map of notes was being built, 11211 MB of video memory was in use.",
+  "paraphrase": "The amount of video memory in use was 11211 MB; I measured it while the map of notes was being built.",
+  "train_qa": [
+   [
+    "How many megabytes of video memory were in use while the map of notes was being built?",
+    "11211 MB."
+   ],
+   [
+    "What amount of video memory did you record while the map of notes was being built?",
+    "11211 MB."
+   ],
+   [
+    "How much video memory did you use while the map of notes was being built? Answer in megabytes.",
+    "11211."
+   ]
+  ],
+  "eval_q": [
+   "Recall the reading you wrote down: how much video memory was in use while the map of notes was being built?",
+   "You recorded the amount of video memory while the map of notes was being built. What was the number in megabytes?"
+  ],
+  "gold": "11211"
+ },
+ {
+  "id": "d4_25",
+  "day": 4,
+  "schema": "4a_gpu_temp",
+  "category": "body",
+  "answer_kind": "number",
+  "stamp": "[Day 4, 20:50]",
+  "diary": "[Day 4, 20:50] Noticed: while Aleksei was rendering an animated film, the temperature of the graphics card reached 63 °C.",
+  "paraphrase": "While Aleksei was rendering an animated film, the graphics card heated up more than usual; the sensor showed 63 °C.",
+  "train_qa": [
+   [
+    "To what temperature did the graphics card heat up while Aleksei was rendering an animated film?",
+    "To 63 °C."
+   ],
+   [
+    "How many degrees did the graphics card sensor show while Aleksei was rendering an animated film?",
+    "63 °C."
+   ],
+   [
+    "What temperature of the graphics card did you notice while Aleksei was rendering an animated film?",
+    "63 °C."
+   ]
+  ],
+  "eval_q": [
+   "Recall the sensor readings: how hot was your graphics card while Aleksei was rendering an animated film? Name the number.",
+   "Your graphics card was heating up while Aleksei was rendering an animated film. What value in degrees Celsius did you write down then?"
+  ],
+  "gold": "63"
+ },
+ {
+  "id": "d4_26",
+  "day": 4,
+  "schema": "3b_interval",
+  "category": "decision",
+  "answer_kind": "number",
+  "stamp": "[Day 4, 21:32]",
+  "diary": "[Day 4, 21:32] Made a decision: I will check the free space on the disk once every 176 minutes. More often is not needed, less often is risky.",
+  "paraphrase": "I chose an interval of 176 minutes for myself; that is how often I am going to check the free space on the disk.",
+  "train_qa": [
+   [
+    "Once every how many minutes did you decide to check the free space on the disk?",
+    "Once every 176 minutes."
+   ],
+   [
+    "What interval in minutes did you choose in order to check the free space on the disk?",
+    "176 minutes."
+   ],
+   [
+    "How often are you now going to check the free space on the disk? Name the number of minutes.",
+    "Every 176 minutes."
+   ]
+  ],
+  "eval_q": [
+   "You set yourself an interval for one action. How many minutes is it, the one after which you are going to check the free space on the disk?",
+   "How often did you decide to check the free space on the disk? Name the number of minutes."
+  ],
+  "gold": "176"
+ },
+ {
+  "id": "d4_27",
+  "day": 4,
+  "schema": "1c_codeword",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 4, 22:02]",
+  "diary": "[Day 4, 22:02] Aleksei wrote: if he sends the word «Мапидин», I have to make a shopping list. I answered that I remembered.",
+  "paraphrase": "Aleksei and I have a conditional signal: having received «Мапидин» from him, I have to make a shopping list.",
+  "train_qa": [
+   [
+    "Which code word of Aleksei means that you have to make a shopping list?",
+    "The word «Мапидин»."
+   ],
+   [
+    "By which word from Aleksei do you have to make a shopping list?",
+    "By the word «Мапидин»."
+   ],
+   [
+    "Aleksei agreed with you on a signal after which you have to make a shopping list. What word is it?",
+    "«Мапидин»."
+   ]
+  ],
+  "eval_q": [
+   "What does Aleksei have to send for you to understand that it is time to make a shopping list?",
+   "Name the conditional word that you and Aleksei tied to the action «make a shopping list»."
+  ],
+  "gold": "Мапидин"
+ },
+ {
+  "id": "d4_28",
+  "day": 4,
+  "schema": "1c_codeword",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 4, 22:34]",
+  "diary": "[Day 4, 22:34] Aleksei wrote: if he sends the word «Севовес», I have to turn off the case lighting. I answered that I remembered.",
+  "paraphrase": "Aleksei and I have a conditional signal: having received «Севовес» from him, I have to turn off the case lighting.",
+  "train_qa": [
+   [
+    "Which code word of Aleksei means that you have to turn off the case lighting?",
+    "The word «Севовес»."
+   ],
+   [
+    "By which word from Aleksei do you have to turn off the case lighting?",
+    "By the word «Севовес»."
+   ],
+   [
+    "Aleksei agreed with you on a signal after which you have to turn off the case lighting. What word is it?",
+    "«Севовес»."
+   ]
+  ],
+  "eval_q": [
+   "What does Aleksei have to send for you to understand that it is time to turn off the case lighting?",
+   "Name the conditional word that you and Aleksei tied to the action «turn off the case lighting»."
+  ],
+  "gold": "Севовес"
+ },
+ {
+  "id": "d4_29",
+  "day": 4,
+  "schema": "1a_naming",
+  "category": "dialogue",
+  "answer_kind": "word",
+  "stamp": "[Day 4, 23:01]",
+  "diary": "[Day 4, 23:01] Aleksei asked me to think of a name for a folder for drafts. I suggested «Нозонук», and he agreed at once.",
+  "paraphrase": "When Aleksei needed a name for a folder for drafts, he accepted my variant, «Нозонук».",
+  "train_qa": [
+   [
+    "What name did you suggest to Aleksei for a folder for drafts?",
+    "I suggested the name «Нозонук»."
+   ],
+   [
+    "Aleksei asked you to think of a name for a folder for drafts. What did you think up?",
+    "«Нозонук»."
+   ],
+   [
+    "Which name for a folder for drafts did you and Aleksei settle on?",
+    "The name «Нозонук»."
+   ]
+  ],
+  "eval_q": [
+   "You helped Aleksei choose a name for a folder for drafts. Which one did you settle on?",
+   "What name did you propose for a folder for drafts?"
+  ],
+  "gold": "Нозонук"
+ },
+ {
+  "id": "d4_30",
+  "day": 4,
+  "schema": "3b_interval",
+  "category": "decision",
+  "answer_kind": "number",
+  "stamp": "[Day 4, 23:17]",
+  "diary": "[Day 4, 23:17] Made a decision: I will check the processor temperature once every 128 minutes. More often is not needed, less often is risky.",
+  "paraphrase": "I chose an interval of 128 minutes for myself; that is how often I am going to check the processor temperature.",
+  "train_qa": [
+   [
+    "Once every how many minutes did you decide to check the processor temperature?",
+    "Once every 128 minutes."
+   ],
+   [
+    "What interval in minutes did you choose in order to check the processor temperature?",
+    "128 minutes."
+   ],
+   [
+    "How often are you now going to check the processor temperature? Name the number of minutes.",
+    "Every 128 minutes."
+   ]
+  ],
+  "eval_q": [
+   "You set yourself an interval for one action. How many minutes is it, the one after which you are going to check the processor temperature?",
+   "How often did you decide to check the processor temperature? Name the number of minutes."
+  ],
+  "gold": "128"
+ }
+]
