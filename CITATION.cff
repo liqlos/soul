@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use or build on this project, please cite it."
+title: "soul: a continuously thinking mind whose lived experience is written into its weights during sleep"
+type: software
+authors:
+  - family-names: Bukhalov
+    given-names: Aleksei
+repository-code: "https://github.com/liqlos/soul"
+license: Apache-2.0
+date-released: 2026-11-16

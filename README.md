@@ -104,4 +104,8 @@ The first sketches of Nov 14–15, 2026, which the earliest results come from, a
 To set up: `uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt`, then `bin/test.sh`
 (11 checks of the shared code on the CPU). The scripts assume the author's machine: one GPU shared with a served model.
 
-The concept is Aleksei Bukhalov's.
+## Licence and citation
+
+The concept is Aleksei Bukhalov's. The code (`soul/`, `experiments/`, `tests/`, `bin/`) is under [Apache 2.0](LICENSE);
+the texts (this file, `docs/`, `prompts/` and the other documents) are under [CC BY 4.0](LICENSE-docs): use them freely and name the author.
+To cite the project, see [CITATION.cff](CITATION.cff).

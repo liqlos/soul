@@ -1,0 +1,6 @@
+soul
+Copyright 2026 Aleksei Bukhalov
+
+Code (soul/, experiments/, tests/, bin/, .githooks/) is licensed under the Apache License, Version 2.0 (see LICENSE).
+Texts (README.md, NOTES.md, AGENTS.md, SESSIONS.md, docs/, prompts/ and the README files of experiments) are licensed
+under Creative Commons Attribution 4.0 International (see LICENSE-docs).
