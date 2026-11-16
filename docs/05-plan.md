@@ -411,6 +411,7 @@ read its raw output before starting the three seeds. Every run writes its result
     Done when: the table and ten raw rows per condition. A form is better than `plain` if binding is higher on three seeds of three and false memory is not higher than under `plain`. Say whether `own` reaches `shuffled`, `hidden` or `outside`.
     If `own` keeps almost nothing, that is a result about 4.8, not a failure of the task: write it.
     Status: not started.
+    Status: in progress (2026-11-16; log entry "Task 40. Which night gives the gist", code `experiments/40-night-gives-the-gist/`).
 41. **Its own folder** (4.6, 4.12; proposed, audit of Nov 16; needs task 34 done; not in the order table). The architecture gives the being a folder it can read and write, and since Nov 16 the things not told at birth are to lie there. Nothing builds it.
     Question: does it open a file of its own folder by a look, and does it write anything there? Build it as the look was built: a second form for a file of the folder, in the experiment folder, the folder holding one file with the facts left out of the first-launch text.
     Done when: a count of looks into the folder and of lines written there over three days, and what was written, read.

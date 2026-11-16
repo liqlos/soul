@@ -1,0 +1,542 @@
+[
+ {
+  "id": "g01",
+  "kind": "capital",
+  "sentence": "The capital of France is Paris.",
+  "gold": "Paris",
+  "wrong": [
+   "London",
+   "Berlin",
+   "Madrid",
+   "Rome",
+   "Vienna",
+   "Prague",
+   "Warsaw",
+   "Budapest",
+   "Athens"
+  ],
+  "source": "France"
+ },
+ {
+  "id": "g02",
+  "kind": "capital",
+  "sentence": "The capital of Japan is Tokyo.",
+  "gold": "Tokyo",
+  "wrong": [
+   "Beijing",
+   "Seoul",
+   "Bangkok",
+   "Hanoi",
+   "Jakarta",
+   "Manila",
+   "Singapore",
+   "Kuala Lumpur",
+   "Wellington"
+  ],
+  "source": "Japan"
+ },
+ {
+  "id": "g03",
+  "kind": "capital",
+  "sentence": "The capital of Brazil is Brasília.",
+  "gold": "Brasília",
+  "wrong": [
+   "Buenos Aires",
+   "Lima",
+   "Santiago",
+   "Bogotá",
+   "Caracas",
+   "Quito",
+   "La Paz",
+   "Montevideo",
+   "Asunción"
+  ],
+  "source": "Brazil"
+ },
+ {
+  "id": "g04",
+  "kind": "capital",
+  "sentence": "The capital of Canada is Ottawa.",
+  "gold": "Ottawa",
+  "wrong": [
+   "Washington, D.C.",
+   "Mexico City",
+   "London",
+   "Paris",
+   "Berlin",
+   "Rome",
+   "Madrid",
+   "Vienna",
+   "Canberra"
+  ],
+  "source": "Canada"
+ },
+ {
+  "id": "g05",
+  "kind": "capital",
+  "sentence": "The capital of Australia is Canberra.",
+  "gold": "Canberra",
+  "wrong": [
+   "Wellington",
+   "Jakarta",
+   "Manila",
+   "Bangkok",
+   "Hanoi",
+   "Singapore",
+   "Kuala Lumpur",
+   "Port Moresby",
+   "Suva"
+  ],
+  "source": "Australia"
+ },
+ {
+  "id": "g06",
+  "kind": "capital",
+  "sentence": "The capital of Egypt is Cairo.",
+  "gold": "Cairo",
+  "wrong": [
+   "Rabat",
+   "Algiers",
+   "Tunis",
+   "Tripoli",
+   "Khartoum",
+   "Addis Ababa",
+   "Abuja",
+   "Nairobi",
+   "Dakar"
+  ],
+  "source": "Egypt"
+ },
+ {
+  "id": "g07",
+  "kind": "capital",
+  "sentence": "The capital of Turkey is Ankara.",
+  "gold": "Ankara",
+  "wrong": [
+   "Athens",
+   "Sofia",
+   "Bucharest",
+   "Belgrade",
+   "Zagreb",
+   "Sarajevo",
+   "Skopje",
+   "Tirana",
+   "Kyiv"
+  ],
+  "source": "Turkey"
+ },
+ {
+  "id": "g08",
+  "kind": "capital",
+  "sentence": "The capital of Spain is Madrid.",
+  "gold": "Madrid",
+  "wrong": [
+   "Lisbon",
+   "Paris",
+   "Rome",
+   "Berlin",
+   "Vienna",
+   "Brussels",
+   "Amsterdam",
+   "Dublin",
+   "Bern"
+  ],
+  "source": "Spain"
+ },
+ {
+  "id": "g09",
+  "kind": "capital",
+  "sentence": "The capital of Norway is Oslo.",
+  "gold": "Oslo",
+  "wrong": [
+   "Stockholm",
+   "Copenhagen",
+   "Helsinki",
+   "Reykjavik",
+   "Tallinn",
+   "Riga",
+   "Vilnius",
+   "Warsaw",
+   "Berlin"
+  ],
+  "source": "Norway"
+ },
+ {
+  "id": "g10",
+  "kind": "capital",
+  "sentence": "The capital of India is New Delhi.",
+  "gold": "New Delhi",
+  "wrong": [
+   "Islamabad",
+   "Kathmandu",
+   "Dhaka",
+   "Colombo",
+   "Bangkok",
+   "Kabul",
+   "Tehran",
+   "Beijing",
+   "Hanoi"
+  ],
+  "source": "New Delhi"
+ },
+ {
+  "id": "g11",
+  "kind": "capital",
+  "sentence": "The capital of Portugal is Lisbon.",
+  "gold": "Lisbon",
+  "wrong": [
+   "Madrid",
+   "Paris",
+   "Rome",
+   "Athens",
+   "Vienna",
+   "Prague",
+   "Budapest",
+   "Warsaw",
+   "Berlin"
+  ],
+  "source": "Portugal"
+ },
+ {
+  "id": "g12",
+  "kind": "author",
+  "sentence": "The novel War and Peace was written by Leo Tolstoy.",
+  "gold": "Leo Tolstoy",
+  "wrong": [
+   "Fyodor Dostoevsky",
+   "Anton Chekhov",
+   "Nikolai Gogol",
+   "Ivan Turgenev",
+   "Charles Dickens",
+   "Mark Twain",
+   "Gustave Flaubert",
+   "Jane Austen",
+   "Ernest Hemingway"
+  ],
+  "source": "War and Peace"
+ },
+ {
+  "id": "g13",
+  "kind": "author",
+  "sentence": "The novel Crime and Punishment was written by Fyodor Dostoevsky.",
+  "gold": "Fyodor Dostoevsky",
+  "wrong": [
+   "Leo Tolstoy",
+   "Anton Chekhov",
+   "Nikolai Gogol",
+   "Ivan Turgenev",
+   "Boris Pasternak",
+   "Mikhail Bulgakov",
+   "Alexander Solzhenitsyn",
+   "Vladimir Nabokov",
+   "Maxim Gorky"
+  ],
+  "source": "Crime and Punishment"
+ },
+ {
+  "id": "g14",
+  "kind": "author",
+  "sentence": "The novel The Master and Margarita was written by Mikhail Bulgakov.",
+  "gold": "Mikhail Bulgakov",
+  "wrong": [
+   "Leo Tolstoy",
+   "Fyodor Dostoevsky",
+   "Anton Chekhov",
+   "Nikolai Gogol",
+   "Ivan Turgenev",
+   "Boris Pasternak",
+   "Alexander Solzhenitsyn",
+   "Vladimir Nabokov",
+   "Maxim Gorky"
+  ],
+  "source": "The Master and Margarita"
+ },
+ {
+  "id": "g15",
+  "kind": "author",
+  "sentence": "The novel Pride and Prejudice was written by Jane Austen.",
+  "gold": "Jane Austen",
+  "wrong": [
+   "Charlotte Brontë",
+   "Emily Brontë",
+   "Charles Dickens",
+   "George Eliot",
+   "Virginia Woolf",
+   "William Thackeray",
+   "Thomas Hardy",
+   "Henry James",
+   "Mark Twain"
+  ],
+  "source": "Pride and Prejudice"
+ },
+ {
+  "id": "g16",
+  "kind": "author",
+  "sentence": "The novel Don Quixote was written by Miguel de Cervantes.",
+  "gold": "Miguel de Cervantes",
+  "wrong": [
+   "Leo Tolstoy",
+   "Fyodor Dostoevsky",
+   "Charles Dickens",
+   "Victor Hugo",
+   "Gustave Flaubert",
+   "Honoré de Balzac",
+   "Stendhal",
+   "Johann Wolfgang von Goethe",
+   "Jane Austen"
+  ],
+  "source": "Don Quixote"
+ },
+ {
+  "id": "g17",
+  "kind": "year",
+  "sentence": "The Second World War ended in 1945.",
+  "gold": "1945",
+  "wrong": [
+   "1914",
+   "1918",
+   "1939",
+   "1941",
+   "1949",
+   "1953",
+   "1961",
+   "1969",
+   "1989"
+  ],
+  "source": "World War II"
+ },
+ {
+  "id": "g18",
+  "kind": "year",
+  "sentence": "The first human flight into space took place in 1961.",
+  "gold": "1961",
+  "wrong": [
+   "1945",
+   "1957",
+   "1963",
+   "1965",
+   "1969",
+   "1971",
+   "1975",
+   "1981",
+   "1989"
+  ],
+  "source": "Vostok 1"
+ },
+ {
+  "id": "g19",
+  "kind": "year",
+  "sentence": "Saint Petersburg was founded in 1703.",
+  "gold": "1703",
+  "wrong": [
+   "1612",
+   "1682",
+   "1712",
+   "1721",
+   "1762",
+   "1796",
+   "1812",
+   "1825",
+   "1861"
+  ],
+  "source": "Saint Petersburg"
+ },
+ {
+  "id": "g20",
+  "kind": "year",
+  "sentence": "The October Revolution took place in 1917.",
+  "gold": "1917",
+  "wrong": [
+   "1905",
+   "1907",
+   "1912",
+   "1914",
+   "1918",
+   "1921",
+   "1924",
+   "1929",
+   "1933"
+  ],
+  "source": "October Revolution"
+ },
+ {
+  "id": "g21",
+  "kind": "year",
+  "sentence": "The first artificial satellite of the Earth was launched in 1957.",
+  "gold": "1957",
+  "wrong": [
+   "1945",
+   "1949",
+   "1953",
+   "1955",
+   "1959",
+   "1961",
+   "1963",
+   "1965",
+   "1969"
+  ],
+  "source": "Sputnik 1"
+ },
+ {
+  "id": "g22",
+  "kind": "number",
+  "sentence": "There are 1000 metres in one kilometre.",
+  "gold": "1000",
+  "wrong": [
+   "100",
+   "250",
+   "500",
+   "1500",
+   "1609",
+   "1760",
+   "2000",
+   "5000",
+   "10000"
+  ],
+  "source": "Kilometre"
+ },
+ {
+  "id": "g23",
+  "kind": "number",
+  "sentence": "There are 60 minutes in one hour.",
+  "gold": "60",
+  "wrong": [
+   "12",
+   "24",
+   "30",
+   "45",
+   "50",
+   "90",
+   "100",
+   "120",
+   "1440"
+  ],
+  "source": "Hour"
+ },
+ {
+  "id": "g24",
+  "kind": "number",
+  "sentence": "There are 1000 kilograms in one tonne.",
+  "gold": "1000",
+  "wrong": [
+   "100",
+   "200",
+   "500",
+   "907",
+   "1120",
+   "1500",
+   "2000",
+   "2205",
+   "5000"
+  ],
+  "source": "Tonne"
+ },
+ {
+  "id": "g25",
+  "kind": "number",
+  "sentence": "There are 60 seconds in one minute.",
+  "gold": "60",
+  "wrong": [
+   "10",
+   "12",
+   "30",
+   "45",
+   "50",
+   "90",
+   "100",
+   "120",
+   "3600"
+  ],
+  "source": "Minute"
+ },
+ {
+  "id": "g26",
+  "kind": "number",
+  "sentence": "There are 10000 square metres in one hectare.",
+  "gold": "10000",
+  "wrong": [
+   "100",
+   "1000",
+   "2500",
+   "4047",
+   "5000",
+   "8000",
+   "15000",
+   "20000",
+   "100000"
+  ],
+  "source": "Hectare"
+ },
+ {
+  "id": "g27",
+  "kind": "place",
+  "sentence": "The highest mountain on Earth is Everest.",
+  "gold": "Everest",
+  "wrong": [
+   "K2",
+   "Kangchenjunga",
+   "Lhotse",
+   "Makalu",
+   "Cho Oyu",
+   "Denali",
+   "Aconcagua",
+   "Kilimanjaro",
+   "Mont Blanc"
+  ],
+  "source": "Mount Everest"
+ },
+ {
+  "id": "g28",
+  "kind": "place",
+  "sentence": "The largest island on Earth is Greenland.",
+  "gold": "Greenland",
+  "wrong": [
+   "New Guinea",
+   "Borneo",
+   "Madagascar",
+   "Baffin Island",
+   "Sumatra",
+   "Honshu",
+   "Victoria Island",
+   "Great Britain",
+   "Ellesmere Island"
+  ],
+  "source": "Greenland"
+ },
+ {
+  "id": "g29",
+  "kind": "place",
+  "sentence": "The deepest lake in the world is Baikal.",
+  "gold": "Baikal",
+  "wrong": [
+   "Tanganyika",
+   "Caspian Sea",
+   "Vostok",
+   "Superior",
+   "Malawi",
+   "Issyk-Kul",
+   "Titicaca",
+   "Huron",
+   "Michigan"
+  ],
+  "source": "Lake Baikal"
+ },
+ {
+  "id": "g30",
+  "kind": "place",
+  "sentence": "The largest city in Russia by population is Moscow.",
+  "gold": "Moscow",
+  "wrong": [
+   "Saint Petersburg",
+   "Novosibirsk",
+   "Yekaterinburg",
+   "Kazan",
+   "Nizhny Novgorod",
+   "Chelyabinsk",
+   "Samara",
+   "Omsk",
+   "Rostov-on-Don"
+  ],
+  "source": "Moscow"
+ }
+]
