@@ -352,6 +352,8 @@ read its raw output before starting the three seeds. Every run writes its result
     Whether the look follows from what it was reading: the share of looks whose title (its first word, cut to five letters) occurs in the 500 tokens of the stream before the look.
     Done when: the two tables on three seeds. A look counts as its own if on day 2 there are more own looks than on the control day in three seeds of three and at least a third of the titles were not shown.
     Not allowed: to write looks into the stream on its behalf, to reward or prompt a look, to add other actions.
+    Status: not started.
+    Status: in progress (2026-11-17; log entry "Task 34. A look that the world answers", code `experiments/34-look-that-answers/`).
 35. **Length of a day in a world that does not repeat** (task 3 again without its flaw). Question: where does the stream start to degrade when no article is seen twice?
     Method: as task 3 on Gemma, but the world is at least 60 different articles (the 40 English articles of task 39 and the 300 of task 34), 15,000 own tokens, three seeds, the temperature chosen by task 33 (0.9 if task 33 changed nothing).
     Add to the measures of task 3 the repeats counted in words, so that single letters and phrases are told apart.
