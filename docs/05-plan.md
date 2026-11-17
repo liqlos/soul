@@ -444,3 +444,4 @@ read its raw output before starting the three seeds. Every run writes its result
     Done when: the table (binding, `other days`, false memory, the lived and the unlived rewording, general sentences, neutral perplexity, the loss reached) and ten raw rows per condition.
     A night is better than `plain_long` if its mean binding is not lower by more than 0.1 and its false memory is lower on three seeds of three. A rewording carries the fact if the fall on the lived rewordings exceeds the fall on the unlived ones by 0.3 nats per token on three of three.
     Status: not started.
+    Status: in progress (2026-11-17; log entry "Task 43. The night at equal exposure", code `experiments/43-night-at-equal-exposure/`).
