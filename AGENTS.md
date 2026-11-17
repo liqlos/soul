@@ -91,7 +91,7 @@ Do not write your own versions of model loading, surprise measurement, the strea
 - **Precision on the GPU.** With 4-bit weights, the stream with a cache and a full pass diverge by up to 0.1 nat on a single token. This is not an error.
 - **The network.** Wikipedia limits frequent requests (error 429): fetch pages in a batch and keep a margin.
 - **Long commands.** A session may be cut off together with the task: anything longer than a few minutes, run in tmux
-  (`tmux new-session -d -s soul-NN './run.sh'`) and read `out/run.log`.
+  (`tmux new-session -d -s soul-NN './run.sh'`) and read the log of the run (`out/run_<round>.log`).
 - **The served model** on port 8096 handles one request at a time; a second one gets error 409.
 - **A base model does not answer.** Gemma-4-12B base continues a question as text: 0–1 of 30 on general knowledge with no training (task 7). Read memory by surprise
   (the true sentence against the same sentence with other words, plan task 31), and first check the reading where the answer is known.

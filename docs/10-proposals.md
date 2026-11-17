@@ -363,3 +363,14 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
   (4) The worker's proposal of Nov 17 on the echo is accepted as a measurement: its two-minute check is the first step of task 43. The rule of 4.8 itself is not changed until that check and task 34's usefulness of a look are in.
   (5) The points of degradation of task 3 are corrected in `04-established.md` and where the range was quoted: 2,000, 3,000 and 14,000 own tokens by the first segment above 0.1; 5,000, 3,000 and 14,000 by the first of three in a row. A day stays 3000 own tokens until task 35.
 - **Aleksei's decision:** the above was done under his standing instruction; he may reverse any of it with a new entry.
+
+### 2026-11-17. Consistency pass over the documents before the worker goes on
+- **Who:** Aleksei's assistant (the strong model); the reading was done by a second model with no write access, the fixes by the first. On Aleksei's request.
+- **The order changed after the fourth review:** task 43 runs before task 34 (Aleksei: finish the measurement before going on). The entry above still says "after"; this one stands.
+- **Fixed in the plan.** One night is now named for task 34 part B and for task 8: the night that task 43 finds (three different ones were named). Task 42 lost its first part: a probe on the days would read the kind of text, not the writer, and would have passed for the wrong reason.
+  Task 35 has one rule for the point of degradation and the corrected numbers of task 3. Task 34 gets English examples, the day of task 39, and a pass rule against the control day. Task 43: the kept set, the batch, the per-token column and a rule for the rewording are defined; its time is two and a half hours.
+  Task 8: the buffer's threshold is tied to the day's own surprise (tied to the neutral text it would have emptied after one night). Task 37 uses draft 2. The stop rule no longer counts binding, which is already above the floor. Two rows of the table of mechanisms are filled, two added; one row added to the waiting list (the rule of 4.8).
+- **Fixed in the foundation and the README:** the places that still said the writer is marked by channel tokens, that the raw stream and the usefulness of a thought are "not verified", and that the main claim "has not been tested once".
+- **A name:** the "neutral perplexity" of tasks 31–40 is mean surprise in nats per token; from task 43 on it is called neutral surprise.
+- **A correction to what I told Aleksei on Nov 16:** the commits `ac877dc`, `a9af161`, `df8d80a` quoted in the log and the history still exist in this working copy as unreachable objects, so `git show` works here; they are not on GitHub and will not survive a garbage collection.
+- **Left as it is:** in `04-established.md` the results of tasks 32 and 39 stand after the heading "Hypotheses (not tested)"; moving them is a rewrite of the worker's entries and is left for Aleksei's word.

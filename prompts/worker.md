@@ -112,7 +112,7 @@ If this assignment and `AGENTS.md` disagree, the stricter rule applies.
 
 **When to stop and ask Aleksei.** A decision about principles or architecture is needed. A new ability for the being
 or new access is needed. An action cannot be undone: deleting data, other people's files. Task 21 of the plan. The rules contradict each other.
-All available tasks are done. And the stop written in the plan: after tasks 31, 32 and 34, if a night changed none of the three numbers named there, do task 36 (it does not depend on the night), do not go on to task 35 and task 8; write the summary and stop.
+All available tasks are done. And the stop written in the plan: after tasks 43 and 34, if a night gave none of (b), (c) and (d) named there, do task 36 (it does not depend on the night), do not go on to task 35 and task 8; write the summary and stop.
 
 **The waiting list and the table of mechanisms.** Both are at the start of `docs/05-plan.md`. At the end of every task read the waiting list: if your task is in its left column, do what the right column says when it is yours, and put it in the session digest when it is Aleksei's.
 Update the row of the table of mechanisms that your task touched (built, tested, the number in a few words). Pass the seed of the run to `sleep.add_adapter(model, seed=...)`: before Nov 16 the adapter's start was not seeded, and the three seeds of tasks 31, 32 and 39 varied only the order of the data.

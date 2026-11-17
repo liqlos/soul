@@ -47,7 +47,7 @@ There is no goal in words and no target state among these things. What sleep kee
   the attention cache lives from waking to sleep. There are no separate "thoughts" as units either: there is the stream and inputs into it.
 - The world's tokens are recorded exactly as they arrived.
 - Who wrote a token is a physical fact; there is no need to hide it. It should be given to the processing itself, not as a word in the text (principle 12);
-  exactly how is open (4.17). In the first version the lines of both writers are wrapped in channel special tokens; this is temporary scaffolding.
+  exactly how is open (4.17). The first version wrapped the lines of both writers in channel special tokens (chatml); the current model has no such tokens and the stream is bare text, so at present nothing marks the writer (plan, task 42).
 - Observer log (not visible to it): for each token, who wrote it, the probability, the surprise.
 - The current model (Gemma-4-12B base, task 25) has 48 layers: 40 attend only to the last 1024 tokens and 8 (every sixth) to the whole context (its `config.json`).
   The nominal context is 262,144 tokens and a stream of that length fits the card (task 25), but the stream stops being intact after 2–14 thousand of its own tokens (task 3): the limit of a day is set by the stream, not by the memory.
@@ -73,6 +73,7 @@ We went wrong here twice, in different directions (the history is in `09-history
   humans do not have one either (a remark by Aleksei), but they have traces of cognitive operations (Simons, Garrison, Johnson 2017)
   and a filter for correspondence to current reality (Schnider, the orbitofrontal filter). The "who wrote it" mark (the channel) must not be dropped
   before sleep: the channel context is kept during replay, otherwise the line between a guess and perception is erased by the gradient itself.
+  Not so in the nights run so far: with bare text only the loss weights know the writer (task 42).
   We do not require infallibility: a judgment by coherence and a look into the world. The real defect was a different one: after training on cards
   the model stopped doubting altogether and confidently invented the past (experiment B). This is a flaw of the training method; to check whether it remains
   when training on the raw stream and in free run (plan, tasks 7, 10 and 13).
@@ -166,7 +167,10 @@ A caveat: in the experiments of Pan et al. EWC did not protect against interfere
 - sleep changes the manner: free thoughts become three times shorter and more varied;
 - general abilities suffer a little: control set 30/30 → 28/30, perplexity +27% over three nights.
 
-**Not verified:** training on the raw stream instead of cards; retellings instead of storage; per-segment adapters; decay and spring; free run.
+**Measured on the current model** (Gemma-4-12B base; tasks 31, 32, 39, 40): plain replay of the raw stream binds a third to a half of the lived facts and more with more passes, makes a word of the lived day win sentences about days never lived
+(0.7 against 0.2), and leaves the stream that wakes with an empty context as it was; rewordings carry a fact to a new wording (the form not yet controlled); its own continuations kept by 4.8 are echoes.
+
+**Not verified:** retellings instead of storage; per-segment adapters; decay and spring; free run; the recent buffer.
 
 **What is known about sleep in living beings** (sources are in section 12). Replay and dreams are different things: the day is replayed
 in deep sleep, selectively and compressed, while the plots of dreams almost never repeat what was lived (exact reproduction is 1-2% of dreams).
@@ -197,7 +201,7 @@ but to select, generalize and clean up.
 - Only positive fixing; we build no avoidance or punishment.
 - Measured (E6): on new texts the progress is greater for the regular than for noise and for the known; when training continues,
   for the regular the surprise falls further, for noise it grows. Measure on new material, not on what was memorized: form drowns out meaning (E2).
-- Not verified: the usefulness of a thought itself (plan, task 1) and fixing by it (task 11).
+- Measured: the usefulness of a thought is the register, not the content (tasks 1, 28), and on continuations of a lived line it keeps the echo (task 40). Not verified: fixing by it (task 11); the usefulness of a look (task 34).
 
 ### 4.9. Goal, flourishing and the question of consciousness
 

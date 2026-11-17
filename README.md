@@ -57,8 +57,10 @@ Measured so far (each with its flaws, in [what is established](docs/04-establish
 - **Its own thoughts do not yet help it predict the world.** Measured twice, on two models: the gain comes from the register of the text, not its content.
 - **The engineering fits.** A day of 32 thousand tokens trains in about 15 seconds at 11 GiB.
 
-Not shown yet: the claim the whole project rests on, that nights on the lived stream change what the stream does. On the current model
-it has not been tested once. That is the next step: a day, a night, a waking, read without asking the model anything ([plan](docs/05-plan.md)).
+Not shown yet: the claim the whole project rests on, that nights on the lived stream change what the stream does. The first test on the current model
+was negative: one plain night changed only the text it was trained on, and the stream that woke with an empty memory wrote what it writes with no night.
+A night does tie a lived word to its fact in a third to a half of the cases, more with more passes, and with it comes false memory. What kind of night
+keeps the gist and not the letter is the question now ([plan](docs/05-plan.md)).
 
 ## Hardware and model
 

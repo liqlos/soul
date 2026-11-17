@@ -32,7 +32,7 @@ The foundation (01, 02, 03, 09) is changed only by Aleksei; for everyone else, t
 - The model of the project is Gemma-4-12B base in 4 bits (task 25, Aleksei's decision of Nov 15). Earlier results on the Qwen chat model are about another model.
 - Six tasks ran on it (4, 26, 27, 3, 28, 7). Together: before any night it continues web pages — no voice of its own, no actions, no answers to questions, its own text does not help it predict the world,
   and the stream stays intact for 2–14 thousand own tokens. Training fits with room to spare (a day of 32K tokens in about 15 s). Task 7 failed as a measurement: a base model cannot be asked questions.
-- The concept's main claim — nights on the lived stream change what the stream does — has not been tested on this model yet. The plan (version of Nov 16) goes straight to it:
+- The concept's main claim — nights on the lived stream change what the stream does — was tested once (tasks 32, 39: one plain night changes only the text it was trained on). The plan goes on with the night (task 43) and then:
   task 31 (memory read by surprise), 32 (the first small cycle), 33 (tail tokens and the temperature), 34 (a look that the world answers), 35 (length of a day), then 8 and 5.
 - The review behind this order, the decisions on the open proposals and what is needed from Aleksei: `docs/10-proposals.md`, entries of Nov 16. What each session did: `SESSIONS.md`.
 - A second review of Nov 16 tightened the reading of memory (task 31 now tells binding from familiarity), wrote down what a night gives trivially and what counts as evidence (plan, "How to read the three results"),

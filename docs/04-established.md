@@ -91,7 +91,7 @@ Each item is one run unless stated otherwise.
 - The architecture of section 4 as a whole.
 - One measure (surprise) and one question ("did what follows become less surprising") are enough to select input,
   to fix thoughts, to build trust in sources and to choose the best night.
-- The stream degrades as working memory fills; this is what sets the length of a "day".
+- The stream degrades as working memory fills; this is what sets the length of a "day". (Not so on Gemma: it degrades after 2–14 thousand own tokens with a third of the memory used, task 3.)
 - A continuous, appended context gives a more coherent stream than a window of the last entries.
 - Training on the raw stream does not produce false memories the way cards do. (Not supported by tasks 31 and 39: a word of the lived day wins sentences about days never lived in 0.72–0.73 after the diary night against 0.84–0.85 after the cards and 0.23–0.27 with no night.)
 - Its own retellings during sleep hold the old without storing it.

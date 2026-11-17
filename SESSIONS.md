@@ -91,3 +91,7 @@ One task, done, committed, GPU returned, `bin/check.sh` says "All good."
 - **Proposals added:** none. The plan asks for a proposal on a cut of the tail only if the tail is the cause, and it is not.
 - **Needed from Aleksei.** (1) The waiting-list row for task 33 has fired: the decision on a cut of the tail in `soul.stream.Stream.think` — the measurement says a cut would remove the exits from a rut, so my reading is "no cut", but the shared code is his. (2) Still open: the form of the night for 4.7 after task 40, the first-launch text, the answering layer of task 34, the verdict on the route.
 - **Where to start next time.** Task 34 (a look that the world answers): part A with the layer against no layer, part B a night on a day with ten looks, day 2 with the layer on; it needs the English titles of 300 more articles fetched before the run.
+
+## 2026-11-17. Review by the strong model, no experiments
+
+The documents were read through by a second model for contradictions; the fixes are in `docs/10-proposals.md` (entry "Consistency pass"). **Where to start next time is task 43, not task 34** as the entry above says: the fair second round of the night goes first.

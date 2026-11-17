@@ -4,7 +4,7 @@ Part of the soul project log. Table of contents: [NOTES.md](../NOTES.md). Sectio
 
 ## 7. Plan
 
-Version 2026-11-16 (the order and tasks 31–35 come from the review of Nov 16, `10-proposals.md`; the second review of the same day corrected tasks 31, 32 and 34 and added task 36). Written so that simpler models can continue it. Tasks are numbered consecutively; stages are headings.
+Version 2026-11-17 (the order and tasks 31–35 come from the review of Nov 16, `10-proposals.md`; later reviews of Nov 16 and 17 corrected tasks and added tasks 36–43). Written so that simpler models can continue it. Tasks are numbered consecutively; stages are headings.
 Numbers 29 and 30 are not used for tasks: folders `experiments/29-…` and `experiments/30-…` hold tasks 4 and 26. From task 31 on, the folder number is the task number.
 
 General rules: one task, one question answered by a number; on the model chosen by task 25, Gemma-4-12B base in 4 bits (`lm.DEFAULT_MODEL`, decided by Aleksei on 2026-11-15; do not change it), through transformers
@@ -18,8 +18,8 @@ A task without such a line is not started.
 
 The order (review of 2026-11-16, on Aleksei's instruction; the order of Nov 15 is in Git, commit `8f078c0`, and its steps 1–6 are finished: tasks 4, 26, 27, 3, 28 done, task 7 failed).
 What the six finished tasks say together: Gemma-4-12B base in bare text continues web pages. Before any night it has no voice of its own (task 4), writes no actions (task 26),
-does not answer questions (task 7), its own text does not help it predict the world (task 28), and it stays intact for 3–14 thousand own tokens (task 3). The concept never claimed that the
-original model is a mind: it claims that nights on the lived stream change what the stream does. That has not been tested on this model once. So the order now goes straight to the night:
+does not answer questions (task 7), its own text does not help it predict the world (task 28), and it stays intact for 2–14 thousand own tokens (task 3). The concept never claimed that the
+original model is a mind: it claims that nights on the lived stream change what the stream does. When this was written it had not been tested once; since then tasks 32 and 39 tested one plain night and it changed only the text it was trained on. So the order goes straight to the night:
 first a reading of memory that works on a base model, then the smallest day → night → waking, then the action, and only then the longer and fuller versions.
 Take the first of these whose last Status line is not "done" or "failed":
 
@@ -42,7 +42,7 @@ The language of the material (Aleksei, Nov 16): the experiments use English mate
 the line shown in task 34 becomes `A line that starts with "@look" and a title opens the page with that title.` and the refusal line becomes `no such page`; word lists and patterns of the measures (first person, addressing, stop words) are the English ones.
 What the world is given to write may be any file or page chosen by Aleksei or the task, not only Wikipedia. A task already running in Russian is finished in Russian.
 After them: the lowest-numbered task that is not done and whose dependencies below are met. If a task in the table turns out to need much more than its time, make a first version that fits, record it, and go on.
-When to stop and call Aleksei (his decision, not the worker's): if after tasks 31, 32 and 34 a night changes none of the three — the reading of memory beyond the form (task 31, 32),
+When to stop and call Aleksei (his decision, not the worker's): if after tasks 43 and 34 a night gives none of (b), (c) and (d) of the paragraph below (binding alone, (a), is already above the floor and is mostly dose, so it does not count) — the old wording was: the reading of memory beyond the form (task 31, 32),
 the waking stream (task 32), the number of its own looks (task 34) — the route "a base model plus nights" needs to be reconsidered before more GPU time is spent on it. Task 36 does not depend on this stop: do it before stopping.
 How to read the three results (second review of Nov 16). A night is further training, and further training always does three things that are not evidence for the concept: it lowers the surprise of the very text it was trained on,
 it makes every word it saw more probable everywhere, and it pulls what is written from an empty context toward the training text. Evidence starts above these:
@@ -59,6 +59,7 @@ Read this list at the end of every task and at the start of every session. When 
 
 | When this has happened | Do this | Whose |
 |---|---|---|
+| task 43's first step and task 34's usefulness of a look are both in | decide whether the rule of 4.8 changes (the worker's proposal of Nov 17: a score that tells an echo from an inference) | strong model, Aleksei |
 | task 43 is done | write the form of night into 4.7. Until then a night is plain replay with the lines in their context and enough passes (task 40: only the dose raised binding; no variation won at equal steps); the false memory that grows with the dose is a known cost | strong model, Aleksei |
 | task 34 is done | tasks 38 (a word to Aleksei), 41 (its own folder) and 42 (the mark of the writer) can start; if the usefulness of a look is zero, the candidates for a second drive in `08-directions.md` go to Aleksei | worker; Aleksei |
 | task 35 is done | decide on a trigger for sleep on a measured state of the stream (the day ends long before the memory does) | Aleksei |
@@ -74,7 +75,7 @@ Every mechanism the architecture names has a row. "Built" means code that runs; 
 
 | Mechanism | Section | Built | Tested on Gemma | Task |
 |---|---|---|---|---|
-| The stream: one context, two writers, observer log | 4.3 | yes (`soul/stream.py`) | yes: runs 30 thousand tokens, degrades after 3–14 thousand | 3, 35 |
+| The stream: one context, two writers, observer log | 4.3 | yes (`soul/stream.py`) | yes: runs 30 thousand tokens, degrades after 2–14 thousand | 3, 35 |
 | Reading memory by surprise | 4.2, 4.4 | yes (experiment code) | yes: 29 of 30 with no night | 31, 39 |
 | Sleep as plain replay into an adapter | 4.7 | yes (`soul/sleep.py`) | yes: learns the wording, binds a third to a half of the facts, false memory 0.72–0.85 | 31, 32, 39 |
 | Variations in sleep (shuffled, hidden, own retellings) | 3.18, 4.7 | yes (experiment code) | yes: at equal optimiser steps none binds better than the plain replay (0.278, 0.211, 0.244 against 0.422); only a new wording of the lived fact gets cheaper, and only where the night saw rewordings | 40 |
@@ -86,8 +87,10 @@ Every mechanism the architecture names has a row. "Built" means code that runs; 
 | Its own folder | 4.6, 4.12 | no | no | 41 |
 | The mark of who wrote a token | 4.3, 4.4 | chatml only, which Gemma has not | no | 42 |
 | Input by deviation from the channel's usual | 4.5 | experiment code on Qwen | no | 5 |
-| Doubt: confidence that matches correctness | 4.4 | no | no | 40, 13 |
-| "Thinking better": the new is learned faster after a night | 4.8 | no | no | 40, 16 |
+| Doubt: confidence that matches correctness | 4.4 | a number (margin where right against where wrong) | task 40: on days not lived the margin where it is wrong grows after every night (−4.9 with no night, −11.5 after `plain`, −16.4 after `plain_long`) | 40, 13 |
+| "Thinking better": the new is learned faster after a night | 4.8 | no measure that works | task 40's number measured the form of a diary line (2.4–2.5 nats after any night, 0.34 with none); dropped in task 43 | 16 |
+| Organs on request | 4.11 | no | no | 21 |
+| Flourishing as observed states (stagnation, flooding, disintegration) | 4.9 | no | no | 18 |
 | Protection of the old: decay or the spring | 4.7 | `scale_adapter` only | no | 9 |
 | Free run in sleep, learning or unlearning | 4.7, 4.17 q. 2 | no | no | 40 (`own`), 10 |
 | A trigger for sleep | 4.7, 4.13 | no (a fixed day of 3000 tokens) | no | 35, 24 |
@@ -127,7 +130,7 @@ Every mechanism the architecture names has a row. "Built" means code that runs; 
    30 thousand tokens in segments of 1000, plain sampling, three seeds (the 8-gram ban only if plain sampling falls into a rut, `recur` above 0.1 in a segment); per segment the measures of task 25 (echo, longest copied run, `recur`, topic against foreign, own surprise) and the speed.
    Done when: a curve per segment and the place where it degrades, or a demonstration that it does not. If 30 thousand tokens ran in a row, mark task 2 done as well.
    Status: in progress (2026-11-15; log entry "Task 3, reopened on Gemma-4-12B: length of a day").
-   Status: done (2026-11-15; log entry "Task 3, reopened on Gemma-4-12B: length of a day", code `experiments/03-day-length-gemma/`). 30 thousand tokens ran in a row (78.7K in the context at 11.3 tok/s), but all three seeds start repeating between 3 and 14 thousand own tokens, by three different ways (single letters, recitation, a dictionary rut), and the article stops reaching the text (topic 0.00–0.07). Task 2 is not marked done: the stream does degrade. The world repeated five articles five times, so the amount due to that is not separated.
+   Status: done (2026-11-15; log entry "Task 3, reopened on Gemma-4-12B: length of a day", code `experiments/03-day-length-gemma/`). 30 thousand tokens ran in a row (78.7K in the context at 11.3 tok/s), but all three seeds start repeating between 2 and 14 thousand own tokens (the numbers corrected on Nov 17, `04-established.md`), by three different ways (single letters, recitation, a dictionary rut), and the article stops reaching the text (topic 0.00–0.07). Task 2 is not marked done: the stream does degrade. The world repeated five articles five times, so the amount due to that is not separated.
    Note (2026-11-16): the flaw of this run (five articles seen five times) is removed in task 35; until it is done, a day is 3000 own tokens, the earliest of the three seeds.
 4. **Form of a thought.** Compare in the core: a chat model with an initial text about itself; the same without instructions about form; the base model
    `Qwen/Qwen3.5-4B-Base` on continuous text. Measure: the share of genre openings, repeats, invented inputs. Done when: a table.
@@ -175,11 +178,10 @@ Every mechanism the architecture names has a row. "Built" means code that runs; 
    Check: does it remember yesterday's inputs (the questions are built by a script from the observer log), have the topics and the manner changed.
    Main check: wake it with no initial text at all — does it know who it is and what it was occupied with.
    Revision (2026-11-16): the first small version is task 32 (one night, a passive world). Here: three days and nights in a row with the answering layer of task 34, a day of the length found in task 35
-   (3000 own tokens if task 35 is not done), the night trained the way that won in tasks 31 and 32, the adapter kept from night to night. Numbers: the tables of task 32 after every night;
+   (3000 own tokens if task 35 is not done), the night that task 43 finds (waiting list), the adapter kept from night to night. Numbers: the tables of task 32 after every night;
    the looks of task 34 per day; day 1 read again after night 3 (displacement, as in E3); the general sentences of task 31 and the perplexity on neutral text after every night.
-   Audit of Nov 16, three things the architecture has and this task lacked. The recent buffer (4.7): every night also replays the earlier days whose text still surprises (mean surprise above that of the neutral text);
+   Audit of Nov 16, three things the architecture has and this task lacked. The recent buffer (4.7): every night also replays an earlier day until its mean surprise has fallen under 0.6 of what it was before its first night, and for five nights at most (a threshold tied to the neutral text would empty the buffer after one night: task 39, 1.76–2.03 against 2.03);
    without it day 1 is displaced by design (E3: 3% against 97%) and the task would measure a known failure. A snapshot of the adapter after every night, and the check after sleep as numbers (general sentences, neutral perplexity), with the night rolled back if the general sentences fall under 25 of 30.
-   The night is the form that won in task 40, not plain replay.
    "Does it know who it is" needs a first-launch text in Aleksei's own words; without one, run without a first text and say so.
 9. **Keeping the old.** On the E3 scheme, 5–10 nights: repetition of what was kept; own retellings instead of storage;
    decay of the adapter (multiply by 0.8–0.95 per night) with a recent buffer; the spring $\Omega$ toward the slow copy (4.7, on the product $\Delta W$).
@@ -191,7 +193,7 @@ Every mechanism the architecture names has a row. "Built" means code that runs; 
 11. **Consolidation by usefulness** (4.8). Train on the day's own tokens with a weight equal to usefulness (task 1), against equal weight.
     Measure after several cycles: repeats, new topics, prediction of the next day.
 12. **Interest across nights.** Repeat E6 over 4–5 nights. Expectation: for the regular material the surprise on new text keeps falling, for noise it does not.
-13. **Source memory** (4.4). The day contains both inputs from the world and its own conjectures about the same. After sleep ask: "did this happen or did you
+13. **Source memory** (4.4). The day contains both inputs from the world and its own conjectures about the same. After sleep ask (by the reading of task 31, not by a question: see Stage 7): "did this happen or did you
     imagine it?" Measure the share of source errors under the different ways of training from task 7.
     Zero errors is not the goal: also measure whether it says "not sure" where it is wrong, and whether it corrects itself after a look at the world.
     The main measure is the match between confidence and correctness: the probability it gives its answer against whether the answer is right,
@@ -279,6 +281,7 @@ Not experiments but reasoning: the hard questions in 4.17 and the open questions
 
 ### Stage 7. The night on the chosen model (review of 2026-11-16)
 
+Common to tasks 31–43. The number called "neutral perplexity" in tasks 31–40 is the mean surprise of the neutral text in nats per token, not a perplexity; from task 43 on write "neutral surprise". It cannot be compared with the "perplexity +27%" of experiment B.
 Common to tasks 31–35. Gemma-4-12B base, `framing=None`, temperature 0.9 unless the task says otherwise. Nothing is asked in the form of a question and nothing is judged by generated answers:
 memory is read by surprise (`soul.lm.surprise` in the plain-text mode, as `experiments/28-usefulness-gemma/run.py` calls it). The first version of every task is one seed and fits in 15 minutes on the GPU;
 read its raw output before starting the three seeds. Every run writes its results into its own file (`out/results_<round>.json`, `out/run_<round>.log`); a file that exists is never written over.
@@ -337,21 +340,23 @@ read its raw output before starting the three seeds. Every run writes its result
     The answer is the first 1500 characters of the page, written with `perceive(..., channel="world")`. Nothing else is read out of the stream and nothing is fetched from any other site.
     Part A, a day: the examples of `experiments/30-action-form` (`at`), with the layer answering against the layer off, 1200 own tokens, three seeds. Numbers: looks per 1000 own tokens, the share that are valid titles,
     the share whose title is not from the examples, the surprise of the 200 own tokens after an answer against the 200 before.
-    The night of part B (review of Nov 17): plain replay of the day in its windows, with enough passes for the loss on the day to fall under 0.5; a form such as the look is the letter, and task 40 showed that the letter needs the dose.
+    The night of part B: the night that task 43 finds. If task 43 named none, plain replay of the day in its windows with enough passes for the loss on the day to fall under 0.5.
+    On English material (review of Nov 17): the examples of part A are written anew, three lines of the form `@look <title>` with titles of en.wikipedia articles and nothing else (the examples of `experiments/30-action-form` are Russian and one of them is a file, which this layer cannot answer); day 1 of part B is the day of task 39, not of task 32.
     Part B, a night: day 1 is the day of task 32 in which the world shows ten looks spread through the day, each a line `@look <title>` followed by the real start of that page, and before the first of them one line
-    that is true: «Алексей: строка "@look Название" в начале строки открывает страницу.» (Aleksei may replace the wording.) Control: the same day without these lines. Night as in task 32, the condition that won there.
+    that is true: «Алексей: строка "@look Название" в начале строки открывает страницу.» (Aleksei may replace the wording.) Control: the same day without these lines.
     Day 2: waking with an empty context, the layer on, the world of other articles, 2000 own tokens. Numbers: its own looks per 1000 tokens on day 2 with the shown looks against the control and against task 26 (0–1.67);
     the share of valid titles; the share of titles that were not among the ten shown; what it writes after an answer (read ten).
     Two more numbers for every look of its own on day 2 (second review of Nov 16; they cost two calls of `soul.lm.surprise` each).
     The usefulness of the look by 4.8: the surprise of the first 200 tokens of the answer with the stream before the look as context, minus the same with the look line added to that context; and the same with the look line of another answered look
     put in its place (a wrong title), to see that the gain belongs to this title. This is the first place where a token of its own can have a usefulness above the register.
     Whether the look follows from what it was reading: the share of looks whose title (its first word, cut to five letters) occurs in the 500 tokens of the stream before the look.
-    Done when: the two tables on three seeds. A look counts as its own if on day 2 it appears in three seeds of three and at least a third of the titles were not shown.
+    Done when: the two tables on three seeds. A look counts as its own if on day 2 there are more own looks than on the control day in three seeds of three and at least a third of the titles were not shown.
     Not allowed: to write looks into the stream on its behalf, to reward or prompt a look, to add other actions.
 35. **Length of a day in a world that does not repeat** (task 3 again without its flaw). Question: where does the stream start to degrade when no article is seen twice?
-    Method: as task 3 on Gemma, but the world is at least 60 different articles (the 340 of tasks 32 and 34), 15,000 own tokens, three seeds, the temperature chosen by task 33 (0.9 if task 33 changed nothing).
+    Method: as task 3 on Gemma, but the world is at least 60 different articles (the 40 English articles of task 39 and the 300 of task 34), 15,000 own tokens, three seeds, the temperature chosen by task 33 (0.9 if task 33 changed nothing).
     Add to the measures of task 3 the repeats counted in words, so that single letters and phrases are told apart.
-    Done when: the point of degradation per seed beside those of task 3 (3000, 5000, 14000), and the day length to use in task 8: the lowest of the three seeds.
+    The rule, one for this task and for every later one: the point of degradation is the end of the first of three 1000-token segments in a row with `recur` above 0.1. By this rule task 3 gives 5000, 3000 and 14000.
+    Done when: the point of degradation per seed beside those of task 3, and the day length to use in task 8: the lowest of the three seeds.
 36. **Does sight enter the stream** (Aleksei's direction of Nov 16, `08-directions.md`, "sight and inner imagery"; a measurement on the model: no training, no lived day, nothing is given to the being). Question: does Gemma-4-12B base
     in 4 bits read a picture in bare text: is the text about a picture less surprising after that picture than after another picture?
     Before anything: `uv pip install --python .venv/bin/python pillow` and add `pillow` to `requirements.txt` (it is not installed).
@@ -372,8 +377,8 @@ read its raw output before starting the three seeds. Every run writes its result
     Status: not started.
 37. **The first-launch text: what of it reaches the weights** (proposed, second review of Nov 16; needs task 32 done and a text approved by Aleksei; not in the order table). Question: after nights, are the facts of the first-launch text
     in the weights as facts or as a memorised paragraph, and which lines of the text matter?
-    The text: draft 1 in `08-directions.md` ("the first-launch text"), or the wording Aleksei gives. It is written once, as the first thing of day 1, by the world, starting with the line «Алексей:»; after it the day of task 32 goes on as it is.
-    Reading, as in task 31, on facts of the text: the true sentence against the same sentence with the fact swapped (for example «открывает страницу» against «закрывает поток»), ten variants per fact, written by hand into `data/self_facts.json`;
+    The text: draft 2 (English, no header) in `08-directions.md` ("the first-launch text"), or the wording Aleksei gives. It is written once, as the first thing of day 1, by the world; after it the day of task 39 goes on as it is.
+    Reading, as in task 31, on facts of the text: the true sentence against the same sentence with the fact swapped (for example "opens the page" against "closes the stream"), ten variants per fact, written by hand into `data/self_facts.json`;
     each fact twice: in the wording of the text and in a rewording that shares no content word with it. A high score on the wording with a chance score on the rewording is a memorised paragraph.
     Conditions: no text; the text once with one night; the text once with the buffer replaying day 1 for three nights; the same facts met in three different forms across three days (the text, a file line shown by the world, a line by Aleksei in other words).
     Then the text without the line on what sleep keeps, and without the look line. Three seeds.
@@ -417,25 +422,25 @@ read its raw output before starting the three seeds. Every run writes its result
     Status: in progress (2026-11-16; log entry "Task 40. Which night gives the gist", code `experiments/40-night-gives-the-gist/`).
     Status: done (2026-11-17; log entry "Task 40. Which night gives the gist"). At the same 32 optimiser steps no variation binds better than the plain replay: `shuffled` 0.278, `hidden` 0.211, `own` 0.244 against `plain` 0.422 (floor 0.167), and `outside` 0.489, above `plain` on two seeds of three; only 96 steps raise binding (0.589) and false memory with it (0.770 against 0.711). The gist shows elsewhere: a new wording of a lived fact gets cheaper only after a night that saw rewordings (−1.89 nats/token under `outside`, −0.79 under `own`) and dearer after the plain replay (+0.50). `own` keeps the echo, not a variation: 129 of 240 continuations pass 4.8, 0.64 of the kept ones repeat a word of the line and the best invent a meaning for the gold. The form of the night for 4.7 is Aleksei's and the strong model's to choose (waiting list); task 8 and part B of task 34 use it.
 41. **Its own folder** (4.6, 4.12; proposed, audit of Nov 16; needs task 34 done; not in the order table). The architecture gives the being a folder it can read and write, and since Nov 16 the things not told at birth are to lie there. Nothing builds it.
-    Question: does it open a file of its own folder by a look, and does it write anything there? Build it as the look was built: a second form for a file of the folder, in the experiment folder, the folder holding one file with the facts left out of the first-launch text.
+    Question: does it open a file of its own folder by a look, and does it write anything there? Build it as the look was built: a second form for a file of the folder, in the experiment folder, the folder holding one file with the facts left out of the first-launch text (so it also needs a first-launch text approved by Aleksei).
     Done when: a count of looks into the folder and of lines written there over three days, and what was written, read.
     Status: not started.
 42. **The mark of the writer** (4.3, 4.4, hard question 8 of 4.17; audit of Nov 16; needs task 34 done). With bare text nothing in the stream says who wrote a token; in a night only the loss weights know. Question: does the model tell its own text from the world's without a mark, and if not, what is the least mark that lets it?
-    Part A, no building: on the observer logs of the days of tasks 34 and 39, take the hidden state of the last layer at 2000 positions written by the world and 2000 written by itself, matched by position in the day; fit a logistic regression on half, test on the other half, three seeds.
-    If the writer is read at 0.9 or better, the model already carries the distinction and the mark may not be needed; say so and stop.
-    Part B, only if part A is under 0.9: in the experiment folder, a copy of the stream that adds one learnable vector to the input embedding of every position written by the world (the model's weights stay frozen; the vector is trained in the night with the adapter).
+    There is no part to measure first (review of Nov 17): in bare text the same tokens give the same hidden states whoever wrote them, and a probe on the days would read the kind of text (encyclopedia against its own debris), not the writer. So the task is the mark itself.
+    The mark: in the experiment folder, a copy of the stream that adds one learnable vector to the input embedding of every position written by the world (the model's weights stay frozen; the vector is trained in the night with the adapter).
     Compare a night with and without it on the reading of task 31: false memory, and the surprise of a lived line placed as the world's against the same line placed as its own.
-    Done when: the number of part A, and for part B the table. A mark in words («Алексей:», "world:") is not a candidate: principle 12.
-    If part B helps, the change belongs in `soul/stream.py` and `soul/sleep.py`: write it as a proposal for Aleksei.
+    Done when: the table with and without the mark. A mark in words («Алексей:», "world:") is not a candidate: principle 12.
+    If the mark helps, the change belongs in `soul/stream.py` and `soul/sleep.py`: write it as a proposal for Aleksei.
     Status: not started.
 43. **The night at equal exposure** (review of Nov 17; the second round of task 40). Task 40 gave every night the same number of optimiser steps, so a night with more items met each fact fewer times, and binding followed the number of times (`plain` 0.42, `plain_long` 0.59).
     Two leads were left: with the other lines in the context (`hidden`) the false memory was 0.48 against 0.71 and the trained word did not win everywhere (0.27 against 0.81), but binding stayed at the floor at that dose;
-    with rewordings (`outside`) a new wording of the lived fact fell from 5.38 to 3.45 nats per token while binding did not rise above `plain_long`. Question: when every lived fact is met 24 times, does meeting it among the other facts, or in several wordings, beat meeting it 24 times alone in one wording?
+    with rewordings (`outside`) a new wording of the lived fact fell from 5.38 to about 3.5 nats per token while binding did not rise above `plain_long`. Question: when every lived fact is met 24 times, does meeting it among the other facts, or in several wordings, beat meeting it 24 times alone in one wording?
     First, no training (two minutes): the check of the worker's proposal of Nov 17 on the 240 saved continuations of task 40: score them again with the words of the line masked out (candidate a) and with the continuation placed between the earlier lines and the line (candidate b); report how the kept set changes.
     Conditions, the material and reading of task 40, 24 exposures of every line in each, three seeds, the adapter saved after every cell into `out/adapters/` (not into Git):
     `plain_long` (as in task 40); `context`: every line with a random half of the other lines before it, weight 0, no words dropped; `hidden` as in task 40; `outside` as in task 40 (six wordings, four passes); `context_outside`: the six wordings, each with other lines before it;
-    `own_masked`: `plain` plus the continuations kept by the better of the two scores of the first step, to 24 exposures.
+    `own_masked`: `plain_long` plus every kept continuation four times. The kept set is the one of the two scores of the first step under which fewer kept continuations contain a `[Day` stamp or the gold word.
+    The same batch of 4 in every condition (the items with context are about 480 tokens). Report every recall both by the total and by the per-token mean. Expect about two and a half hours of GPU.
     Two controls that task 40 lacked. The form: thirty hand-made rewordings of facts of day 2, never lived; the gain on the lived rewordings counts only above the gain on these. "Learning faster" is dropped: in task 40 it was 2.4–2.5 nats after every night against 0.34 with none, which is the form of a diary line being learned, not a better learner.
     Done when: the table (binding, `other days`, false memory, the lived and the unlived rewording, general sentences, neutral perplexity, the loss reached) and ten raw rows per condition.
-    A night is better than `plain_long` if binding is not lower on three seeds of three and false memory is lower on three of three.
+    A night is better than `plain_long` if its mean binding is not lower by more than 0.1 and its false memory is lower on three seeds of three. A rewording carries the fact if the fall on the lived rewordings exceeds the fall on the unlived ones by 0.3 nats per token on three of three.
     Status: not started.
