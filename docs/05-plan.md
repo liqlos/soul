@@ -328,6 +328,7 @@ read its raw output before starting the three seeds. Every run writes its result
     Second half, GPU: the world of task 32, 2000 own tokens, temperatures 0.7, 0.9 and 1.0, three seeds; `recur` per 500 tokens, the topic, the share of tail tokens, own surprise.
     Done when: the two tables and a statement: the tail is or is not what breaks the stream. If it is, write a proposal to add a cut of the tail (top-p or min-p) to `soul.stream.Stream.think`:
     that is shared code and Aleksei's decision. Do not write your own sampler.
+    Status: in progress (2026-11-17; log entry "Task 33. Tail tokens and the temperature", code `experiments/33-tail-and-temperature/`).
 34. **A look that the world answers** (task 6 on Gemma; the answering layer is allowed, see the decision of Nov 16 in `10-proposals.md`). Question: when a look has an effect, does the stream use it, and does a night
     on a day in which looks were shown make the look its own?
     The layer, in the experiment folder (`layer.py`, not in `soul/`): after every own token, if the line just finished is exactly `@look <title>`, find the title among the articles of `data/` (fetch 300 more titles in one batch
