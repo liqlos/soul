@@ -62,6 +62,8 @@ it is not a rule about the being, which has no assigned language and may be give
 A task that is already running in Russian is finished in Russian and its entry says so. Wherever a later task in the plan names `ru.wikipedia.org` or quotes a Russian line, use `en.wikipedia.org` and the English line given in the plan's paragraph "The language of the material".
 What the world is given to write may come from any source Aleksei or the task chooses, not only Wikipedia; its own look is still limited to the list of sites in the experiment code.
 
+**First of all, once: free the disk.** If `df` shows less than 150 GB free, do step 0 of task 44 before any other work: delete from the model cache the four models that task 25 rejected, exactly as that step says, and nothing else. It needs no GPU.
+
 **Which task next.** The order is the table at the start of `docs/05-plan.md` (version of 2026-11-17: the stop rule fired after tasks 43 and 34; by Aleksei's decision the next task is 44, and tasks 35 and 8 wait for his choice of the carrier); take the first task in it that is not done, and after the table the lowest-numbered task whose dependencies are met.
 The method of tasks 31–36 is written in the plan under "Stage 7"; follow it as written, and write your own expectation in the log before the run. The plan also says how to read the results of a night ("How to read the three results"): report the numbers it names beside the expected ones, and leave the verdict on the route to Aleksei.
 The last Status line of a task is the one that counts: a task whose last line is "reopened" is not done. Do not delete or edit the old status lines; when you finish, add a new line under it
