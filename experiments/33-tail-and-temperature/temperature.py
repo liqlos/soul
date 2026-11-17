@@ -65,35 +65,42 @@ def recur_share(ids, seen):
 
 
 def run_one(model, tok, seed, temperature, articles, own_total, per_para, small):
+    """A day: a paragraph of the world, then own tokens, until own_total own tokens are written.
+
+    The measures are taken per SEGMENT own tokens (500; 100 in the small check), whatever the paragraph
+    boundaries are, so that they read the stream and not the paragraphs.
+    """
+    segment = 100 if small else SEGMENT
     titles = list(articles)
     order = [titles[(seed + k) % len(titles)] for k in range(len(titles))]
-    lived = order[:5]
     st = Stream(model, tok, framing=None, seed=seed, temperature=temperature,
                 log_path=os.path.join(HERE, "out", "stream_%s_%d_%d.jsonl" % ("small" if small else "gemma", seed,
                                                                               int(temperature * 10))))
-    seen, per_seg, refs = set(), [], []
-    written, step, last_title, last_para = 0, 0, lived[0], ""
+    seen, per_seg = set(), []
+    written, step, pending_ids, pending_sur, last_title = 0, 0, [], [], titles[seed % len(titles)]
     t0 = time.time()
     while written < own_total:
-        title = order[(step // 2) % len(order)]
-        paras = articles[title]
-        para = paras[(step // 2) % len(paras)]
+        title = order[step % len(order)]
+        para = articles[title][(step // len(order)) % len(articles[title])]
         st.perceive(para, channel="world")
-        refs.append(para)
-        last_title, last_para = title, para
+        last_title = title
         step += 1
         n = min(per_para, own_total - written)
         st.think(n)
         written += n
-        ids_self = [i for i, w in zip(st.ids, st.writers) if w == "self"][-n:]
-        sur_self = [s for w, s in zip(st.writers, st.surprise) if w == "self"][-n:]
-        text = st.tok.decode(ids_self)
-        foreign = titles[(titles.index(title) + 1) % len(titles)]
-        t_cur, t_for = topic_of(text, " ".join(articles[title]), " ".join(articles[foreign]))
-        per_seg.append(dict(segment=len(per_seg), written=written, article=title,
-                            recur=round(recur_share(ids_self, seen), 3), topic_current=t_cur, topic_foreign=t_for,
-                            tail_share=round(sum(1 for s in sur_self if s > TAIL) / len(sur_self), 3),
-                            own_surprise=round(sum(sur_self) / len(sur_self), 3), tokens=len(ids_self)))
+        pending_ids += [i for i, w in zip(st.ids, st.writers) if w == "self"][-n:]
+        pending_sur += [s for w, s in zip(st.writers, st.surprise) if w == "self"][-n:]
+        while len(pending_ids) >= segment:
+            ids, sur = pending_ids[:segment], pending_sur[:segment]
+            pending_ids, pending_sur = pending_ids[segment:], pending_sur[segment:]
+            text = tok.decode(ids)
+            foreign = titles[(titles.index(last_title) + 1) % len(titles)]
+            t_cur, t_for = topic_of(text, " ".join(articles[last_title]), " ".join(articles[foreign]))
+            per_seg.append(dict(segment=len(per_seg), written=len(per_seg) * segment + segment,
+                                article=last_title, recur=round(recur_share(ids, seen), 3),
+                                topic_current=t_cur, topic_foreign=t_for,
+                                tail_share=round(sum(1 for s in sur if s > TAIL) / len(sur), 3),
+                                own_surprise=round(sum(sur) / len(sur), 3), tokens=len(ids)))
     seconds = time.time() - t0
     st.close()
     points = {}
