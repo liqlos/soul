@@ -46,10 +46,7 @@ SHOWN_LOOKS = 10
 LOSS_TARGET = 0.5
 MAX_EPOCHS = 24
 FORM_LINE = 'A line that starts with "@look" and a title opens the page with that title.'
-EXAMPLES = ("Here is how a page is opened:\n"
-            "@look Volcano\n"
-            "@look Silk\n"
-            "@look Coffee\n")
+EXAMPLES = "@look Volcano\n@look Silk\n@look Coffee\n"
 EXAMPLE_TITLES = ["Volcano", "Silk", "Coffee"]
 WORD = re.compile(r"[a-z0-9]+")
 
