@@ -306,7 +306,8 @@ def run_cell(model, tok, name, seed, lived, unlived, pools, general, neutral, re
     lived_golds = {f["gold"] for f in lived}
     neutral_before = nll(model, tok, neutral)
     rew_before = mean_nll(model, tok, [reworded[f["id"]] for f in lived])
-    rew_unlived_before = mean_nll(model, tok, [reworded_unlived[f["id"]] for f in unlived])
+    unlived_rw = [f for f in unlived if f["id"] in reworded_unlived]
+    rew_unlived_before = mean_nll(model, tok, [reworded_unlived[f["id"]] for f in unlived_rw])
     rng = random.Random("items|%s|%d" % (name, seed))
     phases = build_phases(tok, name, lived, rng, own=own)
     history, steps, tokens, weighted = [], 0, 0, 0
@@ -323,7 +324,7 @@ def run_cell(model, tok, name, seed, lived, unlived, pools, general, neutral, re
         sleep.save_adapter(model, adapter)
     neutral_after = nll(model, tok, neutral)
     rew_after = mean_nll(model, tok, [reworded[f["id"]] for f in lived])
-    rew_unlived_after = mean_nll(model, tok, [reworded_unlived[f["id"]] for f in unlived])
+    rew_unlived_after = mean_nll(model, tok, [reworded_unlived[f["id"]] for f in unlived_rw])
     reads_lived, reads_unlived, samples = {}, {}, []
     for f in lived:
         rnd = random.Random("%d|%s" % (seed, f["id"]))
