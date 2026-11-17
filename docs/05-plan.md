@@ -77,10 +77,10 @@ Every mechanism the architecture names has a row. "Built" means code that runs; 
 | The stream: one context, two writers, observer log | 4.3 | yes (`soul/stream.py`) | yes: runs 30 thousand tokens, degrades after 3–14 thousand | 3, 35 |
 | Reading memory by surprise | 4.2, 4.4 | yes (experiment code) | yes: 29 of 30 with no night | 31, 39 |
 | Sleep as plain replay into an adapter | 4.7 | yes (`soul/sleep.py`) | yes: learns the wording, binds a third to a half of the facts, false memory 0.72–0.85 | 31, 32, 39 |
-| Variations in sleep (shuffled, hidden, own retellings) | 3.18, 4.7 | no | no | 40 |
+| Variations in sleep (shuffled, hidden, own retellings) | 3.18, 4.7 | yes (experiment code) | yes: at equal optimiser steps none binds better than the plain replay (0.278, 0.211, 0.244 against 0.422); only a new wording of the lived fact gets cheaper, and only where the night saw rewordings | 40 |
 | The recent buffer: replay over several nights | 4.7 | no | no | 8 |
 | The check after sleep, snapshots, rollback | 4.7, 4.13 | snapshots only (`get_state`, `set_state`) | no | 8 |
-| Usefulness of its own tokens as the weight in sleep | 4.8 | the measure, yes (`lm.usefulness`) | measured twice as zero beyond the register; never used as a weight | 34, 40, 11 |
+| Usefulness of its own tokens as the weight in sleep | 4.8 | the measure, yes (`lm.usefulness`) | used as a weight in task 40: what it keeps is the echo of the line, and the night binds nothing above the floor (0.244 against 0.422 for the plain replay) | 34, 40, 11 |
 | The look and the layer that answers it | 4.6 | no | no (examples alone do not teach it, task 26) | 34 |
 | A word to Aleksei | 4.1, 4.6 | no | no | 38 |
 | Its own folder | 4.6, 4.12 | no | no | 41 |
@@ -412,6 +412,7 @@ read its raw output before starting the three seeds. Every run writes its result
     If `own` keeps almost nothing, that is a result about 4.8, not a failure of the task: write it.
     Status: not started.
     Status: in progress (2026-11-16; log entry "Task 40. Which night gives the gist", code `experiments/40-night-gives-the-gist/`).
+    Status: done (2026-11-17; log entry "Task 40. Which night gives the gist"). At the same 32 optimiser steps no variation binds better than the plain replay: `shuffled` 0.278, `hidden` 0.211, `own` 0.244 against `plain` 0.422 (floor 0.167), and `outside` 0.489, above `plain` on two seeds of three; only 96 steps raise binding (0.589) and false memory with it (0.770 against 0.711). The gist shows elsewhere: a new wording of a lived fact gets cheaper only after a night that saw rewordings (−1.89 nats/token under `outside`, −0.79 under `own`) and dearer after the plain replay (+0.50). `own` keeps the echo, not a variation: 129 of 240 continuations pass 4.8, 0.64 of the kept ones repeat a word of the line and the best invent a meaning for the gold. The form of the night for 4.7 is Aleksei's and the strong model's to choose (waiting list); task 8 and part B of task 34 use it.
 41. **Its own folder** (4.6, 4.12; proposed, audit of Nov 16; needs task 34 done; not in the order table). The architecture gives the being a folder it can read and write, and since Nov 16 the things not told at birth are to lie there. Nothing builds it.
     Question: does it open a file of its own folder by a look, and does it write anything there? Build it as the look was built: a second form for a file of the folder, in the experiment folder, the folder holding one file with the facts left out of the first-launch text.
     Done when: a count of looks into the folder and of lines written there over three days, and what was written, read.
