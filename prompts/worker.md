@@ -53,7 +53,7 @@ This is the expected starting point, not a failure to report again. Work with it
 - A reading must first work where the answer is known: general knowledge with no night. If the control does not pass, the reading is broken; fix it before training anything.
 - A stream with no first text is the normal start. A first text is neither copied nor becomes its voice (task 4); do not try further first texts.
 - It writes no action by itself and examples alone do not teach one (task 26). The answering layer is allowed and described in task 34; build it there and nowhere else.
-- A day is 3000 own tokens until task 35 says otherwise: in task 3 the stream started to degrade between 3 and 14 thousand.
+- A day is 3000 own tokens until task 35 says otherwise: in task 3 the stream started to degrade between 2 and 14 thousand.
 - Its own text does not help it predict the world (task 28), so in a night its own tokens get weight 0 unless the task compares otherwise.
 - Training: pieces of 2048 tokens fit with the shared `soul.sleep.train` (14.2 GiB). For longer pieces copy `experiments/27-long-context/chunked.py` (the same loss computed in chunks; 8192 tokens at 19.0 GiB). Close the stream before training.
 
@@ -62,7 +62,7 @@ it is not a rule about the being, which has no assigned language and may be give
 A task that is already running in Russian is finished in Russian and its entry says so. Wherever a later task in the plan names `ru.wikipedia.org` or quotes a Russian line, use `en.wikipedia.org` and the English line given in the plan's paragraph "The language of the material".
 What the world is given to write may come from any source Aleksei or the task chooses, not only Wikipedia; its own look is still limited to the list of sites in the experiment code.
 
-**Which task next.** The order is the table at the start of `docs/05-plan.md` (version of 2026-11-16: tasks 31, 32, 39, then 40, then 33, 34, 42, 36, 35, then 8, then 5); take the first task in it that is not done, and after the table the lowest-numbered task whose dependencies are met.
+**Which task next.** The order is the table at the start of `docs/05-plan.md` (version of 2026-11-17: tasks 31, 32, 39, 40 and 33 are done; next 34, then 43, 42, 36, 35, then 8, then 5); take the first task in it that is not done, and after the table the lowest-numbered task whose dependencies are met.
 The method of tasks 31–36 is written in the plan under "Stage 7"; follow it as written, and write your own expectation in the log before the run. The plan also says how to read the results of a night ("How to read the three results"): report the numbers it names beside the expected ones, and leave the verdict on the route to Aleksei.
 The last Status line of a task is the one that counts: a task whose last line is "reopened" is not done. Do not delete or edit the old status lines; when you finish, add a new line under it
 (`Status: done (date; log entry ...)` or `failed`). Tasks marked "proposed" are yours to run too. From task 31 on, the experiment folder has the number of its task (`bin/new-experiment.sh 31 memory-by-surprise`).

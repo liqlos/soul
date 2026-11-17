@@ -53,7 +53,7 @@ Measured so far (each with its flaws, in [what is established](docs/04-establish
   asked about a day it never lived, it went from 24 refusals out of 60 to none, answering confidently with someone else's facts.
 - **A chat model cannot carry the stream.** It takes every input for a request and answers it. Given one text about itself, it copied that text back.
 - **A base model can, for a while.** Gemma-4-12B (base) neither copied its input nor looped, where the larger chat model recited and looped,
-  and it was chosen as the model of the project. Its stream of 30 thousand tokens ran, but started to fall into repetition somewhere between 3 and 14 thousand tokens, differently each time.
+  and it was chosen as the model of the project. Its stream of 30 thousand tokens ran, but started to fall into repetition somewhere between 2 and 14 thousand tokens, differently each time.
 - **Its own thoughts do not yet help it predict the world.** Measured twice, on two models: the gain comes from the register of the text, not its content.
 - **The engineering fits.** A day of 32 thousand tokens trains in about 15 seconds at 11 GiB.
 

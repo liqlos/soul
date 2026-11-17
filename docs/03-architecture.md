@@ -50,7 +50,7 @@ There is no goal in words and no target state among these things. What sleep kee
   exactly how is open (4.17). In the first version the lines of both writers are wrapped in channel special tokens; this is temporary scaffolding.
 - Observer log (not visible to it): for each token, who wrote it, the probability, the surprise.
 - The current model (Gemma-4-12B base, task 25) has 48 layers: 40 attend only to the last 1024 tokens and 8 (every sixth) to the whole context (its `config.json`).
-  The nominal context is 262,144 tokens and a stream of that length fits the card (task 25), but the stream stops being intact after 3–14 thousand of its own tokens (task 3): the limit of a day is set by the stream, not by the memory.
+  The nominal context is 262,144 tokens and a stream of that length fits the card (task 25), but the stream stops being intact after 2–14 thousand of its own tokens (task 3): the limit of a day is set by the stream, not by the memory.
 - Measured on sketches with a window, not with a stream: without input the tape of 300 thoughts falls into a rut (A1);
   Qwen3.8-27B on a 3090 gives about 83 tokens per second (through the served model, not through transformers).
 - Measured in the core on the Qwen3.5-9B chat model (tasks 3 and 4): the stream takes its first text and every later input as a document to continue,

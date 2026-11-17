@@ -31,6 +31,7 @@ Take the first of these whose last Status line is not "done" or "failed":
 | 2b | 40, which night gives the gist | 1 h 30 min | tasks 31, 32 and 39 show that a plain night learns the letter; the variations the foundation asks for (fork 3.18, 4.7) were never run; tasks 34 and 8 rest on the night |
 | 3 | 33, tail tokens and the temperature | 0 + 25 min | the first half runs on the logs of task 3 with no GPU; decides how later streams are sampled |
 | 4 | 34, a look that the world answers | 1 h | the only way anything of its own can enter the weights (task 6 on Gemma) |
+| 4 + | 43, the night at equal exposure | 1 h 30 min | task 40 compared nights at equal steps, so the variations met each fact fewer times; its two leads (context lowers false memory, rewordings carry to a new wording) need a fair round before task 8 |
 | 4a | 42, the mark of the writer | 30 min + building | after the look there are three kinds of text in a day (the world's, its own, answers to its looks); the night and every later task on source memory and trust need to tell them apart |
 | 5 | 36, does sight enter the stream | 20 min | a measurement on the model, needs nothing before it; opens or closes the direction "sight and imagery" (`08-directions.md`) |
 | 6 | 35, length of a day, a world that does not repeat | 1 h 10 min | removes the flaw of task 3; gives the day length for task 8 |
@@ -58,8 +59,7 @@ Read this list at the end of every task and at the start of every session. When 
 
 | When this has happened | Do this | Whose |
 |---|---|---|
-| task 40 is done | write the form of night that won into 4.7 (it replaces "replay as it was"); task 8 and task 34 part B use it; if `own` kept almost nothing, 4.8 goes to the strong model | strong model, Aleksei |
-| task 33 is done | decide on a cut of the tail of the distribution in the shared stream | Aleksei |
+| task 43 is done | write the form of night into 4.7. Until then a night is plain replay with the lines in their context and enough passes (task 40: only the dose raised binding; no variation won at equal steps); the false memory that grows with the dose is a known cost | strong model, Aleksei |
 | task 34 is done | tasks 38 (a word to Aleksei), 41 (its own folder) and 42 (the mark of the writer) can start; if the usefulness of a look is zero, the candidates for a second drive in `08-directions.md` go to Aleksei | worker; Aleksei |
 | task 35 is done | decide on a trigger for sleep on a measured state of the stream (the day ends long before the memory does) | Aleksei |
 | task 36 passed | guesses 1 and 4 of "sight and inner imagery" (`08-directions.md`) become tasks | strong model |
@@ -337,6 +337,7 @@ read its raw output before starting the three seeds. Every run writes its result
     The answer is the first 1500 characters of the page, written with `perceive(..., channel="world")`. Nothing else is read out of the stream and nothing is fetched from any other site.
     Part A, a day: the examples of `experiments/30-action-form` (`at`), with the layer answering against the layer off, 1200 own tokens, three seeds. Numbers: looks per 1000 own tokens, the share that are valid titles,
     the share whose title is not from the examples, the surprise of the 200 own tokens after an answer against the 200 before.
+    The night of part B (review of Nov 17): plain replay of the day in its windows, with enough passes for the loss on the day to fall under 0.5; a form such as the look is the letter, and task 40 showed that the letter needs the dose.
     Part B, a night: day 1 is the day of task 32 in which the world shows ten looks spread through the day, each a line `@look <title>` followed by the real start of that page, and before the first of them one line
     that is true: «Алексей: строка "@look Название" в начале строки открывает страницу.» (Aleksei may replace the wording.) Control: the same day without these lines. Night as in task 32, the condition that won there.
     Day 2: waking with an empty context, the layer on, the world of other articles, 2000 own tokens. Numbers: its own looks per 1000 tokens on day 2 with the shown looks against the control and against task 26 (0–1.67);
@@ -426,4 +427,15 @@ read its raw output before starting the three seeds. Every run writes its result
     Compare a night with and without it on the reading of task 31: false memory, and the surprise of a lived line placed as the world's against the same line placed as its own.
     Done when: the number of part A, and for part B the table. A mark in words («Алексей:», "world:") is not a candidate: principle 12.
     If part B helps, the change belongs in `soul/stream.py` and `soul/sleep.py`: write it as a proposal for Aleksei.
+    Status: not started.
+43. **The night at equal exposure** (review of Nov 17; the second round of task 40). Task 40 gave every night the same number of optimiser steps, so a night with more items met each fact fewer times, and binding followed the number of times (`plain` 0.42, `plain_long` 0.59).
+    Two leads were left: with the other lines in the context (`hidden`) the false memory was 0.48 against 0.71 and the trained word did not win everywhere (0.27 against 0.81), but binding stayed at the floor at that dose;
+    with rewordings (`outside`) a new wording of the lived fact fell from 5.38 to 3.45 nats per token while binding did not rise above `plain_long`. Question: when every lived fact is met 24 times, does meeting it among the other facts, or in several wordings, beat meeting it 24 times alone in one wording?
+    First, no training (two minutes): the check of the worker's proposal of Nov 17 on the 240 saved continuations of task 40: score them again with the words of the line masked out (candidate a) and with the continuation placed between the earlier lines and the line (candidate b); report how the kept set changes.
+    Conditions, the material and reading of task 40, 24 exposures of every line in each, three seeds, the adapter saved after every cell into `out/adapters/` (not into Git):
+    `plain_long` (as in task 40); `context`: every line with a random half of the other lines before it, weight 0, no words dropped; `hidden` as in task 40; `outside` as in task 40 (six wordings, four passes); `context_outside`: the six wordings, each with other lines before it;
+    `own_masked`: `plain` plus the continuations kept by the better of the two scores of the first step, to 24 exposures.
+    Two controls that task 40 lacked. The form: thirty hand-made rewordings of facts of day 2, never lived; the gain on the lived rewordings counts only above the gain on these. "Learning faster" is dropped: in task 40 it was 2.4–2.5 nats after every night against 0.34 with none, which is the form of a diary line being learned, not a better learner.
+    Done when: the table (binding, `other days`, false memory, the lived and the unlived rewording, general sentences, neutral perplexity, the loss reached) and ten raw rows per condition.
+    A night is better than `plain_long` if binding is not lower on three seeds of three and false memory is lower on three of three.
     Status: not started.
