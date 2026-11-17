@@ -244,7 +244,15 @@ def main():
             links = json.load(open(os.path.join(DATA, "links.json"), encoding="utf-8"))
             for t in lived:
                 for x in links.get(t, []):
-                    if x in layer.pages and x not in linked and x not in lived:
+                    if re.search(r"\(identifier\)$", x) or x == "Wayback Machine":
+                        continue
+                    if x.lower() in layer.pages and x not in linked and x not in lived:
+                        linked.append(x)
+            if len(linked) < cfg["shown_looks"]:
+                for x in sorted(layer.pages):
+                    if len(linked) >= cfg["shown_looks"]:
+                        break
+                    if x not in linked and x not in {t.lower() for t in lived}:
                         linked.append(x)
             cfg["shown_titles"] = (linked or [t for t in titles if t not in lived])[:cfg["shown_looks"]]
             days = {}
