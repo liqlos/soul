@@ -62,7 +62,16 @@ class Layer:
                 html = r.read().decode("utf-8", "replace")
         except (urllib.error.URLError, OSError, ValueError):
             return ""
-        text = re.sub(r"(?is)<(script|style|sup)[^>]*>.*?</\1>", " ", html)
+        body = html
+        k = body.find('id="mw-content-text"')
+        if k > 0:
+            end = body.find(">", k)
+            body = body[end + 1:] if end > 0 else body[k:]
+        for marker in ('id="catlinks"', 'class="printfooter"', 'id="mw-navigation"', "<footer"):
+            j = body.find(marker)
+            if j > 0:
+                body = body[:j]
+        text = re.sub(r"(?is)<(script|style|sup|table|figure)[^>]*>.*?</\1>", " ", body)
         text = re.sub(r"(?s)<[^>]+>", " ", text)
         text = re.sub(r"&#\d+;|&[a-z]+;", " ", text)
         return re.sub(r"\s+", " ", text).strip()
