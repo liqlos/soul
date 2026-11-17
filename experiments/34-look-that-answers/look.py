@@ -203,6 +203,10 @@ def main():
                 own = [i for i, w in zip(st.ids, st.writers) if w == "self"]
                 text = tok.decode(own)
                 looks = [a for a in answers]
+                for a in looks:
+                    if not a.get("source"):
+                        _, src = layer.answer(a["title"])
+                        a["source"] = src
                 valid = [a for a in looks if a.get("source") in ("data", "net")]
                 fresh = [a for a in looks if norm(a["title"]) not in {norm(t) for t in EXAMPLE_TITLES}]
                 after, before = [], []

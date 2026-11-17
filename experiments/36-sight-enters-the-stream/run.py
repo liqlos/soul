@@ -81,7 +81,7 @@ def main():
     ap.add_argument("--small", action="store_true")
     ap.add_argument("--round", default="pilot")
     ap.add_argument("--seeds", default="")
-    ap.add_argument("--part", default="a", choices=["a", "b", "both"])
+    ap.add_argument("--part", default="a", choices=["step0", "a", "b", "both"])
     args = ap.parse_args()
     small = args.small
     seeds = [int(x) for x in args.seeds.split(",")] if args.seeds else ([0] if small else SEEDS)
@@ -129,6 +129,11 @@ def main():
     json.dump(results, open(out_path, "w"), ensure_ascii=False, indent=1)
     if not step.get("runs"):
         print("the model refuses a picture: the task is failed", flush=True)
+        return
+    if args.part == "step0":
+        results["finished"] = time.strftime("%Y-%m-%d %H:%M")
+        json.dump(results, open(out_path, "w"), ensure_ascii=False, indent=1)
+        print("done", flush=True)
         return
 
     if args.part in ("a", "both"):

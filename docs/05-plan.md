@@ -82,7 +82,7 @@ Every mechanism the architecture names has a row. "Built" means code that runs; 
 | The recent buffer: replay over several nights | 4.7 | no | no | 8 |
 | The check after sleep, snapshots, rollback | 4.7, 4.13 | snapshots only (`get_state`, `set_state`) | no | 8 |
 | Usefulness of its own tokens as the weight in sleep | 4.8 | the measure, yes (`lm.usefulness`) | used as a weight in task 40: what it keeps is the echo of the line, and the night binds nothing above the floor (0.244 against 0.422 for the plain replay); the two candidates of the proposal (masked words, the continuation placed between the earlier lines and the line) keep 82 and 86 of 240 against 129, and a night on the cleaner set binds 0.456 against 0.667 (task 43) | 34, 40, 43, 11 |
-| The look and the layer that answers it | 4.6 | no | no (examples alone do not teach it, task 26) | 34 |
+| The look and the layer that answers it | 4.6 | yes (`layer.py` in `experiments/34-look-that-answers/`, not in `soul/`) | yes: the layer answers every well-formed line, and no night made the look its own — 0 own looks on day 2 on three seeds (0 against 0), the token `look` 278 times on one seed and never a line, and with the layer on the form runs away (28 looks on one seed, 14 of them real pages) | 34 |
 | A word to Aleksei | 4.1, 4.6 | no | no | 38 |
 | Its own folder | 4.6, 4.12 | no | no | 41 |
 | The mark of who wrote a token | 4.3, 4.4 | chatml only, which Gemma has not | no | 42 |
@@ -354,6 +354,7 @@ read its raw output before starting the three seeds. Every run writes its result
     Not allowed: to write looks into the stream on its behalf, to reward or prompt a look, to add other actions.
     Status: not started.
     Status: in progress (2026-11-17; log entry "Task 34. A look that the world answers", code `experiments/34-look-that-answers/`).
+    Status: done (2026-11-17; log entry "Task 34. A look that the world answers"). The look does not become its own at this dose: after a night on a day with ten looks shown, day 2 writes no look in either condition on three seeds (0 against 0, so the rule fixed before the run is not met and the usefulness of a look has no numbers), although the night made the token cheap (the word `look` 278 times on seed 0 against 0 in its control). The reason is in the text: the form is a line and this stream writes 0–9 newlines in 2000 own tokens, so the token lands inside running text and never completes a line. With the layer answering the form can instead run away (part A seed 2: 28 looks against 3 without the layer, 14 of them real pages, the rest invented). (d) of the plan's three results is not given; by the stop rule the next task is 36.
 35. **Length of a day in a world that does not repeat** (task 3 again without its flaw). Question: where does the stream start to degrade when no article is seen twice?
     Method: as task 3 on Gemma, but the world is at least 60 different articles (the 40 English articles of task 39 and the 300 of task 34), 15,000 own tokens, three seeds, the temperature chosen by task 33 (0.9 if task 33 changed nothing).
     Add to the measures of task 3 the repeats counted in words, so that single letters and phrases are told apart.
@@ -377,6 +378,7 @@ read its raw output before starting the three seeds. Every run writes its result
     Done when: the table of part A on three seeds with ten raw rows read (the text, the three surprises), and the table of part B. Conclusion in one line: sight does or does not enter the stream of this model in 4 bits.
     Not in this task: training of any kind, a picture in a stream that lives a day (a new organ, Aleksei's decision by 4.11), guesses 1, 3 and 4 of the direction.
     Status: not started.
+    Status: in progress (2026-11-17; log entry "Task 36. Does sight enter the stream", code `experiments/36-sight-enters-the-stream/`).
 37. **The first-launch text: what of it reaches the weights** (proposed, second review of Nov 16; needs task 32 done and a text approved by Aleksei; not in the order table). Question: after nights, are the facts of the first-launch text
     in the weights as facts or as a memorised paragraph, and which lines of the text matter?
     The text: draft 2 (English, no header) in `08-directions.md` ("the first-launch text"), or the wording Aleksei gives. It is written once, as the first thing of day 1, by the world; after it the day of task 39 goes on as it is.
