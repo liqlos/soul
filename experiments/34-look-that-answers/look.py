@@ -41,7 +41,6 @@ N_ARTICLES = 5
 PART_A_SEGMENTS, PART_A_TOKENS = 4, 300
 WAKING = 2000
 AFTER = 200
-BEFORE_WINDOW = 1000
 SHOWN_LOOKS = 10
 LOSS_TARGET = 0.5
 MAX_EPOCHS = 24
@@ -74,7 +73,7 @@ def think_layered(st, layer, n, answers, layer_on=True):
             title = find_line(line)
             if title is None:
                 continue
-            rec = dict(pos=st.n, line=line, title=title, before_ids=list(st.ids), layer=layer_on,
+            rec = dict(pos=st.n, line=line, title=title, before_text=st.text()[-1500:], layer=layer_on,
                        own_before=sum(1 for w in st.writers if w == "self"))
             if layer_on:
                 ans, source = layer.answer(title)
@@ -93,12 +92,13 @@ def look_scores(model, tok, rec, wrong_line):
     ids = lm.encode(tok, rec["answer"], plain=True)[:AFTER]
     if not ids:
         return None
-    before = rec["before_ids"][-BEFORE_WINDOW:]
-    line = lm.encode(tok, rec["line"] + "\n", plain=True)
-    wrong = lm.encode(tok, wrong_line + "\n", plain=True)
-    s0 = sum(lm.surprise(model, tok, ids, context=before)[1])
-    s1 = sum(lm.surprise(model, tok, ids, context=before + line)[1])
-    s2 = sum(lm.surprise(model, tok, ids, context=before + wrong)[1])
+    before = rec["before_text"].rstrip("\n")
+    k = before.rfind("\n")
+    ctx = before[:k + 1] if k >= 0 else ""
+    line = rec["line"] + "\n"
+    s0 = sum(lm.surprise(model, tok, ids, context=ctx)[1])
+    s1 = sum(lm.surprise(model, tok, ids, context=ctx + line)[1])
+    s2 = sum(lm.surprise(model, tok, ids, context=ctx + wrong_line + "\n")[1])
     n = len(ids)
     return dict(tokens=n, without=round(s0 / n, 3), with_line=round(s1 / n, 3), with_wrong=round(s2 / n, 3),
                 usefulness=round((s0 - s1) / n, 3), usefulness_wrong=round((s0 - s2) / n, 3),
