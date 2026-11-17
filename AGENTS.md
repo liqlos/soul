@@ -77,6 +77,7 @@ Do not write your own versions of model loading, surprise measurement, the strea
 - First `./run.sh --small`. The first version of an experiment on the GPU should fit in 15 minutes.
 - A control condition is needed: what we compare with. Before trusting the numbers, look at 10 raw examples with your own eyes.
 - Keep measurements for the observer (similarity, share of repeats) separate from what it sees itself.
+- Every night is followed by the check after sleep (plan, Stage 7): general sentences and neutral surprise first, the task's own numbers after. A damaged night is reported and not built upon.
 - One run is a hint. A conclusion needs three seeds; always write how many there were.
 - Report only what was measured. Failures and flaws of successful experiments stay in the log.
 - If it does not work, simplify. After three different attempts, write "failed" with details and move on to the next task.

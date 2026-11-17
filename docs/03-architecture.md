@@ -369,7 +369,7 @@ Not experiments but reasoning; worth returning to with a strong model. In decrea
 9. **A two-speed memory in the weights.** Options: the day is first compressed into a few hundred learnable vectors at the start of the context,
    and is poured into the adapter slowly, over many nights; a separate small adapter for each segment of the day, transferred into the shared one in sleep
    (Pan et al. 2026; task 22); a slow copy with stiffness $\Omega$ (task 9).
-10. **The original model.** Answered for now by task 25: a base model, Gemma-4-12B in 4 bits; chat models stay assistants in a stream and the larger models either recite or do not fit a night. Open again if the route "a base model plus nights" fails (plan, the stop rule).
+10. **The original model.** Answered for now by task 25: a base model, Gemma-4-12B in 4 bits; chat models stay assistants in a stream and the larger models either recite or do not fit a night. Open again since Nov 17: the stop rule fired (the base model keeps facts but has no lines, no action and no retelling), and task 44 compares trained models with their reasoning channel as the stream.
 11. **What serves as the variability of thoughts,** besides random sampling.
 12. **Whether it can read its own log and code.** They lie in its world; the observer log then turns into a cue.
 13. **The other.** What a conversation with Aleksei gives that reading does not; Aleksei's role in the first days; the twin.

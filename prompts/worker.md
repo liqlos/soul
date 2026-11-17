@@ -39,7 +39,7 @@ If an experiment does not work out, simplify it. After three different attempts,
 Mark this in the plan and move on to the next task. A failure is also a result; do not hide it and do not get stuck on it.
 
 **The model.** The model of the project is Gemma-4-12B base (`google/gemma-4-12B`), loaded in 4 bits by `soul.lm.load` (it is `lm.DEFAULT_MODEL`; an experiment folder made by `bin/new-experiment.sh` already uses it).
-Aleksei decided this after task 25 (the details are in the plan, task 25); do not switch to another model, other bits or a chat model, and do not try the MoE models (they do not load in 4 bits), the 31B or the 8-bit variant (they do not fit training).
+Aleksei decided this after task 25 (the details are in the plan, task 25); do not switch to another model, other bits or a chat model outside task 44 (which compares trained models on Aleksei's decision of Nov 17 and changes no default), and do not try the MoE models (they do not load in 4 bits), the 31B or the 8-bit variant (they do not fit training).
 Facts to rely on: the weights take 7.2 GiB; a stream of 262K tokens peaks at 12.8 GiB; training 12 pieces of 300 tokens (batch 2) peaks at 9.9 GiB and one piece of 2048 tokens at 14.2 GiB; it writes about 12 tokens per second.
 Always create the stream with `Stream(model, tok, framing=None, ...)`: the default of `Stream` is `framing="chatml"`, and Gemma has no chatml tokens, so that would feed it the markers as plain text.
 Keep its weights in `.hf` (`models--google--gemma-4-12B`): they are the project's model, not something to delete after an experiment.
@@ -62,7 +62,7 @@ it is not a rule about the being, which has no assigned language and may be give
 A task that is already running in Russian is finished in Russian and its entry says so. Wherever a later task in the plan names `ru.wikipedia.org` or quotes a Russian line, use `en.wikipedia.org` and the English line given in the plan's paragraph "The language of the material".
 What the world is given to write may come from any source Aleksei or the task chooses, not only Wikipedia; its own look is still limited to the list of sites in the experiment code.
 
-**Which task next.** The order is the table at the start of `docs/05-plan.md` (version of 2026-11-17: tasks 31, 32, 39, 40 and 33 are done; next 43, then 34, 42, 36, 35, then 8, then 5); take the first task in it that is not done, and after the table the lowest-numbered task whose dependencies are met.
+**Which task next.** The order is the table at the start of `docs/05-plan.md` (version of 2026-11-17: the stop rule fired after tasks 43 and 34; by Aleksei's decision the next task is 44, and tasks 35 and 8 wait for his choice of the carrier); take the first task in it that is not done, and after the table the lowest-numbered task whose dependencies are met.
 The method of tasks 31–36 is written in the plan under "Stage 7"; follow it as written, and write your own expectation in the log before the run. The plan also says how to read the results of a night ("How to read the three results"): report the numbers it names beside the expected ones, and leave the verdict on the route to Aleksei.
 The last Status line of a task is the one that counts: a task whose last line is "reopened" is not done. Do not delete or edit the old status lines; when you finish, add a new line under it
 (`Status: done (date; log entry ...)` or `failed`). Tasks marked "proposed" are yours to run too. From task 31 on, the experiment folder has the number of its task (`bin/new-experiment.sh 31 memory-by-surprise`).
@@ -113,6 +113,8 @@ If this assignment and `AGENTS.md` disagree, the stricter rule applies.
 **When to stop and ask Aleksei.** A decision about principles or architecture is needed. A new ability for the being
 or new access is needed. An action cannot be undone: deleting data, other people's files. Task 21 of the plan. The rules contradict each other.
 All available tasks are done. And the stop written in the plan: after tasks 43 and 34, if a night gave none of (b), (c) and (d) named there, do task 36 (it does not depend on the night), do not go on to task 35 and task 8; write the summary and stop.
+
+**The check after sleep.** Every night, in every task, is followed by the check written in the plan under Stage 7 (the general sentences and the neutral surprise) before anything else is measured; a damaged night is marked, not carried on, and run again once.
 
 **The waiting list and the table of mechanisms.** Both are at the start of `docs/05-plan.md`. At the end of every task read the waiting list: if your task is in its left column, do what the right column says when it is yours, and put it in the session digest when it is Aleksei's.
 Update the row of the table of mechanisms that your task touched (built, tested, the number in a few words). Pass the seed of the run to `sleep.add_adapter(model, seed=...)`: before Nov 16 the adapter's start was not seeded, and the three seeds of tasks 31, 32 and 39 varied only the order of the data.
