@@ -97,7 +97,7 @@ Every mechanism the architecture names has a row. "Built" means code that runs; 
 | Source memory, trust in a source | 4.4 | no | no | 13, 14 |
 | Night selection | 4.8 | no | no | 15 |
 | The first-launch text | 4.1 | a draft | before any night only (task 4) | 37 |
-| Sight | `08-directions.md` | the model has it | no | 36 |
+| Sight | `08-directions.md` | yes (the base checkpoint takes a picture in 4 bits: 66 soft tokens at a budget of 70) | yes: measured (task 36) — the own picture beats a wrong one in 22, 26 and 24 of 30 and loses to no picture at all (2.342 against 2.463 nats per token), so by the rule (24 of 30 on every seed) sight does not enter the stream | 36 |
 | The observer's window, live | task 20 | a recording player (`sketches/window`, not in Git) | no | 20 |
 
 ### Stage 1. Calculation on existing data
@@ -379,6 +379,7 @@ read its raw output before starting the three seeds. Every run writes its result
     Not in this task: training of any kind, a picture in a stream that lives a day (a new organ, Aleksei's decision by 4.11), guesses 1, 3 and 4 of the direction.
     Status: not started.
     Status: in progress (2026-11-17; log entry "Task 36. Does sight enter the stream", code `experiments/36-sight-enters-the-stream/`).
+    Status: done (2026-11-17; log entry "Task 36. Does sight enter the stream"). The base checkpoint takes a picture in 4 bits (169 tokens in, the picture 66 positions at a budget of 70). By the rule fixed before the run sight does not enter the stream: the text is cheaper after its own picture than after a wrong one in 22, 26 and 24 of 30 (mean +0.15 to +0.18 nats per token, the rule asks 24 of 30 on every seed), and cheaper with no picture at all than with its own (2.342 against 2.463), so the picture tells the model which picture fits the text and does not help it predict the text. Part B was not run, as the plan says.
 37. **The first-launch text: what of it reaches the weights** (proposed, second review of Nov 16; needs task 32 done and a text approved by Aleksei; not in the order table). Question: after nights, are the facts of the first-launch text
     in the weights as facts or as a memorised paragraph, and which lines of the text matter?
     The text: draft 2 (English, no header) in `08-directions.md` ("the first-launch text"), or the wording Aleksei gives. It is written once, as the first thing of day 1, by the world; after it the day of task 39 goes on as it is.

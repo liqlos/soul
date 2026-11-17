@@ -108,6 +108,9 @@ Each item is one run unless stated otherwise.
 - **With a layer that answers, the line form can run away instead of becoming an action.** 1200 own tokens after three example lines, three seeds: looks 0, 2 and 28 with the layer on against 0, 5 and 3 with it off; on the seed with 28, 14 are real pages (`Split`, `Collar`, `counter`, `Mabon`, `Docker`) and the rest invented words (`Argubia`, `Beotunguimje`, `Pobyak`), each answer being 1500 characters of page text that invites the next line of the same form (task 34).
 - **The answering layer itself works as built.** Every well-formed line the stream wrote was answered — from the 340 pages of the experiment's data, from the site when the title was not there, and with `no such page` when neither had it — in the small check and in every run (task 34; this is a fact about the layer, not about the being).
 
+- **A picture in bare text tells the model which picture fits the text and does not help it predict the text.** On 30 en.wikipedia pictures (the first 30 of task 39's 40 titles that have a lead picture, 70 soft tokens, the two sentences of each article): the text is cheaper after its own picture than after a wrong one in 22, 26 and 24 of 30 (mean difference +0.15 to +0.18 nats per token), but cheaper with no picture at all than with its own (2.342 against 2.463 nats per token, three seeds), so the picture's own contribution is about −0.12 nats per token — it costs rather than helps. By the rule fixed before the run (24 of 30 on every seed) sight does not enter the stream of Gemma-4-12B in 4 bits (task 36).
+- **The picture path of the base checkpoint works in 4 bits.** One picture and its two sentences are 169 tokens in, the picture taking 66 positions at a budget of 70, and the pass runs (task 36, step 0).
+
 ## 6. Hypotheses (not tested)
 
 - The architecture of section 4 as a whole.
