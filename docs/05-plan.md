@@ -30,8 +30,8 @@ Take the first of these whose last Status line is not "done" or "failed":
 | 2a | 39, the material in English | 40 min | Aleksei's decision of Nov 16; the later tasks use English material, so it comes before the next task starts |
 | 2b | 40, which night gives the gist | 1 h 30 min | tasks 31, 32 and 39 show that a plain night learns the letter; the variations the foundation asks for (fork 3.18, 4.7) were never run; tasks 34 and 8 rest on the night |
 | 3 | 33, tail tokens and the temperature | 0 + 25 min | the first half runs on the logs of task 3 with no GPU; decides how later streams are sampled |
+| 3a | 43, the night at equal exposure | 1 h 30 min | task 40 compared nights at equal steps, so the variations met each fact fewer times; its two leads (context lowers false memory, rewordings carry to a new wording) need a fair round, and task 34 part B uses the night it finds (Aleksei, Nov 17: finish the measurement before going on) |
 | 4 | 34, a look that the world answers | 1 h | the only way anything of its own can enter the weights (task 6 on Gemma) |
-| 4 + | 43, the night at equal exposure | 1 h 30 min | task 40 compared nights at equal steps, so the variations met each fact fewer times; its two leads (context lowers false memory, rewordings carry to a new wording) need a fair round before task 8 |
 | 4a | 42, the mark of the writer | 30 min + building | after the look there are three kinds of text in a day (the world's, its own, answers to its looks); the night and every later task on source memory and trust need to tell them apart |
 | 5 | 36, does sight enter the stream | 20 min | a measurement on the model, needs nothing before it; opens or closes the direction "sight and imagery" (`08-directions.md`) |
 | 6 | 35, length of a day, a world that does not repeat | 1 h 10 min | removes the flaw of task 3; gives the day length for task 8 |
