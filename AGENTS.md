@@ -99,6 +99,7 @@ Do not write your own versions of model loading, surprise measurement, the strea
 - **A results file written twice.** A second round into the same `out/` file erased the first round of task 7. Every run gets its own file name.
 - **The GPU taken by hand.** If you take it before `./run.sh`, the script leaves it reserved after the run. Let the script take it.
 - **A world that repeats.** Five articles fed five times made the long run of task 3 unreadable as a measure of memory filling. Fetch enough different pages first.
+- **Service tokens in your own text.** A worker that is itself a reasoning model ends its own reasoning when it writes the closing token of a reasoning channel literally, and then loops (two sessions, Nov 17). Write such tokens by id or with ‹ › for the brackets; scripts print templates with the brackets replaced.
 - **The being's words about itself** are a genre, not data.
 
 ## Limits of the being under experiment

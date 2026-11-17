@@ -62,6 +62,12 @@ it is not a rule about the being, which has no assigned language and may be give
 A task that is already running in Russian is finished in Russian and its entry says so. Wherever a later task in the plan names `ru.wikipedia.org` or quotes a Russian line, use `en.wikipedia.org` and the English line given in the plan's paragraph "The language of the material".
 What the world is given to write may come from any source Aleksei or the task chooses, not only Wikipedia; its own look is still limited to the list of sites in the experiment code.
 
+**Service tokens: never write them.** Two sessions of Nov 17 were lost to this. The models of task 44 mark their reasoning with special tokens, and you may be a model that uses the same ones.
+When you wrote the closing one literally in your own text, your own reasoning ended in the middle of a sentence and the session fell into a loop ("Go. Now. Do it." fourteen thousand times) without ever calling a tool.
+So: never write a reasoning or chat token with real angle brackets — not in your reasoning, not in a message, a shell command, a file you create by hand, a log entry or a commit. Refer to them by id, or with ‹ › in place of the brackets, as the plan does.
+In code get the string from the tokenizer by id (`tok.convert_ids_to_tokens(248069)`), and when a script prints a template or a prefix, make it replace the angle brackets before printing. Do not `cat` or `grep` a chat template to the screen.
+If you notice that you are repeating a sentence, stop writing and make one tool call.
+
 **First of all, once: free the disk.** If `df` shows less than 150 GB free, do step 0 of task 44 before any other work: delete from the model cache the four models that task 25 rejected, exactly as that step says, and nothing else. It needs no GPU.
 
 **Which task next.** The order is the table at the start of `docs/05-plan.md` (version of 2026-11-17: the stop rule fired after tasks 43 and 34; by Aleksei's decision the next task is 44, and tasks 35 and 8 wait for his choice of the carrier); take the first task in it that is not done, and after the table the lowest-numbered task whose dependencies are met.
