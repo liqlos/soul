@@ -55,7 +55,7 @@ Measured so far (each with its flaws, in [what is established](docs/04-establish
 - **A base model can, for a while.** Gemma-4-12B (base) neither copied its input nor looped, where the larger chat model recited and looped,
   and it was chosen as the model of the project. Its stream of 30 thousand tokens ran, but started to fall into repetition somewhere between 2 and 14 thousand tokens, differently each time.
 - **Its own thoughts do not yet help it predict the world.** Measured twice, on two models: the gain comes from the register of the text, not its content.
-- **The engineering fits.** A day of 32 thousand tokens trains in about 15 seconds at 11 GiB.
+- **The engineering fits.** After a 32-thousand-token stream, training on its last 8 thousand tokens (four pieces of 2048, one pass) takes about 15 seconds at 11 GiB. This is a speed and memory check on repeated text, not a recall test; a full 32K day is about 1.6 minutes per pass, and the nights that had any effect took 3 to 12 passes.
 
 Not shown yet: the claim the whole project rests on, that nights on the lived stream change what the stream does. The first test on the current model
 was negative: one plain night changed only the text it was trained on, and the stream that woke with an empty memory wrote what it writes with no night.

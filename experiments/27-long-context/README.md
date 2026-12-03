@@ -10,8 +10,8 @@ Method: `chunked.py` is a copy of `soul.sleep._loss` and `soul.sleep.train` with
 as far as they fit at 8 bits, each with the shared loss and the chunked one; a day-shaped cell (a 32K stream, then four pieces of 2048).
 
 **Result.** The chunked loss is the same computation (loss and gradient norm agree with the shared one) and costs no speed. At 4 bits it raises the longest piece that trains from
-4096 tokens (20.9 GiB) to at least 8192 (19.0 GiB, where the shared loss needs 8.00 GiB more than the card has); a day of 32K tokens trains in four pieces of 2048 at 11.2 GiB in
-14.3 s after the stream is built (the stream itself takes 29 s). At 8 bits the chunked loss makes 2048-token pieces fit (21.2 GiB) and 4096 still fails by 122 MiB, so 8 bits
+4096 tokens (20.9 GiB) to at least 8192 (19.0 GiB, where the shared loss needs 8.00 GiB more than the card has); after a 32K stream, training on its last 8K tokens in four pieces of 2048 takes 11.2 GiB and
+14.3 s after the stream is built (speed and memory only, no recall measured) (the stream itself takes 29 s). At 8 bits the chunked loss makes 2048-token pieces fit (21.2 GiB) and 4096 still fails by 122 MiB, so 8 bits
 stays unusable for a night. The context numbers reproduce task 25: 262K tokens peak at 12.79 GiB in 4 bits and 17.74 GiB in 8.
 
 The numbers: `out/results.json`; the log: `out/run.log`. Details, the cells that ran out of memory and the flaws: the entry "Task 27. Long context and chunked loss on Gemma-4-12B"

@@ -950,7 +950,7 @@ Repeat: `cd experiments/27-long-context && ./run.sh --small` (CPU, 1 min: the eq
 Data: `out/results.json` (every cell), `out/run.log`; the world in `data/world.json`; the chunked loss in `chunked.py` (a copy of `soul.sleep._loss` with the logits computed per chunk of 256 positions; the shared code is unchanged).
 
 Conclusion: the loss over the whole 262K vocabulary is what stops long pieces, and computing it in chunks of 256 positions removes it at no cost in speed and with the same numbers; at 4 bits this raises the longest
-piece that trains in one night from 4096 to at least 8192 tokens (19.0 GiB), and a day of 32K tokens trains in four pieces of 2048 at 11.2 GiB in about 15 s after the stream is built. At 8 bits the chunked loss
+piece that trains in one night from 4096 to at least 8192 tokens (19.0 GiB), and, after a 32K stream, the last 8K tokens train in four pieces of 2048 at 11.2 GiB in about 15 s (speed and memory only, no recall measured; a full 32K day is about 1.6 min per pass). At 8 bits the chunked loss
 makes 2048-token pieces fit (21.2 GiB) and nothing longer, so 8 bits remains unusable for a night. Status: done.
 
 

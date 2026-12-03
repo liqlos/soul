@@ -169,7 +169,7 @@ Aleksei makes the decision. The file is only appended to; a new entry goes at th
   writes no actions (task 26: 4 actions in 15 runs, in page debris), does not answer questions (task 7: 0–1 of 30 on general knowledge with no night), its own text does not help it predict the world
   (task 28: +0.004 nats/token against a random own text), and it stays intact for 3–14 thousand own tokens (task 3). A count on the saved texts of tasks 3, 4 and 26 (about 336 thousand characters of its own writing,
   a glance, not an experiment) agrees: 24 web addresses, almost all junk, no wiki links, 16 `@look` and all of them in the runs that had examples. So there is no form of an action that this model already uses by itself.
-  The one unqualified success is the engineering: a day of 32K tokens trains in about 15 s at 11.2 GiB, and pieces of 8192 tokens fit with the chunked loss (task 27).
+  The one unqualified success is the engineering: the last 8K tokens of a 32K stream train in about 15 s at 11.2 GiB (a full 32K day is about 1.6 min per pass), and pieces of 8192 tokens fit with the chunked loss (task 27).
 - **What this does and does not refute.** None of it contradicts the concept: 4.1 and 4.10 say the character is the adapter grown by life, not the original model. But it means that everything measured so far on Gemma
   is the original model before any night, and the claim that carries the project — nights on the lived stream change what the stream does — has not been tested on this model once. Task 7 was the first attempt and its
   measurement failed. More tasks about the stream before a night will keep returning the same answer.

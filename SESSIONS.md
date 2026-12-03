@@ -17,7 +17,7 @@ Six tasks, five of them finished, all committed, GPU returned, `bin/check.sh` sa
   cannot be measured; a proposal is in the log. `experiments/30-action-form/`.
 - **Task 27, long context and chunked loss.** The wall is not the model but the logits over the whole 262K vocabulary. Computing the loss
   in chunks of 256 is the same computation at the same speed and raises the longest piece that trains in one night from 4096 to 8192
-  tokens (19.0 GiB). A day of 32K trains in four pieces of 2048 at 11.2 GiB in about 15 s after the stream is built. 8 bits still does
+  tokens (19.0 GiB). After a 32K stream, training on its last 8K in four pieces of 2048 takes about 15 s at 11.2 GiB (a speed and memory check, not recall; a full 32K day is about 1.6 min per pass). 8 bits still does
   not fit a night. `experiments/27-long-context/`.
 - **Task 3, length of a day (reopened).** 30 thousand tokens ran in a row (78.7K in the context), but the stream does not stay intact:
   repetition starts somewhere between 3 and 14 thousand own tokens, and differently per seed — single letters, recitation of the page,
